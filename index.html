@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="morph-model-revision" content="4.1-anatomy-20261222">
+<meta name="morph-model-revision" content="4.2-anatomy-20261222">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MCIgZmlsbD0iI2YzNmQyNiI+CjxnIHRyYW5zZm9ybT0icm90YXRlKC0yNiAyNiAyNSkiPgo8cGF0aCBkPSJNMjQgM2MtNCAxLTggOC03IDExIDEgMyA1IDIgNSA2LTUgOSAxIDE1IDkgMTYgOCAxIDExLTYgOS0xMC0yLTQtNi0zLTctMS0yIDIgMSA1IDMgMy0xIDEtMS0yIDEtMSAyIDMtMyA1LTYgMy03LTYgMS0xNCA5LTEwIDEwIDUgNyAyMS00IDI0LTE0IDQtMjYtNi0yMy0xOCAxLTUgNC03IDItMTAtNC01IDMtMTIgOS0xM1oiLz4KPHBhdGggZD0iTTE3IDE5cS00LTUtOS0ybC0yLTRtMTUgN3E2IDIgNy01bDQtMU0xNyAzMXEtOS0xLTggNmwtNCAxbTE3LTRxMSA3LTUgOGwxIDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzNmQyNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjMuNSIvPgo8cGF0aCBkPSJNNiAxNCAzIDEzbTMgMCAxLTNtMjUgNCAyLTNtLTIgMyAzIDFNNSAzOGwtMiAzbTItMy0zLTFtMTYgOS0yIDJtMi0yIDMgMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjM2ZDI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMS45Ii8+CjxnIGZpbGw9IndoaXRlIj48Y2lyY2xlIGN4PSIxOC41IiBjeT0iMTEiIHI9IjEuNjUiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjExIiByPSIxLjU1Ii8+PGNpcmNsZSBjeD0iMTciIGN5PSIyNCIgcj0iMS4zNSIvPjxjaXJjbGUgY3g9IjE5LjUiIGN5PSIyOSIgcj0iMS43NSIvPjxjaXJjbGUgY3g9IjIyLjQiIGN5PSIzNS42IiByPSIxLjI1Ii8+PGNpcmNsZSBjeD0iMjgiIGN5PSIzOSIgcj0iMS42Ii8+PGNpcmNsZSBjeD0iMzQiIGN5PSI0MCIgcj0iMS4xNSIvPjwvZz48L2c+PC9zdmc+Cg==" type="image/svg+xml">
@@ -2699,7 +2699,7 @@ function picture(s,width=1536,height=1024,pose=viewFor()){
 
 return {viewFor,raster,paintModel,picture};
 })();
-const {uvOnAtlas,pigmentMap,scaleMaps}=(()=>{
+const {uvOnAtlas,pigmentMap,scaleMaps,normalMaps}=(()=>{
 // Separate UV islands for flank, left/right eye, eyelids, jaw, limbs and tongue.
 // Keeping the atlas stable is important: changing a pigment must never move scales.
 const {PI,min,max,cos,sin,sqrt,floor,imul,abs}=Math;
@@ -2736,8 +2736,19 @@ function walk(size,paint){
  }
  return new Uint8Array(out.buffer);
 }
+let sharedRelief;
 function pigmentMap(state,size=1536){
- return walk(size,makeSkin(state,true,true));
+ const paint=makeSkin(state,true,true),relief=sharedRelief||(sharedRelief=scaleMaps());
+ return walk(size,(out,i,p,u,v,...args)=>{
+   paint(out,i,p,u,v,...args);
+   if(![1,2,4,6,7,13,14].includes(p)){
+     const j=i/4,x=j%size,y=floor(j/size),a=(floor(y*2048/size)*2048+floor(x*2048/size))*4;
+     const h=relief[a]/255;
+     // Slight pigment occlusion between individual scales; avoid changing morph hue.
+     const tone=1-(state.grain/100)*.26*(1-h)**1.6;
+     out[i]*=tone;out[i+1]*=tone;out[i+2]*=tone;
+   }
+ });
 }
 function rand(x,y){
  let z=imul(x,1597334677)^imul(y,3812015801);
@@ -2747,7 +2758,8 @@ function rand(x,y){
 // Height in red, roughness in green, occlusion in blue. Two irregular scales
 // of granulation with softer ventral scutes and larger dorsal tubercles.
 function scaleMaps(size=2048){
- return walk(size,(out,i,p,u,v)=>{
+ if(size===2048&&sharedRelief)return sharedRelief;
+ const result=walk(size,(out,i,p,u,v)=>{
    if(p===1||p===2||p===4||p===14){
      out[i]=127;out[i+1]=p===14?75:119;out[i+2]=255;return
    }
@@ -2778,9 +2790,25 @@ function scaleMaps(size=2048){
    if(isBody&&u>12.8)height-=.049*max(0,-cos((u-12.75)*17.2))**6;
    out[i]=255*(p===3||p===15?.44+(height-.44)*.46:height)*fine;out[i+1]=255*rough;out[i+2]=232+height*23;
  });
+ if(size===2048)sharedRelief=result;
+ return result;
+}
+// Tangent-space micro normals from the actual repeated scale relief, applied
+// to the three-dimensional mesh. Unlike screen-space shading these rotate
+// with the animal and remain visible from every camera angle.
+function normalMaps(height,width=2048){
+ const out=new Uint8Array(height.length),rows=width/2;
+ for(let y=0;y<rows;y++)for(let x=0;x<width;x++){
+  const i=(y*width+x)*4;
+  const dx=(height[(y*width+min(width-1,x+1))*4]-height[(y*width+max(0,x-1))*4])/255;
+  const dy=(height[(min(rows-1,y+1)*width+x)*4]-height[(max(0,y-1)*width+x)*4])/255;
+  const a=-dx*3.7,b=-dy*3.7,n=1/Math.hypot(a,b,1);
+  out[i]=128+127*a*n;out[i+1]=128+127*b*n;out[i+2]=128+127*n;out[i+3]=255;
+ }
+ return out;
 }
 
-return {uvOnAtlas,pigmentMap,scaleMaps};
+return {uvOnAtlas,pigmentMap,scaleMaps,normalMaps};
 })();
 const {getThree,lensSettings,createStudio}=(()=>{
 const {sin,cos,min,max,atan,PI}=Math;
@@ -2864,8 +2892,8 @@ function setupStudio(T,view){
  }
  // A shared height and roughness texture carries all microstructure. Colour
  // may be regenerated independently without rebuilding the animal or the maps.
- const relief=texture(scaleMaps(),2048);
- const skin=new T.MeshStandardMaterial({metalness:0,roughness:1,bumpMap:relief,bumpScale:.012,roughnessMap:relief,vertexColors:true,side:T.DoubleSide});
+ const heights=scaleMaps(),relief=texture(heights,2048),microNormal=texture(normalMaps(heights),2048);
+ const skin=new T.MeshStandardMaterial({metalness:0,roughness:1,normalMap:microNormal,normalScale:new T.Vector2(.8,.8),roughnessMap:relief,vertexColors:true,side:T.DoubleSide});
  const iris=new T.MeshStandardMaterial({roughness:.43,metalness:0,side:T.DoubleSide});
  const oral=new T.MeshPhysicalMaterial({roughness:.29,clearcoat:.46,clearcoatRoughness:.18,side:T.DoubleSide});
  const glass=new T.MeshPhysicalMaterial({color:0xededf6,transparent:true,roughness:.074,metalness:0,clearcoat:1,clearcoatRoughness:.028,opacity:.105,ior:1.38,specularIntensity:1,depthWrite:false,side:T.FrontSide,envMapIntensity:1.45});
@@ -2962,12 +2990,12 @@ function setupStudio(T,view){
   camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
   floor.visible=footShadow.visible=pose.pitch>.019;
   lights(pose.light);
-  skin.bumpScale=s.grain*.00029;
+  skin.normalScale.set(s.grain*.0115,s.grain*.0115);
   renderer.render(scene,camera);
   return view;
  }
  function dispose(){
-  for(const item of [geo,clearGeo,albedo,skin,iris,glass,oral,relief,footShadow.material.map,footShadow.material,footShadow.geometry,floor.material,floor.geometry,envTarget,key.shadow,renderer])item?.dispose?.();
+  for(const item of [geo,clearGeo,albedo,skin,iris,glass,oral,relief,microNormal,footShadow.material.map,footShadow.material,footShadow.geometry,floor.material,floor.geometry,envTarget,key.shadow,renderer])item?.dispose?.();
  }
  return {draw,dispose,canvas:view};
 }
