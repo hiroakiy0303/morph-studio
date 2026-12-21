@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="morph-model-revision" content="5.0-biophysical-20261222">
+<meta name="morph-model-revision" content="5.1-biophysical-20261222">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MCIgZmlsbD0iI2YzNmQyNiI+CjxnIHRyYW5zZm9ybT0icm90YXRlKC0yNiAyNiAyNSkiPgo8cGF0aCBkPSJNMjQgM2MtNCAxLTggOC03IDExIDEgMyA1IDIgNSA2LTUgOSAxIDE1IDkgMTYgOCAxIDExLTYgOS0xMC0yLTQtNi0zLTctMS0yIDIgMSA1IDMgMy0xIDEtMS0yIDEtMSAyIDMtMyA1LTYgMy03LTYgMS0xNCA5LTEwIDEwIDUgNyAyMS00IDI0LTE0IDQtMjYtNi0yMy0xOCAxLTUgNC03IDItMTAtNC01IDMtMTIgOS0xM1oiLz4KPHBhdGggZD0iTTE3IDE5cS00LTUtOS0ybC0yLTRtMTUgN3E2IDIgNy01bDQtMU0xNyAzMXEtOS0xLTggNmwtNCAxbTE3LTRxMSA3LTUgOGwxIDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzNmQyNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjMuNSIvPgo8cGF0aCBkPSJNNiAxNCAzIDEzbTMgMCAxLTNtMjUgNCAyLTNtLTIgMyAzIDFNNSAzOGwtMiAzbTItMy0zLTFtMTYgOS0yIDJtMi0yIDMgMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjM2ZDI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMS45Ii8+CjxnIGZpbGw9IndoaXRlIj48Y2lyY2xlIGN4PSIxOC41IiBjeT0iMTEiIHI9IjEuNjUiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjExIiByPSIxLjU1Ii8+PGNpcmNsZSBjeD0iMTciIGN5PSIyNCIgcj0iMS4zNSIvPjxjaXJjbGUgY3g9IjE5LjUiIGN5PSIyOSIgcj0iMS43NSIvPjxjaXJjbGUgY3g9IjIyLjQiIGN5PSIzNS42IiByPSIxLjI1Ii8+PGNpcmNsZSBjeD0iMjgiIGN5PSIzOSIgcj0iMS42Ii8+PGNpcmNsZSBjeD0iMzQiIGN5PSI0MCIgcj0iMS4xNSIvPjwvZz48L2c+PC9zdmc+Cg==" type="image/svg+xml">
@@ -2274,6 +2274,14 @@ function marks(s){
    const mask=[[2.17,0],[2.59,-.75],[2.62,.72],[1.4,.17],[3.24,0]];
    for(let i=0;i<s.head;i++)blot(...mask[i],.28,.30);
   }else spots(s.head,s.band>0?1.26:.53,3.43,R*.78,1.82,.72);
+  // Smaller independently placed macules on the lateral jaw and throat.
+  if(s.head>7&&s.band===0){
+   rand=rng(4167+s.seed*193);
+   for(const side of [-1,1])for(let i=0;i<Math.min(26,Math.round(s.head*.69));i++){
+    const x=.35+rand()*2.8,y=side*(1.65+rand()*1.02),r=(.065+rand()*.105)*(.70+s.spot*.006);
+    blot(x,y,r,r*(.73+rand()*.63),.64+rand()*.31);
+   }
+  }
   rand=rng(1973+s.seed*239);
   spots(s.dots,3.52,12.32,R,1.76,.75);
   rand=rng(8953+s.seed*607);
@@ -2397,8 +2405,8 @@ function makeSkin(s,fast=false,asMap=false){
     }
     if(eclipse===2&&head)underside=max(underside,clip((.54-u+.085*wave)*6));
     if(head){underside=max(underside,clip((av-1.70-.10*sin(u*1.67)+.057*sin(u*11+v*3))*10));
-      if(!noPattern&&s.head>7&&s.band===0){const lips=clip((av-1.41)*3)*clip((2.7-av)*4);const blot=clip((sin(u*18+v*11)+.77*sin(u*32-v*8)+.43*sin(u*51+v*27)-.86)*1.8);spot=max(spot,lips*blot*min(.91,s.head/24));}}
-    pink=tail?.22:(head?.085+.13*underside:.055);
+      if(!noPattern)spot*=1-.84*clip((av-2.40)*2.1);}
+    pink=tail?.22:(head?.055+.085*underside:.055);
     V=v*(head?min(1.01,.055+.87*sqrt(max(0,u))):tail?max(.27,1-(u-15)*.096):1.27);
     if(head&&u<1)U=sqrt(u)*(.81+.19*u);
    }else if(part>=8&&part<=11){
@@ -2410,13 +2418,15 @@ function makeSkin(s,fast=false,asMap=false){
     V=v*.36;
    }else if(part===3||part===15){
      spot=clip((.085-u)*10)*.16;V=v*.21;U=u*.62;
-     const lidPig=clip((sin(v*6+1.8*sin(u*9))+.67*sin(v*13-u*8)-.43)*1.3);
+     const px=min(1175,max(0,floor((1.62+.47*cos(v)*(1+u))*50))),py=min(419,max(0,floor(210+(1.23+.47*sin(v)*(1+u))*65)));
+     const lidPig=field[py*1176+px]/255;
      if(!noPattern)spot=max(spot,lidPig*clip((u-.32)*2.1)*min(.83,s.head/21));
      pink=.12*clip((.16-u)*7);underside=.24*clip((.20-u)*6);darkness*=.97;
    }else if(part===12){
      pink=.22;underside=.22+.49*clip((av-1.52)*2);V=v*.086;darkness*=.91;
    }else if(part===4){cr=71;cg=32;cb=33}
-   else if(part===5){pink=.11;underside=.81;darkness*=.90;if(!noPattern&&s.head>7&&s.band===0)spot=clip((sin(u*18+1.95)+.67*sin(u*32-1.9)+.43*sin(u*51+.51)-.94)*1.9)*min(.94,s.head/24); }
+   else if(part===5){pink=.065;underside=.83;darkness*=.90;
+     if(!noPattern&&s.head>7&&s.band===0){const px=min(1175,max(0,floor(u*50))),py=min(419,Math.round(210+(1.78+v*.17)*65));spot=field[py*1176+px]/255*.95;} }
    else if(part===13){pink=.03;underside=.97;darkness*=.22}
    else if(part===6||part===7){
      cr=52;cg=24;cb=20;
@@ -2770,13 +2780,13 @@ function walk(size,paint){
  }
  return new Uint8Array(out.buffer);
 }
-let sharedRelief;
+const reliefCache=new Map();
 function pigmentMap(state,size=1536){
- const paint=makeSkin(state,true,true),relief=sharedRelief||(sharedRelief=scaleMaps());
+ const paint=makeSkin(state,true,true),res=size>2048?3072:2048,relief=scaleMaps(res);
  return walk(size,(out,i,p,u,v,...args)=>{
    paint(out,i,p,u,v,...args);
    if(![1,2,4,6,7,13,14].includes(p)){
-     const j=i/4,x=j%size,y=floor(j/size),a=(floor(y*2048/size)*2048+floor(x*2048/size))*4;
+     const j=i/4,x=j%size,y=floor(j/size),a=(floor(y*res/size)*res+floor(x*res/size))*4;
      const h=relief[a]/255;
      // Slight pigment occlusion between individual scales; avoid changing morph hue.
      const tone=1-(state.grain/100)*.26*(1-h)**1.6;
@@ -2805,7 +2815,7 @@ function cells(x,y){
 // Height in red, roughness in green, occlusion in blue. Two irregular scales
 // of granulation with softer ventral scutes and larger dorsal tubercles.
 function scaleMaps(size=2048){
- if(size===2048&&sharedRelief)return sharedRelief;
+ if(reliefCache.has(size))return reliefCache.get(size);
  const result=walk(size,(out,i,p,u,v)=>{
    if(p===1||p===2||p===4||p===14){
      out[i]=127;out[i+1]=p===14?75:119;out[i+2]=255;return
@@ -2845,7 +2855,7 @@ function scaleMaps(size=2048){
    if(isBody&&u>12.8)height-=.049*max(0,-cos((u-12.75)*17.2))**6;
    out[i]=255*(p===3||p===15?.44+(height-.44)*.84:height)*fine;out[i+1]=255*rough;out[i+2]=232+height*23;
  });
- if(size===2048)sharedRelief=result;
+ if(size===2048||size===3072)reliefCache.set(size,result);
  return result;
 }
 // Tangent-space micro normals from the actual repeated scale relief, applied
@@ -2949,6 +2959,7 @@ function setupStudio(T,view){
  // A shared height and roughness texture carries all microstructure. Colour
  // may be regenerated independently without rebuilding the animal or the maps.
  const heights=scaleMaps(),relief=texture(heights,2048),microNormal=texture(normalMaps(heights),2048);
+ let highRelief=null,highNormal=null;
  const skin=new T.MeshPhysicalMaterial({metalness:0,roughness:1,clearcoat:.10,clearcoatRoughness:.48,normalMap:microNormal,normalScale:new T.Vector2(.7,.7),roughnessMap:relief,vertexColors:true,side:T.DoubleSide});
  // Approximate thin-tissue subsurface scattering, not a transparent exterior.
  // The anatomical thickness mask and melanin-dependent coefficient prevent
@@ -2966,9 +2977,9 @@ function setupStudio(T,view){
    #endif
    #include <opaque_fragment>`);
  };
- const iris=new T.MeshPhysicalMaterial({roughness:.25,metalness:0,clearcoat:.9,clearcoatRoughness:.08,ior:1.38,specularIntensity:.94,envMapIntensity:1.16,side:T.DoubleSide});
+ const iris=new T.MeshPhysicalMaterial({roughness:.29,metalness:0,clearcoat:.7,clearcoatRoughness:.08,ior:1.38,specularIntensity:.94,envMapIntensity:1.16,side:T.DoubleSide});
  const oral=new T.MeshPhysicalMaterial({roughness:.29,clearcoat:.46,clearcoatRoughness:.18,side:T.DoubleSide});
- const glass=new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,roughness:.05,metalness:0,clearcoat:1,clearcoatRoughness:.025,opacity:.16,ior:1.38,specularIntensity:1,depthWrite:false,side:T.FrontSide,envMapIntensity:1.45});
+ const glass=new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,roughness:.05,metalness:0,clearcoat:1,clearcoatRoughness:.025,opacity:.135,ior:1.38,specularIntensity:1,depthWrite:false,side:T.FrontSide,envMapIntensity:1.45});
  const footShadow=new T.Mesh(new T.PlaneGeometry(25,18),new T.MeshBasicMaterial({transparent:true,opacity:.83,depthWrite:false,toneMapped:false}));
  footShadow.rotation.x=-PI/2;footShadow.position.y=.001;footShadow.renderOrder=-2;scene.add(footShadow);
  function contact(raw){
@@ -2986,7 +2997,7 @@ function setupStudio(T,view){
    const tex=new T.CanvasTexture(image);tex.colorSpace=T.SRGBColorSpace;
    footShadow.material.map?.dispose();footShadow.material.map=tex;footShadow.material.needsUpdate=true;
  }
- let raw=null,model,cornea,geo,clearGeo,attr,albedo,eyeAlbedo,currentKey='',resolution=0;
+ let raw=null,model,cornea,geo,clearGeo,attr,albedo,eyeAlbedo,currentKey='',resolution=0,eyeKey='',eyeResolution=0;
  const position=new T.Vector3();
  function setupMesh(rest,animated){
   if(model){scene.remove(model,cornea);geo.dispose();clearGeo.dispose()}
@@ -3041,7 +3052,10 @@ function setupStudio(T,view){
  }
  function draw(s,pose,w,h,fast=false,photo=false){
   const unique=JSON.stringify([s.hue,s.sat,s.light,s.black,s.headBlack,s.tailBlack,s.contrast,s.dots,s.spot,s.head,s.band,s.coverage,s.pattern,s.stripe,s.carrot,s.side,s.lavender,s.eyeL,s.eyeR,s.iris,s.pupil,s.seed,s.g,s.grain]);
-  const mapSize=photo||pose.focus>=2&&!fast?2048:fast?384:1536;
+  const macro=photo||pose.focus>=1&&!fast;
+  const mapSize=macro?3072:fast?384:1536;
+  if(macro&&!highRelief){const heights=scaleMaps(3072);highRelief=texture(heights,3072);highNormal=texture(normalMaps(heights,3072),3072);}
+  skin.normalMap=macro?highNormal:microNormal;skin.roughnessMap=macro?highRelief:relief;
   if(unique!==currentKey||mapSize>resolution){
     const map=texture(pigmentMap(s,mapSize),mapSize,true);
     for(const material of [skin,oral]){
@@ -3049,9 +3063,10 @@ function setupStudio(T,view){
       material.map=map;
     }
     albedo?.dispose();albedo=map;
-    const ew=fast?512:1024,e=texture(eyeMap(s,ew),ew,true);if(!iris.map)iris.needsUpdate=true;iris.map=e;eyeAlbedo?.dispose();eyeAlbedo=e;
     resolution=mapSize;currentKey=unique;
   }
+  const nextEyeKey=JSON.stringify([s.g,s.iris,s.eyeL,s.eyeR,s.pupil,s.seed]),ew=fast?512:1024;
+  if(nextEyeKey!==eyeKey||ew>eyeResolution){const e=texture(eyeMap(s,ew),ew,true);if(!iris.map)iris.needsUpdate=true;iris.map=e;eyeAlbedo?.dispose();eyeAlbedo=e;eyeKey=nextEyeKey;eyeResolution=ew;}
   if(renderer.getContext().isContextLost())throw Error('WebGL context lost');
   if(view.width!==w||view.height!==h)renderer.setSize(w,h,false);
   if(view.width!==w||view.height!==h)throw Error('Canvas dimensions not supported');
@@ -3072,7 +3087,7 @@ function setupStudio(T,view){
   return view;
  }
  function dispose(){
-  for(const item of [geo,clearGeo,albedo,eyeAlbedo,skin,iris,glass,oral,relief,microNormal,footShadow.material.map,footShadow.material,footShadow.geometry,floor.material,floor.geometry,envTarget,key.shadow,renderer])item?.dispose?.();
+  for(const item of [geo,clearGeo,albedo,eyeAlbedo,skin,iris,glass,oral,relief,microNormal,highRelief,highNormal,footShadow.material.map,footShadow.material,footShadow.geometry,floor.material,floor.geometry,envTarget,key.shadow,renderer])item?.dispose?.();
  }
  return {draw,dispose,canvas:view};
 }
