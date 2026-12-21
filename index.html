@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="morph-model-revision" content="4-anatomy-20261222">
+<meta name="morph-model-revision" content="4.1-anatomy-20261222">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MCIgZmlsbD0iI2YzNmQyNiI+CjxnIHRyYW5zZm9ybT0icm90YXRlKC0yNiAyNiAyNSkiPgo8cGF0aCBkPSJNMjQgM2MtNCAxLTggOC03IDExIDEgMyA1IDIgNSA2LTUgOSAxIDE1IDkgMTYgOCAxIDExLTYgOS0xMC0yLTQtNi0zLTctMS0yIDIgMSA1IDMgMy0xIDEtMS0yIDEtMSAyIDMtMyA1LTYgMy03LTYgMS0xNCA5LTEwIDEwIDUgNyAyMS00IDI0LTE0IDQtMjYtNi0yMy0xOCAxLTUgNC03IDItMTAtNC01IDMtMTIgOS0xM1oiLz4KPHBhdGggZD0iTTE3IDE5cS00LTUtOS0ybC0yLTRtMTUgN3E2IDIgNy01bDQtMU0xNyAzMXEtOS0xLTggNmwtNCAxbTE3LTRxMSA3LTUgOGwxIDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzNmQyNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjMuNSIvPgo8cGF0aCBkPSJNNiAxNCAzIDEzbTMgMCAxLTNtMjUgNCAyLTNtLTIgMyAzIDFNNSAzOGwtMiAzbTItMy0zLTFtMTYgOS0yIDJtMi0yIDMgMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjM2ZDI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMS45Ii8+CjxnIGZpbGw9IndoaXRlIj48Y2lyY2xlIGN4PSIxOC41IiBjeT0iMTEiIHI9IjEuNjUiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjExIiByPSIxLjU1Ii8+PGNpcmNsZSBjeD0iMTciIGN5PSIyNCIgcj0iMS4zNSIvPjxjaXJjbGUgY3g9IjE5LjUiIGN5PSIyOSIgcj0iMS43NSIvPjxjaXJjbGUgY3g9IjIyLjQiIGN5PSIzNS42IiByPSIxLjI1Ii8+PGNpcmNsZSBjeD0iMjgiIGN5PSIzOSIgcj0iMS42Ii8+PGNpcmNsZSBjeD0iMzQiIGN5PSI0MCIgcj0iMS4xNSIvPjwvZz48L2c+PC9zdmc+Cg==" type="image/svg+xml">
@@ -2034,8 +2034,8 @@ function mesh(s,lod=1) {
    const edge=(angle-seam)*h;
    const muzzle=smooth(.014,.46,d)*(1-smooth(2.13,2.7,d));
    const scute=.93+.071*cos(35.7*d+1.42*sin(6.8*d))+.046*sin(72*d+.517);
-   lateral+=.273*brow-.142*orbit+.069*cheek;
-   height+=.154*brow+.035*cheek+.074*gauss(angle-.461,.389)*eye;
+   lateral+=.215*brow-.142*orbit+.069*cheek;
+   height+=.108*brow+.035*cheek+.074*gauss(angle-.461,.389)*eye;
    const ridge=.054*gauss(edge+.077,.063)+.037*gauss(edge-.079,.056)-.012*gauss(edge,.026);
    lateral+=muzzle*ridge*scute;
    const blend=smooth(2.38,3.57,d);
@@ -2094,8 +2094,8 @@ function mesh(s,lod=1) {
  }
  const eyeFrames=[];
  for(const k of [-1,1]){
-   const C=head(1.56,.558,k*1.121),U=unit(add(scale(B,k),A,-.551)),V=unit(add(U,up,.223)),H=unit(add(A,B,.551*k)),W=scale(unit(cross3(V,H)),k);
-   const part=k===1?1:2,rx=.465,ry=.367;
+   const C=head(1.59,.475,k*1.145),U=unit(add(scale(B,k),A,-.551)),V=unit(add(U,up,.223)),H=unit(add(A,B,.551*k)),W=scale(unit(cross3(V,H)),k);
+   const part=k===1?1:2,rx=.398,ry=.324;
    eyeFrames.push({C,V,H,W,rx,ry,k,part});
    const eyePt=(a,r,dep)=>{
      const ox=cos(a)*r,oy=sin(a)*r;
@@ -2104,18 +2104,18 @@ function mesh(s,lod=1) {
    };
    grid(steps(16),steps(72),part,(f,t)=>{
      const a=t*TAU,r=.0002+.9998*f;
-     return [...eyePt(a,r,.038+.257*Math.sqrt(1-r*r*.972)),r*cos(a),r*sin(a),1];
+     return [...eyePt(a,r,.032+.215*Math.sqrt(1-r*r*.972)),r*cos(a),r*sin(a),1];
    },true,-k);
    // The two mobile eyelids share an almond aperture. Taper the lid rim into
    // the socket so the silhouette stays continuous when viewed head-on.
-   const lidProfile=[[0,.965,.12],[.103,.978,.147],[.216,1.023,.168],[.316,1.096,.164],[.454,1.154,.121],[.542,1.191,.087],[.641,1.251,.102],[.781,1.339,.057],[1,1.532,-.267]];
+   const lidProfile=[[0,.965,.089],[.103,.978,.110],[.216,1.023,.124],[.316,1.096,.122],[.454,1.154,.101],[.542,1.191,.077],[.641,1.251,.063],[.781,1.339,.025],[1,1.532,-.24]];
    let lid;
    grid(steps(20),steps(74),3,(f,t)=>{
      if(!t)lid=curve(lidProfile,f);
      const a=t*TAU;
      const r=lid[0]+f*(.085*sin(a)+.039*cos(a));
      const h=lid[1]+.032*sin(a)+.007*gauss(f-.254,.148)*sin(34*a);
-     return [...eyePt(a,r,h),f,a,.793+.192*sin(f*PI)-.081*gauss(f-.554,.061)];
+     return [...eyePt(a,r,h),f,a,.90+.079*sin(f*PI)-.035*gauss(f-.554,.061)];
    },true,-k);
    // Labial seam and lower row of pale shields. The surface is evaluated
    // directly from the skull profile to avoid a tubular rim at the jaw.
@@ -2389,8 +2389,8 @@ function makeSkin(s,fast=false,asMap=false){
     if(eclipse===2)underside=max(underside,clip((u-2.65)*1.7));
     V=v*.36;
    }else if(part===3||part===15){
-     spot=clip((.15-u)*10)*.88;V=v*.49;U=u*(part===15?.46:.292);
-     darkness*=.84;
+     spot=clip((.085-u)*10)*.36;V=v*.21;U=u*.62;
+     darkness*=.95;
    }else if(part===12){
      pink=.22;underside=.22+.49*clip((av-1.52)*2);V=v*.086;darkness*=.91;
    }else if(part===4){cr=71;cg=32;cb=33}
@@ -2495,7 +2495,7 @@ function lids(a,{start,nu,nv,k:{eye,sign}},blink){
   for(let j=0;j<=nv;j++){
    const f=j/nv,mix=blink*(1-f);
    const yy=span*(sign*(.964-1.006*mix)+.126*mix);
-   const d=.063+.258*sqrt(max(.01,1-.972*(xx*xx+yy*yy)))+.024*sin(PI*f);
+   const d=.052+.218*sqrt(max(.01,1-.972*(xx*xx+yy*yy)))+.024*sin(PI*f);
    let q=10*(start+i*(nv+1)+j);
    const w=ry*yy*(1-.119*xx*xx)-.019*xx;
    for(let h=0;h<3;h++){
@@ -2757,7 +2757,7 @@ function scaleMaps(size=2048){
      V*=u<3.45?min(1.04,.055+.87*sqrt(max(0,u))):u<12.8?1.28:max(.3,1.07-.095*max(0,u-14.6));
      if(u<1)U=sqrt(u)*(.81+.19*u);
    }else if(p>=8&&p<=11)V*=.38;
-   else if(p===3||p===15){U*=.336;V*=.468}
+   else if(p===3||p===15){U*=.62;V*=.21}
    else if(p===5)V*=.152;
    else{V*=.092;U*=.72}
    const belly=isBody?sat((side-1.83)*3):0;
@@ -2776,7 +2776,7 @@ function scaleMaps(size=2048){
      height+=t**.62*(1.10-.84*height);rough-=.18*t;
    }
    if(isBody&&u>12.8)height-=.049*max(0,-cos((u-12.75)*17.2))**6;
-   out[i]=255*height*fine;out[i+1]=255*rough;out[i+2]=232+height*23;
+   out[i]=255*(p===3||p===15?.44+(height-.44)*.46:height)*fine;out[i+1]=255*rough;out[i+2]=232+height*23;
  });
 }
 
