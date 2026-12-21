@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="morph-model-revision" content="11.0-softlight-20261222">
+<meta name="morph-model-revision" content="11.1-softlight-20261222">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MCIgZmlsbD0iI2YzNmQyNiI+CjxnIHRyYW5zZm9ybT0icm90YXRlKC0yNiAyNiAyNSkiPgo8cGF0aCBkPSJNMjQgM2MtNCAxLTggOC03IDExIDEgMyA1IDIgNSA2LTUgOSAxIDE1IDkgMTYgOCAxIDExLTYgOS0xMC0yLTQtNi0zLTctMS0yIDIgMSA1IDMgMy0xIDEtMS0yIDEtMSAyIDMtMyA1LTYgMy03LTYgMS0xNCA5LTEwIDEwIDUgNyAyMS00IDI0LTE0IDQtMjYtNi0yMy0xOCAxLTUgNC03IDItMTAtNC01IDMtMTIgOS0xM1oiLz4KPHBhdGggZD0iTTE3IDE5cS00LTUtOS0ybC0yLTRtMTUgN3E2IDIgNy01bDQtMU0xNyAzMXEtOS0xLTggNmwtNCAxbTE3LTRxMSA3LTUgOGwxIDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzNmQyNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjMuNSIvPgo8cGF0aCBkPSJNNiAxNCAzIDEzbTMgMCAxLTNtMjUgNCAyLTNtLTIgMyAzIDFNNSAzOGwtMiAzbTItMy0zLTFtMTYgOS0yIDJtMi0yIDMgMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjM2ZDI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMS45Ii8+CjxnIGZpbGw9IndoaXRlIj48Y2lyY2xlIGN4PSIxOC41IiBjeT0iMTEiIHI9IjEuNjUiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjExIiByPSIxLjU1Ii8+PGNpcmNsZSBjeD0iMTciIGN5PSIyNCIgcj0iMS4zNSIvPjxjaXJjbGUgY3g9IjE5LjUiIGN5PSIyOSIgcj0iMS43NSIvPjxjaXJjbGUgY3g9IjIyLjQiIGN5PSIzNS42IiByPSIxLjI1Ii8+PGNpcmNsZSBjeD0iMjgiIGN5PSIzOSIgcj0iMS42Ii8+PGNpcmNsZSBjeD0iMzQiIGN5PSI0MCIgcj0iMS4xNSIvPjwvZz48L2c+PC9zdmc+Cg==" type="image/svg+xml">
@@ -2492,7 +2492,7 @@ function pigmentAt(bins,x,y){
 function marks(s){
  const key=[s.dots,s.spot,s.head,s.band>0,s.pattern,s.seed].join('|');
  if(fieldMemo.has(key))return fieldMemo.get(key);
- const field=new Array(bucketsAcross*bucketsDown);
+ const body=new Array(bucketsAcross*bucketsDown),limbs=[];let field=body;
  let rand=rng(331+s.seed*71);
  function blot(x,y,rx,ry,ink=1){
    const b=rand()*6.28,k=rand()*6.28;
@@ -2534,23 +2534,57 @@ function marks(s){
   rand=rng(1973+s.seed*239);
   spots(s.dots,3.52,12.32,R,1.76,.75);
   rand=rng(8953+s.seed*607);
-  for(let i=0;i<7;i++)for(let j=-3;j<=3;j++){
-   const x=13.6+i*1.38+rand()*.43,amt=1-(x-13.5)*.039;
-   const y=.645*j+rand()*.24;
-   // Vary the edges of the caudal bands without moving their ring centres.
-   blot(x+.085*sin(2.64*y+i),y,.39*amt,.346+rand()*.14,.93+.07*rand());
+  // Incomplete saddles and smaller independent marks along the tail.
+  // Width follows the taper; the ventral seam stays unpigmented.
+  for(let i=0;i<7;i++){
+   const x=13.55+i*1.37+rand()*.52,amt=1-.047*(x-13.5);
+   const scatter=s.pattern==='bands'?.055:s.dots>=50?.318:.161;
+   const n=i<4?7:5,angle=rand()*6.28;
+   for(let j=0;j<n;j++){
+    const y=(j-(n-1)*.5)*(3.86/n)+.23*(rand()-.5);
+    const center=x+.15*sin(2.4*y+angle)+(rand()-.5)*1.8*scatter;
+    const r=(.264+.167*rand())*amt;
+    if(rand()<scatter*.61&&i<5)continue;
+    blot(center,y,r,(.242+.214*rand())*(7/n),.85+.15*rand());
+   }
+   if(i<6){
+    const amount=1+Math.floor(rand()*3+s.dots*.028);
+    for(let j=0;j<amount;j++){
+      const r=(.093+.12*rand())*amt;
+      blot(x+.49+.42*rand(),3.68*(rand()-.5),r,r*(.95+rand()*.64)/amt,.73+.25*rand());
+    }
+   }
+  }
+  // Separate surface coordinates on each limb. An angular dot on the
+  // narrow wrist needs a wider arc than one of the same size on the thigh.
+  for(let part=8;part<=11;part++){
+   rand=rng(1747+383*s.seed+part*2699);
+   field=limbs[part-8]=new Array(bucketsAcross*bucketsDown);
+   const hind=part>=10,length=hind?4.6:4.1,placed=[];
+   const amount=Math.round((hind?1.17:1)*Math.min(30,s.dots*.34));
+   for(let i=0;i<amount;i++){
+     let x,y,rad,r;
+     for(let j=0;j<28;j++){
+       x=.46+rand()*(length-.97);y=(rand()-.5)*3.66;
+       const t=x/length;
+       rad=(hind?.55:.48)-.178*feather((t-.14)*3.1)-.143*feather((t-.55)*4.9);
+       r=(.062+.065*rand())*(.72+.006*s.spot)*min(1.22,rad*3.06+.05);
+       if(!placed.some(p=>(x-p.x)**2+((y-p.y)*rad)**2<((r+p.r)*1.05)**2))break;
+     }
+     placed.push({x,y,r});blot(x,y,r*(.86+.26*rand()),r/rad,.7+.29*rand());
+   }
   }
  }
- fieldMemo.set(key,field);
+ const marks={body,limbs};fieldMemo.set(key,marks);
  if(fieldMemo.size>5)fieldMemo.delete(fieldMemo.keys().next().value);
- return field;
+ return marks;
 }
 function makeSkin(s,fast=false,asMap=false){
  const [t,r,b,snow,eclipse,bliz,murp]=s.g;
  const alb=t===2||r===2||b===2;
  const noPattern=s.pattern==='none'||bliz===2||murp===2;
  const ink=r===2?[211,155,118]:t===2?[164,101,72]:b===2?[143,77,75]:[34,25,27];
- const field=marks(s);
+ const {body:field,limbs}=marks(s);
  const iris=irisColors[s.iris]||irisColors.silver;
  const sat=s.sat*.01,light=s.light*2.55;
  const base=[light,light*(1-sat+sat*s.hue/60),light*(1-sat)];
@@ -2622,8 +2656,8 @@ function makeSkin(s,fast=false,asMap=false){
     if(tail){
       const a=tailWeight;
       cr=blend(cr,blend(232,247,carot),a);
-      cg=blend(cg,blend(210,117,carot),a);
-      cb=blend(cb,blend(212,30,carot),a);
+      cg=blend(cg,blend(216,117,carot),a);
+      cb=blend(cb,blend(210,30,carot),a);
       if(bliz===2||murp===2) {cr=baseL[0];cg=baseL[1];cb=baseL[2]}
       if(murp===2&&bliz!==2){const soft=clip(s.lavender*.017)*a;cr=blend(cr,201,soft);cg=blend(cg,179,soft);cb=blend(cb,208,soft)}
     }
@@ -2661,7 +2695,7 @@ function makeSkin(s,fast=false,asMap=false){
     if(head){underside=max(underside,faceWeight*feather(.5+(av-1.674-.07*sin(u*1.67)+.045*sin(u*11+v*3))*5.5));
       if(!noPattern)spot*=1-.84*faceWeight*clip((av-2.40)*2.1);
     }
-    pink=.055+tailWeight*.165+faceWeight*(-.011+.116*underside+.141*clip(1.16-u*1.57)*clip(av-.64));
+    pink=.055+tailWeight*.11+faceWeight*(-.011+.116*underside+.141*clip(1.16-u*1.57)*clip(av-.64));
     V=v*(head?blend(1.27,min(1.01,.055+.87*sqrt(max(0,u))),faceWeight):tail?blend(1.27,max(.27,1-(u-15)*.096),tailWeight):1.27);
     if(head&&u<1)U=sqrt(u)*(.81+.19*u);
     if(head&&u<.78){
@@ -2677,8 +2711,7 @@ function makeSkin(s,fast=false,asMap=false){
       U=blend(U,y+.72*u+.38,muzzle);V=blend(V,x,muzzle);
     }
    }else if(part>=8&&part<=11){
-    const q=sin(6.32*u+part*33+1.7*sin(v*2.5))+cos(v*4.1+.89*sin(u*6.4+part));
-    if(!noPattern)spot=feather(.5+(q-1.646+s.dots*.007)*2.1)*clip((4.1-u)*3)*min(1,s.dots/13);
+    if(!noPattern)spot=pigmentAt(limbs[part-8],u+.012*sin(12*v+3*u),v+.034*sin(9*u+3*v))*feather((2.42-av)*2.4)*min(1,s.dots/7);
     underside=feather((av-1.81+s.side*.006)*4.5);
     pink=.24*clip((u-3.14)*1.13);
     if(eclipse===2)underside=max(underside,clip((u-2.65)*1.7));
@@ -2716,9 +2749,9 @@ function makeSkin(s,fast=false,asMap=false){
    const coarse=wash(3.6*U+2.2*V,4.4*V-1.86*U,seed+83);
    const fine=wash(14.9*U-7.42*V,13.8*V+9.55*U,seed+13);
    const mottling=fine+.56*coarse;
-   spot=clip(spot+spot*(1-spot)*mottling*1.19)*s.contrast*.01;
-   const tint=1+.065*coarse+.051*fine;
-   const deposit=1+.22*mottling;
+   spot=clip(spot+spot*(1-spot)*mottling*1.61)*s.contrast*.01;
+   const tint=1+.072*coarse+.083*fine;
+   const deposit=1+.31*mottling;
    cr=blend(cr*tint,ink[0]*deposit,spot);
    cg=blend(cg*(tint+.026*coarse),ink[1]*deposit,spot);
    cb=blend(cb*(tint+.042*coarse),ink[2]*deposit,spot);
@@ -2845,7 +2878,7 @@ function pigmentMap(state,size=1536){
      h=(relief[a]*(1-dx)+relief[a+4]*dx)*(1-dy)+(relief[b]*(1-dx)+relief[b+4]*dx)*dy;
    }
    const gap=sat(1-h/194);
-   const tone=1-grain*(p===0?.15:.10)*gap*gap;
+   const tone=1-grain*(p===0?.236:.145)*gap*gap;
    out[i]*=tone;out[i+1]*=tone;out[i+2]*=tone;
  });
 }
@@ -2933,9 +2966,9 @@ function scaleMaps(size=2048){
      const tubercle=exposure>0?exposure*reliefAt(p,true,axis+.041*sin(4*v+3.2*a),turn):0;
      // Fine relief softens near the eye and under the jaw. Larger dorsal
      // tubercles displace the grains underneath and have a smoother crest.
-     const amp=lid?.266:p===12?.324:.455-.163*belly-.072*cheek;
+     const amp=lid?.312:p===12?.34:.491-.163*belly-.06*cheek;
      height=.342+amp*fine+(.97-.342-amp*fine)*tubercle;
-     rough=(lid?.690:.757)-.093*fine-.081*tubercle+.019*belly+.014*sin(7*a+4*v);
+     rough=(lid?.683:.748)-.108*fine-.101*tubercle+.019*belly+.014*sin(7*a+4*v);
      if(body&&u<2.67){
        const labial=fade((side-1.56)*9)*fade((1.99-side)*9)*fade((2.67-u)*3);
        const t=4.38*u+.12*sin(6.7*u)+.036*cos(12*v+5*u),f=t-floor(t);
@@ -3363,7 +3396,7 @@ function setupStudio(T,view,refine){
  const floor=new T.Mesh(new T.PlaneGeometry(56,56),new T.ShadowMaterial({color:0x55493d,opacity:.056,transparent:true,depthWrite:false}));
  floor.rotation.x=-PI/2;floor.position.y=-.018;floor.receiveShadow=true;floor.renderOrder=-3;scene.add(floor);
  const settings={
-  day:[0xfff5e9,1.67,0xdceaff,.39,0xfff4e4,.86,1.01,.58],
+  day:[0xfff5e9,1.78,0xdceaff,.34,0xfff4e4,.945,.88,.535],
   warm:[0xffddba,1.85,0xfff0df,.40,0xffcb98,1.17,.93,.47],
   rim:[0xe2edff,.84,0xffe8db,.33,0xe3efff,2.41,.82,.49]
  };
@@ -3373,7 +3406,7 @@ function setupStudio(T,view,refine){
   key.color.setHex(c);key.intensity=k;fill.color.setHex(f);fill.intensity=g;
   edge.color.setHex(e);edge.intensity=a;hemi.intensity=b;scene.environmentIntensity=d;
   const soft=pose.look==='soft',crisp=pose.look==='clear';
-  film.value.set(1.075*Math.pow(2,(pose.ev||0)/10),soft?.91:crisp?1.095:1.005,soft?.845:crisp?1.01:.947);
+  film.value.set(1.075*Math.pow(2,(pose.ev||0)/10),soft?.923:crisp?1.107:1.038,soft?.845:crisp?1.01:.947);
  }
  function applyResponse(material){
    const prepare=material.onBeforeCompile;
@@ -3412,7 +3445,7 @@ vec3 portraitResponse(vec3 lightValue, vec3 response){
  // may be regenerated independently without rebuilding the animal or the maps.
  const heights=scaleMaps(),relief=texture(heights,2048),microNormal=texture(normalMaps(heights),2048);
  let highRelief=null,highNormal=null;
- const skin=new T.MeshPhysicalMaterial({metalness:0,roughness:1,ior:1.415,specularIntensity:.58,clearcoat:.011,clearcoatRoughness:.63,normalMap:microNormal,normalScale:new T.Vector2(.7,.7),roughnessMap:relief,vertexColors:true,side:T.DoubleSide});
+ const skin=new T.MeshPhysicalMaterial({metalness:0,roughness:1,ior:1.415,specularIntensity:.65,clearcoat:.011,clearcoatRoughness:.63,normalMap:microNormal,normalScale:new T.Vector2(.7,.7),roughnessMap:relief,vertexColors:true,side:T.DoubleSide});
  // Single-pass approximation. Split the diffuse term into surface reflection
  // and longer-range dermal transport. Each light contributes its actual
  // irradiance after shadowing. Keep the scale normals for specular highlights.
@@ -3447,7 +3480,7 @@ vec3 portraitResponse(vec3 lightValue, vec3 response){
     // Shadowed pits and black spots absorb locally, even on a pale morph.
     float pigmentPass=smoothstep(.006,.28,dot(diffuseColor.rgb,vec3(.32,.58,.10)));
     dermalNormal=normalize(mix(normal,nonPerturbedNormal,.86));
-    dermalWeight=tissueScatter*pigmentPass*(.25+.60*vSoftTissue);
+    dermalWeight=tissueScatter*pigmentPass*(.19+.605*vSoftTissue);
     #ifdef USE_ROUGHNESSMAP
       dermalWeight*=.80+.20*texelRoughness.r;
       // Attenuate subpixel specular flashes without blurring the albedo.
@@ -3640,7 +3673,7 @@ vec3 portraitResponse(vec3 lightValue, vec3 response){
   camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
   floor.visible=footShadow.visible=pose.pitch>.019;
   lights(pose);
-  const depth=s.grain*.0077;skin.normalScale.set(depth,depth);
+  const depth=s.grain*.00925;skin.normalScale.set(depth,depth);
   const albino=s.g.slice(0,3).some(a=>a===2);tissue.value=albino?1.09:.94;
   renderer.render(scene,camera);
   return view;
