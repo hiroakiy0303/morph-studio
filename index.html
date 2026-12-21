@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="morph-model-revision" content="10.0-natural-20261222">
+<meta name="morph-model-revision" content="11.0-softlight-20261222">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MCIgZmlsbD0iI2YzNmQyNiI+CjxnIHRyYW5zZm9ybT0icm90YXRlKC0yNiAyNiAyNSkiPgo8cGF0aCBkPSJNMjQgM2MtNCAxLTggOC03IDExIDEgMyA1IDIgNSA2LTUgOSAxIDE1IDkgMTYgOCAxIDExLTYgOS0xMC0yLTQtNi0zLTctMS0yIDIgMSA1IDMgMy0xIDEtMS0yIDEtMSAyIDMtMyA1LTYgMy03LTYgMS0xNCA5LTEwIDEwIDUgNyAyMS00IDI0LTE0IDQtMjYtNi0yMy0xOCAxLTUgNC03IDItMTAtNC01IDMtMTIgOS0xM1oiLz4KPHBhdGggZD0iTTE3IDE5cS00LTUtOS0ybC0yLTRtMTUgN3E2IDIgNy01bDQtMU0xNyAzMXEtOS0xLTggNmwtNCAxbTE3LTRxMSA3LTUgOGwxIDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzNmQyNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjMuNSIvPgo8cGF0aCBkPSJNNiAxNCAzIDEzbTMgMCAxLTNtMjUgNCAyLTNtLTIgMyAzIDFNNSAzOGwtMiAzbTItMy0zLTFtMTYgOS0yIDJtMi0yIDMgMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjM2ZDI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMS45Ii8+CjxnIGZpbGw9IndoaXRlIj48Y2lyY2xlIGN4PSIxOC41IiBjeT0iMTEiIHI9IjEuNjUiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjExIiByPSIxLjU1Ii8+PGNpcmNsZSBjeD0iMTciIGN5PSIyNCIgcj0iMS4zNSIvPjxjaXJjbGUgY3g9IjE5LjUiIGN5PSIyOSIgcj0iMS43NSIvPjxjaXJjbGUgY3g9IjIyLjQiIGN5PSIzNS42IiByPSIxLjI1Ii8+PGNpcmNsZSBjeD0iMjgiIGN5PSIzOSIgcj0iMS42Ii8+PGNpcmNsZSBjeD0iMzQiIGN5PSI0MCIgcj0iMS4xNSIvPjwvZz48L2c+PC9zdmc+Cg==" type="image/svg+xml">
@@ -1007,6 +1007,57 @@ aside{min-height:0}
  #title.long{font-size:clamp(.86rem,4cqw,1rem)}
 }
 @media(max-width:580px){.stage.near .identity{max-width:calc(92% - 115px);padding:6px 8px}.stage.big{container-type:size}}
+
+/* Shared display and capture settings */
+.stage{background:radial-gradient(ellipse at 40% 35%,#fdfcf8,#f1eee7 72%,#e8e3da)}
+.stage:before{opacity:.34}
+.stage .identity,.stage.near .identity{max-width:calc(92% - 197px)}
+.stage.comparing #live,.stage.comparing #threeView{clip-path:inset(0 0 0 var(--divider))}
+#lookButton[aria-expanded=true]{color:white;background:var(--ink)}
+#lookButton.custom:not([aria-expanded=true]){color:var(--ink-orange);background:var(--peach);box-shadow:inset 0 0 0 1px #f5a876}
+#lookPanel{
+ position:absolute;z-index:3;bottom:3.8%;left:50%;transform:translateX(-50%);width:min(94%,680px);
+ display:grid;align-items:center;grid-template-columns:1.32fr 1.2fr 1fr 36px;gap:16px;
+ padding:11px 12px 11px 17px;border-radius:19px;background:#fffffff7;box-shadow:0 6px 25px #30241812,0 1px 3px #4f3e2b10;
+ font-size:.78rem;color:#44463f;
+}
+.stage.lighting :is(.floating,.motion,.rotate-instruct){display:none}
+.stage.lighting #legend{bottom:26%}
+#lookPanel strong{font-weight:650}
+#lookPanel .lamp-group{min-width:0}
+.lamp-group>div{display:grid;grid-template-columns:repeat(3,1fr);border-radius:10px;background:#f2f2ee;padding:3px;gap:1px;margin-top:6px}
+.lamp-group button{height:31px;white-space:nowrap;font-weight:550;font-size:.775rem}
+.lamp-group button[aria-pressed=true]{background:#fff;color:#ac4210;border-radius:8px;box-shadow:0 1px 3px #3c28141a}
+.lamp-value{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.lamp-value input{grid-column:1/-1;width:100%;min-width:0;accent-color:var(--accent);height:37px;margin:6px 0 0}
+.lamp-value output{justify-self:end;font-variant-numeric:tabular-nums}
+.lamp-action{display:flex;flex-direction:column;align-items:center;border-left:1px solid var(--line);padding-left:6px}
+.lamp-action button{width:32px;height:32px;border-radius:50%}
+.lamp-action button:hover{background:var(--pale)}
+@container(max-width:634px){
+ #lookPanel{grid-template-columns:1fr 1fr;gap:6px 10px;padding:10px 14px 7px}
+ #lookPanel .lamp-value{display:flex;gap:8px;align-items:center;grid-column:1/-1;padding-right:76px}
+ .lamp-value input{margin:0;flex:1;height:31px}
+ .lamp-value output{white-space:nowrap;min-width:48px}
+ .lamp-action{flex-direction:row;position:absolute;right:10px;bottom:7px}
+ .lamp-group button{font-size:.757rem}
+ .stage.lighting #legend{bottom:44%}
+}
+@container(max-width:570px){
+ .stage .identity,.stage.near .identity{max-width:calc(92% - 160px)}
+ .stage .identity #sub span{display:none}
+}
+@container(max-width:390px){
+ .tools{gap:4px}
+ .tools .circle{height:32px;width:32px}
+ .stage .identity,.stage.near .identity{max-width:calc(92% - 143px)}
+ .stage.near #title{font-size:.92rem}
+ #lookPanel{padding-inline:9px;column-gap:5px;width:97%}
+ .lamp-group button{font-size:.695rem}
+}
+#photoStudio .ps-angles .ps-range:last-child{grid-column:1/-1}
+#photoStudio .ps-panel{gap:14px}
+@media(min-width:701px){#photoStudio .ps-mat{height:clamp(185px,35dvh,390px)}}
 </style>
 
 </head>
@@ -1033,10 +1084,12 @@ aside{min-height:0}
     <div id="legend" hidden></div>
     <div class="rotate-instruct" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13 18c5-.25 9-2.4 9-5s-4.5-5-10-5S2 10.4 2 13c0 2 2.1 3.3 5.4 4.4l-1.3-3m1.3 3-3.5 1.4M12 4v10"/></svg>ドラッグで回転</div>
     <div class="tools">
+      <button id="lookButton" class="circle" title="照明と色調" aria-label="照明と色調" aria-controls="lookPanel" aria-expanded="false"><i data-icon="sun" data-size="20"></i></button>
       <button data-action="photo" class="circle shoot" title="撮影スタジオ" aria-label="撮影スタジオ"><i data-icon="camera" data-size="21"></i></button>
       <button data-action="compare" class="circle" title="ノーマルと比較" aria-label="ノーマルと比較" aria-pressed="false"><i data-icon="compare" data-size="20"></i></button>
       <button data-action="expand" class="circle" title="拡大表示" aria-label="拡大表示"><i data-icon="expand" data-size="19"></i></button>
     </div>
+    <div id="lookPanel" hidden role="group" aria-label="照明と色調"><div class="lamp-group" role="group" aria-label="照明"><strong>照明</strong><div><button data-light-key="light" data-light-choice="day" aria-pressed="true">自然光</button><button data-light-key="light" data-light-choice="warm" aria-pressed="false">暖色光</button><button data-light-key="light" data-light-choice="rim" aria-pressed="false">輪郭光</button></div></div><div class="lamp-group" role="group" aria-label="色調"><strong>色調</strong><div><button data-light-key="look" data-light-choice="natural" aria-pressed="true">標準</button><button data-light-key="look" data-light-choice="soft" aria-pressed="false">ソフト</button><button data-light-key="look" data-light-choice="clear" aria-pressed="false">鮮明</button></div></div><label class="lamp-value"><strong>露出</strong><output for="lookEV">0.0 EV</output><input type="range" min="-10" max="10" step="1" value="0" aria-label="露出" id="lookEV"></label><div class="lamp-action"><button title="光と色をリセット" aria-label="光と色をリセット" id="lookReset"><i data-icon="reset" data-size="16"></i></button><button title="閉じる" aria-label="照明と色調を閉じる" id="lookClose"><i data-icon="close" data-size="18"></i></button></div></div>
     <button class="motion" data-action="motion" aria-label="動きを止める" aria-pressed="true" title="動きを止める"><i data-icon="pause"></i></button>
     <div class="floating view" aria-label="観察する角度">
       <button data-action="view" data-val="0" aria-pressed="true">全身</button>
@@ -1120,6 +1173,7 @@ const logoSrc="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmc
 (()=>{
 const {icon,hydrate}=(()=>{
 const paths={
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1.6v2M12 20.4v2M1.6 12h2M20.4 12h2M4.65 4.65l1.42 1.42m11.86 11.86 1.42 1.42M19.35 4.65l-1.42 1.42M6.07 17.93l-1.42 1.42',
  play:'M6 4v16l14-8L6 4Z',pause:'M8 5v14m8-14v14',
  dna:'M3 3c7.6 0 10.7 3.2 10 8.7S15 21 21 21M3 21c0-6 3.9-8.7 9.3-8S21 10.6 21 3M6 5l4 4M5 16l3 3m8-14 3 3m-5 7 4 4',
  book:'M12 6c-2-1.8-6-2.4-10-1v14c4-1.5 8-.8 10 1 2-1.8 6-2.5 10-1V5c-4-1.4-8-.8-10 1v14',
@@ -1904,6 +1958,7 @@ function restoreState(old){
 
 return {genes,defaults,patterns,irises,byId,lineById,preset,label,carriers,parent,expressed,identify,nameOf,nameSummary,changed,styleName,geneChange,restoreState};
 })();
+function initAtlasModules(){
 const {unit,scale,add,cross3,corneaDepth,lidSpan,orbit,snoutPoint,mesh}=(()=>{
 /* Coordinates: +Y is up. The dorsal surface is v=0. u measures distance
    along the same spine from the nose to the tip, in model units. */
@@ -2406,23 +2461,48 @@ function irisNet(x,y,seed){
 function rng(seed){return ()=>{seed=(imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
 const irisColors={silver:[177,165,148],gold:[209,158,83],black:[29,24,27],ruby:[183,69,63],ice:[123,169,183],copper:[178,111,75]};
 const fieldMemo=new Map();
+const curve01=t=>t*t*(3-2*t);
+const feather=t=>curve01(clip(t));
+// Continuous pigment variation in anatomical coordinates. Sampling two
+// rotated lattices keeps discolouration from following the UV grid.
+function wash(x,y,seed){
+ const i=floor(x),j=floor(y),a=curve01(x-i),b=curve01(y-j);
+ return blend(blend(h(i,j,seed),h(i+1,j,seed),a),blend(h(i,j+1,seed),h(i+1,j+1,seed),a),b)-.5;
+}
+// The grid is a spatial index only. Evaluate each macule at the requested
+// coordinate instead of magnifying a pre-rasterized mask in a close-up.
+const bucketsAcross=96,bucketsDown=28;
+function pigmentAt(bins,x,y){
+ const bx=floor(x*4),by=floor(14+y*4);
+ if(bx<0||bx>=bucketsAcross||by<0||by>=bucketsDown)return 0;
+ const near=bins[by*bucketsAcross+bx];
+ if(!near)return 0;
+ let result=0;
+ for(let j=0;j<near.length;j++){
+   const s=near[j],u=(x-s.x)*s.ix,v=(y-s.y)*s.iy,q=u*u+v*v;
+   if(q>=s.limit)continue;
+   const edge=sqrt(q)+.081*sin(5*u+3*v+s.b)*cos(5*v-s.k)+.034*sin(14*v-8*u+s.b);
+   // A faint, wider diffusion fringe surrounds the denser pigment core.
+   const d=(.973-edge)*s.scale;
+   const opacity=.81*feather(.5+d)+.19*feather(.53+.48*d);
+   result=max(result,opacity*s.ink);
+ }
+ return result;
+}
 function marks(s){
  const key=[s.dots,s.spot,s.head,s.band>0,s.pattern,s.seed].join('|');
  if(fieldMemo.has(key))return fieldMemo.get(key);
- const w=1176,h=420,field=new Uint8Array(w*h);
+ const field=new Array(bucketsAcross*bucketsDown);
  let rand=rng(331+s.seed*71);
  function blot(x,y,rx,ry,ink=1){
    const b=rand()*6.28,k=rand()*6.28;
-   let j1=max(0,floor((x-rx*1.35)*50)),j2=min(w,(x+rx*1.35)*50);
-   const i1=max(0,floor(210+(y-ry*1.33)*65)),i2=min(h,210+(y+ry*1.33)*65);
-   for(let i=i1;i<i2;i++){
-    const v=(i-210-y*65)/(ry*65);
-    for(let j=j1;j<j2;j++){
-      const u=(j-x*50)/(rx*50);
-      const p=sqrt(u*u+v*v)+.093*sin(5*u+3*v+b)*cos(5*v-k)+.042*sin(14*v-8*u+b);
-      const l=i*w+j;
-      field[l]=max(field[l],255*ink*clip((1.043-p)*8.1));
-    }
+   const scale=max(1.72,min(5.2,(rx+ry)*9.2)),reach=1.09+1.11/scale;
+   const macule={x,y,ix:1/rx,iy:1/ry,ink,b,k,scale,limit:reach*reach};
+   const j1=max(0,floor(4*(x-rx*reach))),j2=min(bucketsAcross-1,floor(4*(x+rx*reach)));
+   const i1=max(0,floor(14+4*(y-ry*reach))),i2=min(bucketsDown-1,floor(14+4*(y+ry*reach)));
+   for(let i=i1;i<=i2;i++)for(let j=j1;j<=j2;j++){
+     const loc=i*bucketsAcross+j;
+     (field[loc]||=[]).push(macule);
    }
  }
  function spots(n,a,b,radius,maxV,spacing){
@@ -2456,7 +2536,9 @@ function marks(s){
   rand=rng(8953+s.seed*607);
   for(let i=0;i<7;i++)for(let j=-3;j<=3;j++){
    const x=13.6+i*1.38+rand()*.43,amt=1-(x-13.5)*.039;
-   blot(x,.645*j+rand()*.24,.39*amt,.346+rand()*.14,.93+.07*rand());
+   const y=.645*j+rand()*.24;
+   // Vary the edges of the caudal bands without moving their ring centres.
+   blot(x+.085*sin(2.64*y+i),y,.39*amt,.346+rand()*.14,.93+.07*rand());
   }
  }
  fieldMemo.set(key,field);
@@ -2525,19 +2607,20 @@ function makeSkin(s,fast=false,asMap=false){
      return;
    }
    const av=abs(v),head=part===0&&u<3.53,tail=part===0&&u>=12.63;
+   const faceWeight=head?feather((3.53-u)*1.79):0,tailWeight=tail?feather((u-12.63)*2.5):0;
    let cr=baseL[0],cg=baseL[1],cb=baseL[2];
-   let darkness=(head||part===3||part===15?s.headBlack:tail?s.tailBlack:s.black)/100*darkRatio;
+   let darkness=(head?blend(s.black,s.headBlack,faceWeight):part===3||part===15?s.headBlack:tail?blend(s.black,s.tailBlack,tailWeight):s.black)/100*darkRatio;
    let spot=0,underside=0,pink=0,muzzlePoint;
    let U=u,V=v;
    if(part===0){
-    let wave=sin(u*4.1+v*5.8+seed)+.57*sin(9.5*v-10.5*u);
-    const uu=u+.034*wave,vv=v+.036*sin(u*6+3*v)+.014*sin(v*14-u*11);
+    const wave=sin(u*4.1+v*5.8+seed)+.57*sin(9.5*v-10.5*u);
+    const uu=u+.029*wave,vv=v+.032*sin(u*6+3*v)+.013*sin(v*14-u*11);
     const vvAbs=abs(vv);
-    const w=1.986-s.side*.0094+(head?.04:0)+wave*.035;
-    underside=clip(.5+(vvAbs-w)*6.4);
+    const w=1.986-s.side*.0094+.04*faceWeight+wave*.035;
+    underside=feather(.5+(vvAbs-w)*3.65);
     const carot=tail?clip(.55+(12.63+.1045*s.carrot-uu)*3.7):0;
     if(tail){
-      const a=clip((uu-12.4)*2.04);
+      const a=tailWeight;
       cr=blend(cr,blend(232,247,carot),a);
       cg=blend(cg,blend(210,117,carot),a);
       cb=blend(cb,blend(212,30,carot),a);
@@ -2547,41 +2630,39 @@ function makeSkin(s,fast=false,asMap=false){
     const lava=clip((s.lavender*.017-1.0+.52*cos(1.96*u+v)*sin(v*4.5)+.51*sin(4.23*u+2*v))*2.85);
     cr=blend(cr,186,lava);cg=blend(cg,156,lava);cb=blend(cb,186,lava);
     if(!noPattern){
-     const posX=min(1174,max(0,uu*50)),posY=min(418,max(0,vv*65+210));
-     const p=floor(posX)+1176*floor(posY),ra=posX-floor(posX),rb=posY-floor(posY);
-     spot=blend(blend(field[p],field[p+1],ra),blend(field[p+1176],field[p+1177],ra),rb)/255;
+     spot=pigmentAt(field,uu,vv);
      const strip=s.stripe*.0042+.043;
      const inBack=clip((u-2.78)*3)*clip((12.91-u)*2.8);
      if(s.pattern==='bold'||s.pattern==='red'||s.pattern==='reverse'){
       const center=s.pattern==='reverse'?0:.72;
-      const line=clip(.5+(strip-abs(vvAbs-center-.10*sin(u*2+v)-.048*wave))*13)*inBack;
+      const line=feather(.5+(strip-abs(vvAbs-center-.10*sin(u*2+v)-.048*wave))*7.4)*inBack;
       if(s.pattern==='red'){cr=blend(cr,203,line);cg=blend(cg,64,line);cb=blend(cb,29,line)}
       else spot=max(spot,line);
      }else if(s.pattern==='jungle'||s.pattern==='bands'){
        const arc=s.pattern==='jungle'?.71*sin(vv*2+u*.35)+.427*sin(vv*4.15-u*1.2):.16*sin(vv*3);
-       const line=clip(.5+(.67+strip-sin(uu*2.95+arc*2+v*.317)-1.29)*7);
-       const broken=s.pattern==='jungle'?clip((.31+cos(uu*2.8-vv*3.8)+.35*wave)*4.5):1;
+       const line=feather(.5+(.67+strip-sin(uu*2.95+arc*2+v*.317)-1.29)*3.6);
+       const broken=s.pattern==='jungle'?feather(.5+(.2+cos(uu*2.8-vv*3.8)+.35*wave)*2.4):1;
        spot=max(spot,line*broken*inBack);
      }
      if(s.pattern==='mask'&&head){
        const lens=((uu-1.88)*2.83)**2+((vvAbs-.526)*2.89)**2;
-       spot=max(spot,clip(4.5-abs(lens-.87)*7),clip((.16-abs(vvAbs-(uu-2.65)*.85))*25)*clip((3.29-uu)*10));
+       spot=max(spot,feather(.5+(.57-abs(lens-.87))*2.15),feather(.5+(.14-abs(vvAbs-(uu-2.65)*.85))*9)*feather((3.29-uu)*10));
      }
      if(s.band&&head){
-       const local=abs(u-(.824+.075*sin(5*v)+.025*sin(17*v)));
+       const local=abs(u-(.824+.075*sin(5*v)+.021*sin(17*v)+.012*wave));
        const width=.021+s.band*.00362;
-       const continuity=s.coverage===100?1:clip((av-(1-s.coverage/100)*1.61)*15);
-       const mask=clip(.5+(width-local)*27)*clip((1.67-av)*10)*continuity;
+       const continuity=s.coverage===100?1:feather((av-(1-s.coverage/100)*1.61)*10);
+       const mask=feather(.5+(width-local)*10.8)*feather((1.67-av)*5.8)*continuity;
        spot=max(spot,mask);
      }
      if(tail)spot*=1-carot*.94;
     }
     if(eclipse===2&&head)underside=max(underside,clip((.54-u+.085*wave)*6));
-    if(head){underside=max(underside,clip((av-1.624-.07*sin(u*1.67)+.045*sin(u*11+v*3))*10));
-      if(!noPattern)spot*=1-.84*clip((av-2.40)*2.1);
+    if(head){underside=max(underside,faceWeight*feather(.5+(av-1.674-.07*sin(u*1.67)+.045*sin(u*11+v*3))*5.5));
+      if(!noPattern)spot*=1-.84*faceWeight*clip((av-2.40)*2.1);
     }
-    pink=tail?.22:(head?.044+.116*underside+.141*clip(1.16-u*1.57)*clip(av-.64):.055);
-    V=v*(head?min(1.01,.055+.87*sqrt(max(0,u))):tail?max(.27,1-(u-15)*.096):1.27);
+    pink=.055+tailWeight*.165+faceWeight*(-.011+.116*underside+.141*clip(1.16-u*1.57)*clip(av-.64));
+    V=v*(head?blend(1.27,min(1.01,.055+.87*sqrt(max(0,u))),faceWeight):tail?blend(1.27,max(.27,1-(u-15)*.096),tailWeight):1.27);
     if(head&&u<1)U=sqrt(u)*(.81+.19*u);
     if(head&&u<.78){
       muzzlePoint=snoutCoords(u,v);
@@ -2597,16 +2678,17 @@ function makeSkin(s,fast=false,asMap=false){
     }
    }else if(part>=8&&part<=11){
     const q=sin(6.32*u+part*33+1.7*sin(v*2.5))+cos(v*4.1+.89*sin(u*6.4+part));
-    if(!noPattern)spot=clip((q-1.535+s.dots*.007)*4.5)*clip((4.1-u)*3)*min(1,s.dots/13);
-    underside=clip((av-1.81+s.side*.006)*4.5);
+    if(!noPattern)spot=feather(.5+(q-1.646+s.dots*.007)*2.1)*clip((4.1-u)*3)*min(1,s.dots/13);
+    underside=feather((av-1.81+s.side*.006)*4.5);
     pink=.24*clip((u-3.14)*1.13);
     if(eclipse===2)underside=max(underside,clip((u-2.65)*1.7));
     V=v*.36;
    }else if(part===3||part===15){
      spot=clip((.085-u)*10)*.16;V=v*.21;U=u*.62;
-     const px=min(1175,max(0,floor((1.62+.47*cos(v)*(1+u))*50))),py=min(419,max(0,floor(210+(1.23+.47*sin(v)*(1+u))*65)));
-     const lidPig=field[py*1176+px]/255;
-     if(!noPattern)spot=max(spot,lidPig*clip((u-.32)*2.1)*min(.83,s.head/21));
+     if(!noPattern){
+       const lidPig=pigmentAt(field,1.62+.47*cos(v)*(1+u),1.23+.47*sin(v)*(1+u));
+       spot=max(spot,lidPig*feather((u-.32)*2.1)*min(.83,s.head/21));
+     }
      const margin=part===3?clip((.385-u)*8):.45;
      pink=.055*margin;underside=margin*(.78-.178*sin(v));darkness*=.98;
      if(part===3){spot*=1-margin*.9;cr+=12*margin;cg+=21*margin;cb+=9*margin}
@@ -2614,7 +2696,7 @@ function makeSkin(s,fast=false,asMap=false){
      pink=.22;underside=.22+.49*clip((av-1.52)*2);V=v*.086;darkness*=.91;
    }else if(part===4){cr=119;cg=68;cb=67;pink=.11*clip(1.2-u)}
    else if(part===5){pink=.166;underside=.94;darkness*=.90;
-     if(!noPattern&&s.head>7&&s.band===0){const px=min(1175,max(0,floor(u*50))),py=min(419,Math.round(210+(1.78+v*.17)*65));spot=field[py*1176+px]/255*.95;} }
+     if(!noPattern&&s.head>7&&s.band===0)spot=pigmentAt(field,u,1.78+v*.17)*.95; }
    else if(part===13){pink=.03;underside=.97;darkness*=.22}
    else if(part===6){
      // A recessed opening, a muted warm inner wall and a thin raised rim.
@@ -2629,18 +2711,24 @@ function makeSkin(s,fast=false,asMap=false){
      const rim=clip((u-.61)*3);
      cr=blend(cr,baseL[0]*.9,rim);cg=blend(cg,baseL[1]*.78,rim);cb=blend(cb,baseL[2]*.9,rim);V=v*.17;U=u*.15;
    }
-   spot*=s.contrast*.01;
-   const gy=floor(V*19.6),gx=floor(U*19.8+.5*(gy&1));
-   const tint=1+.016*sin(U*11.37+V*2.4)*sin(V*16-U*3)+.02*cos(3*U+V*4.1)*sin(6.22*U+V)+.048*(h(gx,gy,seed)-.5);
-   cr*=tint;cg*=tint;cb*=tint;
-   cr=blend(cr,ink[0],spot);cg=blend(cg,ink[1],spot);cb=blend(cb,ink[2],spot);
+   // The same diffuse patches of pigment carry through the ground colour
+   // and the markings. Local variation is strongest at the transition.
+   const coarse=wash(3.6*U+2.2*V,4.4*V-1.86*U,seed+83);
+   const fine=wash(14.9*U-7.42*V,13.8*V+9.55*U,seed+13);
+   const mottling=fine+.56*coarse;
+   spot=clip(spot+spot*(1-spot)*mottling*1.19)*s.contrast*.01;
+   const tint=1+.065*coarse+.051*fine;
+   const deposit=1+.22*mottling;
+   cr=blend(cr*tint,ink[0]*deposit,spot);
+   cg=blend(cg*(tint+.026*coarse),ink[1]*deposit,spot);
+   cb=blend(cb*(tint+.042*coarse),ink[2]*deposit,spot);
    cr=blend(cr,244,underside*(1-.60*spot));cg=blend(cg,231,underside*(1-.60*spot));cb=blend(cb,220,underside*(1-.60*spot));
    cr=blend(cr,239,pink);cg=blend(cg,189,pink);cb=blend(cb,181,pink);
    const dd=clip(darkness*(1-underside*.89));
    // Pigment rests over a warm, faintly marbled dermis, not perfectly uniform plastic.
-   const dermis=.5+.20*sin(U*4.2+V*6.8)*cos(V*4.8-U*9.1)+.11*sin(U*14.7-V*13.2)+.12*sin(U*27.8+V*36.2);
+   const dermis=.5+.21*sin(U*4.2+V*6.8)*cos(V*4.8-U*9.1)+.16*coarse;
    cr=blend(cr,cr*(.89+.21*dermis),.70);cg=blend(cg,cg*(.86+.24*dermis),.68);cb=blend(cb,cb*(.86+.26*dermis),.64);
-   cr=blend(cr,32-spot*14,dd);cg=blend(cg,29-spot*13,dd);cb=blend(cb,31-spot*13,dd);
+   cr=blend(cr,(32-spot*14)*deposit,dd);cg=blend(cg,(29-spot*13)*deposit,dd);cb=blend(cb,(31-spot*13)*deposit,dd);
    if(asMap){out[i]=cr*.992;out[i+1]=cg*.992;out[i+2]=cb*.992;return}
    let raised=0;
    if(!fast&&part===5){
@@ -2648,20 +2736,26 @@ function makeSkin(s,fast=false,asMap=false){
      const x=u*4.27+sin(u*5.1)*.11+.036*sin(u*17+v*1.4),f=x-floor(x);
      raised=(.082*sqrt(clip(1-((f-.5)*2.15)**4))+.044*sin(PI*v)-.102)*grain;
    }else if(!fast&&part!==6){
-     // Staggered granular scale field plus larger dorsal tubercles.
-     const band=floor(V*19.6),X=U*19.8+(band&1)*.5,cell=floor(X);
-     const rnd=h(cell,band,seed);
-     const dx=(X-cell)-.5+(rnd-.5)*.24,dy=V*19.6-band-.5+(h(band,cell,seed)-.5)*.235;
-     const d=dx*dx+dy*dy;
-     raised=(.58-d)*.24+(rnd-.5)*.16-.09-clip((d-.158)*8)*.10-.21*dy-.065*dx;
+     // Software preview uses round, independently spaced domes rather
+     // than a sawtooth ramp restarting across every row of scales.
+     const X=U*(head?14.4:18.4)+.25*sin(5.2*V+U*8),Y=V*(head?15.3:18.8)+.28*sin(8*U-4.1*V);
+     const ix=floor(X),iy=floor(Y);
+     let best=2,dx=0,dy=0,rnd=.5;
+     for(let b=iy-1;b<=iy+1;b++)for(let a=ix-1;a<=ix+1;a++){
+       const r=scaleHash(a,b),x=X-a-.5-.76*(r-.5)-.18*(b&1),y=Y-b-.5-.77*(scaleHash(b+89,a-11)-.5);
+       const d=x*x+y*y;
+       if(d<best){best=d;dx=x;dy=y;rnd=r}
+     }
+     const dome=clip(1-best*2.55);
+     raised=dome*(.077+.08*(rnd-.5)-.205*dy-.094*dx)-.039;
      if((part===0||part>=8&&part<=11)&&av<1.81){
        const cy=floor(V*4.05),ax=U*4.3+.5*(cy&1),cx=floor(ax);
        const size=h(cx,cy,seed+31);
        const a=ax-cx-.5+.26*(size-.5),c=V*4.05-cy-.5+.26*(h(cy,cx)-.5);
        const len=(a*a+c*c)/(size*.048+.025);
        const f=clip((1.37-len)*3.4)*clip((1.82-av)*4);
-       raised+=f*((.46-len)*.287-1.15*c-.41*a+.044)*(head?.6:1);
-       shine+=f*clip(.17-len-c)*53;
+       raised+=f*((.46-len)*.154-.72*c-.3*a+.026)*(head?.6:1);
+       shine+=f*clip(.17-len-c)*32;
      }
      if(head&&u<.89){
        const [height]=nasalRelief(u,v,muzzlePoint);
@@ -2680,6 +2774,208 @@ function makeSkin(s,fast=false,asMap=false){
 
 return {scaleHash,nasalRelief,makeSkin};
 })();
+const {eyeUV,eyeMap,uvOnAtlas,pigmentMap,scaleMaps,normalMaps}=(()=>{
+// Separate UV islands for flank, left/right eye, eyelids, jaw, limbs and tongue.
+// Keeping the atlas stable is important: changing a pigment must never move scales.
+const {PI,min,max,cos,sin,sqrt,floor,abs}=Math;
+const sat=x=>min(1,max(0,x));
+const chart=[
+ [0,0,2048,584,0,23.14,-PI,PI],
+ [0,584,256,256,-1,1,-1,1],[256,584,256,256,-1,1,-1,1],
+ [0,840,244,184,0,1,0,PI*2],[244,840,240,184,0,2.56,0,1],
+ [484,840,268,184,0,2.4,0,1],[752,840,216,184,0,1,0,PI*2],
+ [968,840,220,184,0,1,0,PI*2],
+ ...[0,1,2,3].map(i=>[512+i*384,584,384,256,0,i<2?4.1:4.6,-PI,PI]),
+ [1188,840,220,184,0,1,-PI,PI],[1408,840,176,184,0,1,-PI,PI],
+ [1584,840,184,184,0,1,0,1],[1768,840,280,184,0,1,0,PI*2]
+];
+function eyeUV(a,i,p,u,v){
+ a[i]=((p===2?1:0)+.025+.95*sat((u+1)/2))*.5;
+ a[i+1]=.025+.95*sat((v+1)/2);
+}
+function eyeMap(state,width=1024){
+ const paint=makeSkin(state,true,true),w=width/2,out=new Uint8ClampedArray(width*w*4);
+ for(let y=0;y<w;y++)for(let x=0;x<width;x++){const p=x<w?1:2,i=(y*width+x)*4;paint(out,i,p,2*sat((x%w/w-.025)/.95)-1,2*sat((y/w-.025)/.95)-1,1,0,1,1);out[i+3]=255;}
+ return new Uint8Array(out.buffer);
+}
+// Allocate texels by surface distance near the muzzle pole. The inverse
+// is shared by the colour, height and roughness atlas writers.
+function atlasDistance(d){
+ return d<=1?2.4*sqrt(d):d<=3.5?2.4+1.2*(d-1):5.4+(d-3.5)*(23.14-5.4)/(23.14-3.5);
+}
+function anatomicalDistance(t){
+ return t<=2.4?(t/2.4)**2:t<=5.4?1+(t-2.4)/1.2:3.5+(t-5.4)*(23.14-3.5)/(23.14-5.4);
+}
+function uvOnAtlas(a,i,p,u,v){
+ const box=chart[p]||chart[0];if(p===0)u=atlasDistance(u);
+ a[i]=(box[0]+7+(box[2]-14)*sat((u-box[4])/(box[5]-box[4])))/2048;
+ a[i+1]=(box[1]+7+(box[3]-14)*sat((v-box[6])/(box[7]-box[6])))/1024;
+}
+function walk(size,paint){
+ const step=2048/size;
+ const out=new Uint8ClampedArray(size*size*2);
+ for(let part=0;part<chart.length;part++){
+   const [x,y,w,h,a,b,c,d]=chart[part];
+   for(let j=Math.round(y/step);j<Math.round((y+h)/step);j++){
+    const v=c+(d-c)*sat(((j+.5)*step-y-7)/(h-14));
+    for(let k=Math.round(x/step);k<Math.round((x+w)/step);k++){
+     const u=a+(b-a)*sat(((k+.5)*step-x-7)/(w-14));
+     const i=(j*size+k)*4;
+     paint(out,i,part,part===0?anatomicalDistance(u):u,v,1,0,1,1);
+     out[i+3]=255;
+    }
+   }
+ }
+ return new Uint8Array(out.buffer);
+}
+const reliefCache=new Map();
+function pigmentMap(state,size=1536){
+ const paint=makeSkin(state,true,true),res=size>3072?4096:size>2048?3072:2048,relief=scaleMaps(res);
+ const ratio=res/size,grain=state.grain*.01;
+ return walk(size,(out,i,p,u,v)=>{
+   paint(out,i,p,u,v,1,0,1,1);
+   if(p===1||p===2||p===4||p===6||p===7||p===13||p===14||grain===0)return;
+   // Keep occlusion subtle. Interpolate the actual height field at texel
+   // centres when the pigment and bump atlas have different resolutions.
+   let h=relief[i];
+   if(res!==size){
+     const j=i/4,x=(j%size+.5)*ratio-.5,y=(floor(j/size)+.5)*ratio-.5;
+     const ix=floor(x),iy=floor(y),dx=x-ix,dy=y-iy;
+     const a=(iy*res+ix)*4,b=a+res*4;
+     h=(relief[a]*(1-dx)+relief[a+4]*dx)*(1-dy)+(relief[b]*(1-dx)+relief[b+4]*dx)*dy;
+   }
+   const gap=sat(1-h/194);
+   const tone=1-grain*(p===0?.15:.10)*gap*gap;
+   out[i]*=tone;out[i+1]*=tone;out[i+2]*=tone;
+ });
+}
+const rand=scaleHash;
+function fade(t){const x=sat(t);return x*x*(3-2*x)}
+// Approximate transverse radius of the base mesh at each longitudinal
+// station. Each ring owns an integer number of independently scattered
+// scales, so tapering the tail never stretches the texture or opens a seam.
+function radiusAt(part,u){
+ if(part===0){
+   if(u<3.55)return .48+.45*fade((u-.44)/1.72)+.076*fade((u-2.64)/1.45);
+   if(u<13.2)return .993+.29*fade((u-3.55)/4.4)-.58*fade((u-9.64)/3.56);
+   return .703+.285*fade((u-13.2)/1.55)-.937*fade((u-15.05)/8.26);
+ }
+ if(part===3||part===15)return .343+.10*u;
+ if(part===12)return .087-.036*sat(u);
+ return .438-.115*fade(u-1)-.167*fade(u-2.87);
+}
+const fields=[];
+function makeBands(part,large){
+ const rate=large?3.95:part===0?18.35:part===12?22:19;
+ const length=part===0?23.14:part>=8&&part<=11?4.6:1,rows=[];
+ for(let row=-2;row<=Math.ceil(length*rate)+2;row++){
+   const shift=row+part*911+(large?1507:0),u=(row+.5)/rate;
+   const n=max(5,Math.round(2*PI*rate*radiusAt(part,u)));
+   const centres=new Float32Array((n+3)*4);
+   // Duplicate just enough neighbours to evaluate a complete profile
+   // on either side of the ventral seam without special cases per pixel.
+   for(let j=-1,i=0;j<=n+1;j++,i+=4){
+     const seed=(j+n)%n, r=rand(shift,seed+571);
+     const size=large?.254+.194*r:.501+.203*r;
+     centres[i]=row+.5+.62*(rand(shift,seed)-.5);
+     centres[i+1]=j+.5+.62*(rand(shift,seed+179)-.5);
+     centres[i+2]=1/(size*size);
+     centres[i+3]=large&&rand(shift,seed+738)<.27?0:.60+.38*rand(shift,seed+395);
+   }
+   rows.push({n,centres,phase:rand(shift,-395)});
+ }
+ return {rows,rate};
+}
+// Rounded compact kernels have a continuous slope at the base. A smooth
+// union lets adjoining grains share a shallow recess instead of a dark line.
+function reliefAt(part,large,u,turn){
+ const id=part*2+(large?1:0);
+ const field=fields[id]||(fields[id]=makeBands(part,large));
+ const x=u*field.rate,base=floor(x)+1;
+ let value=0;
+ for(let k=base;k<base+3;k++){
+   const row=field.rows[k],a=row.centres,y=turn*row.n+row.phase;
+   const start=floor(y)*4;
+   for(let i=start;i<start+12;i+=4){
+     const dx=x-a[i],dy=y-a[i+1],q=1-(dx*dx+dy*dy)*a[i+2];
+     if(q>0)value+=(1-value)*q*q*(2-q)*a[i+3];
+   }
+ }
+ return value;
+}
+// Height, roughness and ambient occlusion in R/G/B respectively.
+function scaleMaps(size=2048){
+ if(reliefCache.has(size))return reliefCache.get(size);
+ const result=walk(size,(out,i,p,u,v)=>{
+   if(p===1||p===2||p===4||p===6||p===7||p===13||p===14){
+     out[i]=127;out[i+1]=p===14?75:p===6||p===7?153:119;out[i+2]=255;return;
+   }
+   const body=p===0,side=abs(v),lid=p===3||p===15;
+   let height,rough;
+   if(p===5){
+     // The lower lip is a continuous narrow band of satin labial shields.
+     const x=u*4.29+.103*sin(6*u)+.046*sin(16*u+1.2*v),f=x-floor(x);
+     const rim=fade(min(f,1-f)*7);
+     height=.343+.137*rim+.088*sin(v*PI)+.029*cos(13*u+2.18*v);
+     rough=.661-.057*rim+.017*sin(19*u);
+   }else if(body&&u<.64){
+     const [h,r]=nasalRelief(u,v);
+     height=h;rough=.78*r+.153;
+   }else{
+     const a=lid?u*.354:u;
+     const axis=a+.011*sin(5*v+3*a)+.010*cos(8*v-4.43*a)+.006*sin(15*v+8*a);
+     const angle=v/(2*PI)+.0016*sin(5*v+6.4*a)+.0011*cos(9*v-8*a);
+     const turn=angle-floor(angle),fine=reliefAt(p,false,axis,turn);
+     const belly=body?fade((side-1.62)*2.01):0;
+     const cheek=body?1-fade((u-2.55)*.98):0;
+     const crown=body?fade((u-.80)*1.59)*(1-fade((side-1.31)*1.71)):0;
+     const exposure=body?crown*(1-.78*cheek):p>=8&&p<=11?.37*(1-fade((side-1.3)*1.36)):0;
+     const tubercle=exposure>0?exposure*reliefAt(p,true,axis+.041*sin(4*v+3.2*a),turn):0;
+     // Fine relief softens near the eye and under the jaw. Larger dorsal
+     // tubercles displace the grains underneath and have a smoother crest.
+     const amp=lid?.266:p===12?.324:.455-.163*belly-.072*cheek;
+     height=.342+amp*fine+(.97-.342-amp*fine)*tubercle;
+     rough=(lid?.690:.757)-.093*fine-.081*tubercle+.019*belly+.014*sin(7*a+4*v);
+     if(body&&u<2.67){
+       const labial=fade((side-1.56)*9)*fade((1.99-side)*9)*fade((2.67-u)*3);
+       const t=4.38*u+.12*sin(6.7*u)+.036*cos(12*v+5*u),f=t-floor(t);
+       const plate=.364+.151*fade(min(f,1-f)*7)+.074*cos((side-1.79)*12);
+       height+=labial*(plate-height);rough+=labial*(.637-rough);
+       if(u<.89){
+         const [h,r]=nasalRelief(u,v),weight=fade((.89-u)*4);
+         height+=(h-height)*weight;rough+=(.78*r+.153-rough)*weight;
+       }
+     }
+     if(body&&u>12.8)height-=.032*max(0,-cos((u-12.75)*17.2))**6;
+   }
+   out[i]=255*height;out[i+1]=255*rough;out[i+2]=244+height*11;
+ });
+ if(size===2048||size===3072||size===4096){
+   if(size>2048)reliefCache.delete(size===4096?3072:4096);
+   reliefCache.set(size,result);
+ }
+ return result;
+}
+// A centred 3x3 derivative integrates small highlights across neighbouring
+// texels. Compensate for texel pitch as the macro view increases resolution.
+function normalMaps(height,width=2048){
+ const out=new Uint8Array(height.length),rows=width/2,stride=width*4;
+ const gain=2.58*(width/3072)**.72/(255*16);
+ for(let y=0;y<rows;y++)for(let x=0;x<width;x++){
+   const i=(y*width+x)*4;
+   const l=x>0?i-4:i,r=x<width-1?i+4:i,t=y>0?-stride:0,b=y<rows-1?stride:0;
+   const hx=gain*(10*(height[l]-height[r])+3*(height[t+l]+height[b+l]-height[t+r]-height[b+r]));
+   const hy=gain*(10*(height[t+i]-height[b+i])+3*(height[t+l]+height[t+r]-height[b+l]-height[b+r]));
+   const mag=127/sqrt(1+hx*hx+hy*hy);
+   out[i]=Math.round(128+hx*mag);out[i+1]=Math.round(128+hy*mag);out[i+2]=Math.round(128+mag);out[i+3]=255;
+ }
+ return out;
+}
+
+return {eyeUV,eyeMap,uvOnAtlas,pigmentMap,scaleMaps,normalMaps};
+})();
+return {unit,scale,add,cross3,corneaDepth,lidSpan,orbit,snoutPoint,mesh,scaleHash,nasalRelief,makeSkin,eyeUV,eyeMap,uvOnAtlas,pigmentMap,scaleMaps,normalMaps};}
+const {unit,scale,add,cross3,corneaDepth,lidSpan,orbit,snoutPoint,mesh,scaleHash,nasalRelief,makeSkin,eyeUV,eyeMap,uvOnAtlas,pigmentMap,scaleMaps,normalMaps}=initAtlasModules();
 const {heartbeat,articulate}=(()=>{
 // One parametrized skeleton for the live view, offline fallback and camera.
 // Vertices use object coordinates. The eye frames are part of the skull mesh.
@@ -2852,6 +3148,23 @@ const lens=[
 ];
 function viewFor(index=0){const [yaw,pitch,focus]=lens[index]||lens[0];return {yaw,pitch,focus,zoom:1,px:0,py:0}}
 const scratch=[];
+// Match the warmth, exposure and contrast controls for the software renderer.
+// A lookup is shared by all rows in a tiled export and all animation frames.
+const responseCache=new Map();
+function displayTransform(pose){
+ const key=[pose.light,pose.look,pose.ev].join('/');
+ if(responseCache.has(key))return responseCache.get(key);
+ const soft=pose.look==='soft',clear=pose.look==='clear';
+ const ev=2**((pose.ev||0)/22),gains=pose.light==='warm'?[1.051,.979,.905]:pose.light==='rim'?[.958,1,1.057]:[1,1,1];
+ const curves=gains.map(g=>Float32Array.from({length:256},(_,i)=>{
+   const t=i*ev*g;
+   const v=t*(soft?.918:clear?1.084:1)+(soft?11:clear?-7:2);
+   return v<209?v:209+(v-209)*61/(61+v-209);
+ }));
+ const result={curves,saturation:soft?.846:clear?1.038:.953};
+ if(responseCache.size>14)responseCache.clear();
+ responseCache.set(key,result);return result;
+}
 function raster(s,w,h,pose=viewFor(),quick=false,thumb=false) {
  const {yaw,pitch,focus,zoom,px,py}=pose;
  const lod=pose.lod||(quick||thumb?.385:1);
@@ -2879,10 +3192,10 @@ function raster(s,w,h,pose=viewFor(),quick=false,thumb=false) {
    const hilite=max(0,-.31*ax+.59*ay+.746*face);
    const reflected=pow(max(0,.49*ax+.86*ay-.09*face),13);
    const gloss=pow(hilite,26);
-   let highlight=(18*gloss+13*reflected);
+   let highlight=(11*gloss+7*reflected);
    if(xyz[j+9]===1||xyz[j+9]===2)highlight=pow(hilite,128)*167;
-   work[k+3]=(lamp==='rim'?.36:.469)+.457*sun+.214*fill+.155*ny+.069*face;
-   work[k+4]=highlight+pow(max(0,.50*ax+.69*ny-.433*face),5)*(lamp==='rim'?118:51);
+   work[k+3]=(lamp==='rim'?.405:.524)+.42*sun+.173*fill+.134*ny+.069*face;
+   work[k+4]=highlight+pow(max(0,.50*ax+.69*ny-.433*face),5)*(lamp==='rim'?71:32);
    work[k+5]=clip(face);
    work[k+6]=xyz[j+8]*(.723+.277*clip((xyz[j+1]-.02)*1.74));
    work[k+7]=p;
@@ -2915,16 +3228,19 @@ function raster(s,w,h,pose=viewFor(),quick=false,thumb=false) {
      for(let xx=l,idx=(yy*w+l)*8;xx<=r;xx++,idx+=8,wb+=ax,wc+=sx){
        let wa=1-wb-wc;
        if(wa<-.0001||wb<-.0001||wc<-.0001)continue;
-       const z=work[a+2]*wa+work[b+2]*wb+work[c+2]*wc;
+       // UVs follow the projected surface at shallow viewing angles.
+       const div=1/(wa*work[a+7]+wb*work[b+7]+wc*work[c+7]);
+       const fa=wa*work[a+7]*div,fb=wb*work[b+7]*div,fc=wc*work[c+7]*div;
+       const z=work[a+2]*fa+work[b+2]*fb+work[c+2]*fc;
        if(z<buf[idx])continue;
        buf[idx]=z;
        buf[idx+1]=xyz[u+3];
-       buf[idx+2]=xyz[u]*wa+xyz[v]*wb+xyz[k]*wc;
-       buf[idx+3]=xyz[u+1]*wa+xyz[v+1]*wb+xyz[k+1]*wc;
-       buf[idx+4]=work[a+3]*wa+work[b+3]*wb+work[c+3]*wc;
-       buf[idx+5]=work[a+4]*wa+work[b+4]*wb+work[c+4]*wc;
-       buf[idx+6]=work[a+5]*wa+work[b+5]*wb+work[c+5]*wc;
-       buf[idx+7]=work[a+6]*wa+work[b+6]*wb+work[c+6]*wc;
+       buf[idx+2]=xyz[u]*fa+xyz[v]*fb+xyz[k]*fc;
+       buf[idx+3]=xyz[u+1]*fa+xyz[v+1]*fb+xyz[k+1]*fc;
+       buf[idx+4]=work[a+3]*fa+work[b+3]*fb+work[c+3]*fc;
+       buf[idx+5]=work[a+4]*fa+work[b+4]*fb+work[c+4]*fc;
+       buf[idx+6]=work[a+5]*fa+work[b+5]*fb+work[c+5]*fc;
+       buf[idx+7]=work[a+6]*fa+work[b+6]*fb+work[c+6]*fc;
      }
    }
  }
@@ -2949,6 +3265,7 @@ function raster(s,w,h,pose=viewFor(),quick=false,thumb=false) {
   }
  }
  const paint=makeSkin(s,quick);
+ const {curves:[red,green,blue],saturation}=displayTransform(pose);
  for(let j=0,idx=0,i=0;j<length;j++,idx+=8,i+=4){
    if(buf[idx]<-1e4){
     const c=shadow?shadow[j]:0;
@@ -2957,8 +3274,8 @@ function raster(s,w,h,pose=viewFor(),quick=false,thumb=false) {
    }
    out[i+3]=255;
    paint(out,i,buf[idx+1],buf[idx+2],buf[idx+3],buf[idx+4],buf[idx+5],buf[idx+6],buf[idx+7],(buf[idx+1]===2?-1:1)*sy*.23,sp*.18);
-   if(lamp==='warm'){out[i]*=1.072;out[i+1]*=.98;out[i+2]*=.87}
-   if(lamp==='rim'){out[i]*=.964;out[i+2]*=1.06}
+   const r=red[out[i]],g=green[out[i+1]],b=blue[out[i+2]],y=.213*r+.715*g+.072*b;
+   out[i]=y+saturation*(r-y);out[i+1]=y+saturation*(g-y);out[i+2]=y+saturation*(b-y);
  }
  return out;
 }
@@ -2972,163 +3289,6 @@ function picture(s,width=1536,height=1024,pose=viewFor()){
 }
 
 return {viewFor,raster,paintModel,picture};
-})();
-const {eyeUV,eyeMap,uvOnAtlas,pigmentMap,scaleMaps,normalMaps}=(()=>{
-// Separate UV islands for flank, left/right eye, eyelids, jaw, limbs and tongue.
-// Keeping the atlas stable is important: changing a pigment must never move scales.
-const {PI,min,max,cos,sin,sqrt,floor,imul,abs}=Math;
-const sat=x=>min(1,max(0,x));
-const chart=[
- [0,0,2048,584,0,23.14,-PI,PI],
- [0,584,256,256,-1,1,-1,1],[256,584,256,256,-1,1,-1,1],
- [0,840,244,184,0,1,0,PI*2],[244,840,240,184,0,2.56,0,1],
- [484,840,268,184,0,2.4,0,1],[752,840,216,184,0,1,0,PI*2],
- [968,840,220,184,0,1,0,PI*2],
- ...[0,1,2,3].map(i=>[512+i*384,584,384,256,0,i<2?4.1:4.6,-PI,PI]),
- [1188,840,220,184,0,1,-PI,PI],[1408,840,176,184,0,1,-PI,PI],
- [1584,840,184,184,0,1,0,1],[1768,840,280,184,0,1,0,PI*2]
-];
-function eyeUV(a,i,p,u,v){
- a[i]=((p===2?1:0)+.025+.95*sat((u+1)/2))*.5;
- a[i+1]=.025+.95*sat((v+1)/2);
-}
-function eyeMap(state,width=1024){
- const paint=makeSkin(state,true,true),w=width/2,out=new Uint8ClampedArray(width*w*4);
- for(let y=0;y<w;y++)for(let x=0;x<width;x++){const p=x<w?1:2,i=(y*width+x)*4;paint(out,i,p,2*sat((x%w/w-.025)/.95)-1,2*sat((y/w-.025)/.95)-1,1,0,1,1);out[i+3]=255;}
- return new Uint8Array(out.buffer);
-}
-// Allocate texels by surface distance near the muzzle pole. The inverse
-// is shared by the colour, height and roughness atlas writers.
-function atlasDistance(d){
- return d<=1?2.4*sqrt(d):d<=3.5?2.4+1.2*(d-1):5.4+(d-3.5)*(23.14-5.4)/(23.14-3.5);
-}
-function anatomicalDistance(t){
- return t<=2.4?(t/2.4)**2:t<=5.4?1+(t-2.4)/1.2:3.5+(t-5.4)*(23.14-3.5)/(23.14-5.4);
-}
-function uvOnAtlas(a,i,p,u,v){
- const box=chart[p]||chart[0];if(p===0)u=atlasDistance(u);
- a[i]=(box[0]+7+(box[2]-14)*sat((u-box[4])/(box[5]-box[4])))/2048;
- a[i+1]=(box[1]+7+(box[3]-14)*sat((v-box[6])/(box[7]-box[6])))/1024;
-}
-function walk(size,paint){
- const step=2048/size;
- const out=new Uint8ClampedArray(size*size*2);
- for(let part=0;part<chart.length;part++){
-   const [x,y,w,h,a,b,c,d]=chart[part];
-   for(let j=Math.round(y/step);j<Math.round((y+h)/step);j++){
-    const v=c+(d-c)*sat(((j+.5)*step-y-7)/(h-14));
-    for(let k=Math.round(x/step);k<Math.round((x+w)/step);k++){
-     const u=a+(b-a)*sat(((k+.5)*step-x-7)/(w-14));
-     const i=(j*size+k)*4;
-     paint(out,i,part,part===0?anatomicalDistance(u):u,v,1,0,1,1);
-     out[i+3]=255;
-    }
-   }
- }
- return new Uint8Array(out.buffer);
-}
-const reliefCache=new Map();
-function pigmentMap(state,size=1536){
- const paint=makeSkin(state,true,true),res=size>2048?3072:2048,relief=scaleMaps(res);
- return walk(size,(out,i,p,u,v,...args)=>{
-   paint(out,i,p,u,v,...args);
-   if(![1,2,4,6,7,13,14].includes(p)){
-     const j=i/4,x=j%size,y=floor(j/size),a=(floor(y*res/size)*res+floor(x*res/size))*4;
-     const h=relief[a]/255;
-     // Slight pigment occlusion between individual scales; avoid changing morph hue.
-     const softTip=p===0?sat((.89-u)*4.8):0;
-     const tone=1-(state.grain/100)*(.41-.105*softTip)*(1-h)**1.7;
-     out[i]*=tone;out[i+1]*=tone;out[i+2]*=tone;
-   }
- });
-}
-const rand=scaleHash;
-// Stable jittered scale mosaic: distance to nearest seed and the second
-// nearest seed determines each polygonal scale and the narrow crevice.
-function cells(x,y){
- const ix=floor(x),iy=floor(y);let a=9,b=9,rnd=0;
- for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
-   const cx=ix+i,cy=iy+j,r=rand(cx,cy);
-   const X=cx+.5+.79*(r-.5)+.22*(cy&1),Y=cy+.5+.78*(rand(cy+89,cx-11)-.5);
-   const dx=x-X,dy=y-Y,d=dx*dx+dy*dy;
-   if(d<a){b=a;a=d;rnd=r}else if(d<b)b=d;
- }
- const edge=sat((sqrt(b)-sqrt(a))*6.8);
- return [edge,a,rnd];
-}
-// Height in red, roughness in green, occlusion in blue. Two irregular scales
-// of granulation with softer ventral scutes and larger dorsal tubercles.
-function scaleMaps(size=2048){
- if(reliefCache.has(size))return reliefCache.get(size);
- const result=walk(size,(out,i,p,u,v)=>{
-   if(p===1||p===2||p===4||p===14){
-     out[i]=127;out[i+1]=p===14?75:119;out[i+2]=255;return
-   }
-   const isBody=p===0,side=abs(v);
-   let U=u,V=v;
-   if(isBody){
-     V*=u<3.45?min(1.04,.055+.87*sqrt(max(0,u))):u<12.8?1.28:max(.3,1.07-.095*max(0,u-14.6));
-     if(u<1)U=sqrt(u)*(.81+.19*u);
-   }else if(p>=8&&p<=11)V*=.38;
-   else if(p===3||p===15){U*=.48;V*=.394}
-   else if(p===5)V*=.152;
-   else{V*=.092;U*=.72}
-   const belly=isBody?sat((side-1.83)*3):0;
-   const fine=1-.28*belly;
-   const off=sin(4.3*U+3.17*V)*.19+cos(V*5.4-U*6.43)*.12;
-   const head=isBody&&u<3.55, eyelid=p===3||p===15;
-   // Larger labial shields, flatter throat plates and fine, rounded cheek scales.
-   const labial=head?sat((u-.072)*6)*sat((side-1.57)*8)*sat((1.98-side)*12)*sat((2.6-u)*3):0;
-   const kx=head?14.4:18.4;
-   const ky=head?15.3:18.8;
-   const dx=U*kx+off+.38*sin(V*8+U*3)+.28*cos(U*6-V*4);
-   const dy=V*ky+.41*sin(U*9+V*4)+.29*cos(V*7-U*3);
-   const [edge,d,rnd]=cells(dx,dy);
-   let height=.11+(.52-.20*belly)*edge**.42*sat(1-1.48*d)**.76+.19*rnd;
-   if(labial>0){
-     const [rim,dist,variation]=cells(U*4.1+.12*sin(7*U),7.1*(side-1.75)+.5);
-     height+=(.13+.42*rim**.38+.15*variation-.12*dist-height)*labial;
-   }
-   let rough=.79-.21*rnd+.09*belly-.08*height;
-   if(p===5){
-      const x=u*4.27+sin(u*5.1)*.11+.036*sin(u*17+v*1.4),f=x-floor(x),shape=sqrt(sat(1-((f-.5)*2.15)**4));
-      height=.23+.47*shape*(.83+.17*sin(PI*v))+.12*rnd;rough=.64+.12*(1-shape);
-   }
-   if(eyelid){height=.12+.61*edge**.54*sat(1-1.58*d)+.19*rnd;rough=.63+.19*rnd;}
-   if(head&&u>1.12&&u<2.06&&side>.86&&side<1.46){height=.27+.57*height;rough-=.05;}
-   if((isBody||p>=8&&p<=11)&&side<1.94){
-     const y2=V*3.91+off*.68,m=floor(y2),x2=U*4.14+.5*(m&1)+off*.43,n=floor(x2);
-     const ax=x2-n-.5+.53*(rand(n+64,m+71)-.5),ay=y2-m-.5+.46*(rand(m+413,n+6)-.5);
-     const t=sat(1-(ax*ax+ay*ay)/(.031+.060*rand(m,n)))*sat((1.94-side)*6)*(!isBody||u<3.47?.60:1);
-     height+=t**.54*(1.07-.78*height);rough-=.14*t;
-   }
-   if(isBody&&u>12.8)height-=.049*max(0,-cos((u-12.75)*17.2))**6;
-   height=(p===3||p===15?.44+(height-.44)*1.08:height)*fine;
-   if(head&&u<.89){
-     const [h,r]=nasalRelief(u,v),weight=sat((.89-u)*4.8);
-     height+=(h-height)*weight;rough+=(r-rough)*weight;
-   }
-   out[i]=255*height;out[i+1]=255*rough;out[i+2]=232+height*23;
- });
- if(size===2048||size===3072)reliefCache.set(size,result);
- return result;
-}
-// Tangent-space micro normals from the actual repeated scale relief, applied
-// to the three-dimensional mesh. Unlike screen-space shading these rotate
-// with the animal and remain visible from every camera angle.
-function normalMaps(height,width=2048){
- const out=new Uint8Array(height.length),rows=width/2;
- for(let y=0;y<rows;y++)for(let x=0;x<width;x++){
-  const i=(y*width+x)*4;
-  const dx=(height[(y*width+min(width-1,x+1))*4]-height[(y*width+max(0,x-1))*4])/255;
-  const dy=(height[(min(rows-1,y+1)*width+x)*4]-height[(max(0,y-1)*width+x)*4])/255;
-  const a=-dx*2.7,b=-dy*2.7,n=1/Math.hypot(a,b,1);
-  out[i]=128+127*a*n;out[i+1]=128+127*b*n;out[i+2]=128+127*n;out[i+3]=255;
- }
- return out;
-}
-
-return {eyeUV,eyeMap,uvOnAtlas,pigmentMap,scaleMaps,normalMaps};
 })();
 const {getThree,lensSettings,createStudio}=(()=>{
 const {sin,cos,min,max,atan,PI}=Math;
@@ -3160,30 +3320,37 @@ function lensSettings(s,pose,width,height,original){
  }else scale=min(width/size,height/(size*(focus===4?.61:.77)))*zoom;
  return {C,dist,dir:[sy*cp,sp,cy*cp],sx:-2*sx/width,sy:2*sy0/height,fov:atan(height/(2*scale*dist))*360/PI};
 }
-function setupStudio(T,view){
+function setupStudio(T,view,refine){
  const renderer=new T.WebGLRenderer({canvas:view,alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
  renderer.setClearColor(0,0);
  renderer.outputColorSpace=T.SRGBColorSpace;
- renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1.02;
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+ renderer.toneMapping=T.NoToneMapping;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(30,1,.09,100);
  const key=new T.DirectionalLight(0xfff7ee,2.1),fill=new T.DirectionalLight(0xe4efff,.54),edge=new T.DirectionalLight(0xffeacc,1.85);
- const hemi=new T.HemisphereLight(0xfff8ed,0xe2bfae,.91);
+ const hemi=new T.HemisphereLight(0xf1f6ff,0xe9cdbd,1.07);
  key.castShadow=true;key.shadow.mapSize.set(1536,1536);
  Object.assign(key.shadow.camera,{left:-11,right:11,top:9,bottom:-9,near:.5,far:55});
  key.shadow.camera.updateProjectionMatrix();
- key.shadow.bias=-.0005;key.shadow.normalBias=.032;key.shadow.radius=2;
- key.position.set(-8,14,6);fill.position.set(7,6,10);edge.position.set(5,8,-12);
+ key.shadow.bias=-.0005;key.shadow.normalBias=.025;key.shadow.radius=3.35;
+ key.position.set(-9,13,9);fill.position.set(7,5,10);edge.position.set(4,7,-11);
  scene.add(key,fill,edge,hemi);
- // Soft boxes in a latitude-longitude environment, used through Three's PMREM.
- const map=new Uint16Array(512*256*4);
+ // A bright broad window, a bounce card, muted ceiling and warm floor.
+ // Use smooth falloff so small eye reflections and skin highlights travel
+ // continuously across the surface as the head turns.
+ const map=new Uint16Array(512*256*4),half=T.DataUtils.toHalfFloat;
+ const lobes=[[.861,.706,.082,.144,3.62],[.548,.671,.053,.116,1.04],[.288,.649,.087,.066,1.52]];
  for(let y=0,j=0;y<256;y++)for(let x=0;x<512;x++,j+=4){
-   const h=y/256,k=x/512;
-   let value=.035+.09*h;
-   for(const [sx,sy,w,b,p] of [[.136,.67,.049,.082,7.4],[.438,.633,.02,.113,2.8],[.88,.67,.039,.063,7.2],[.715,.79,.085,.034,3.6]]){
-    value+=p*max(0,min(1,(1-Math.abs(k-sx)/w)*18,(1-Math.abs(h-sy)/b)*21));
+   const h=(y+.5)/256,k=(x+.5)/512,sky=sin((h-.5)*PI);
+   let value=.090+.21*max(0,sky)+.035*max(0,-sky);
+   for(const [sx,sy,w,b,p] of lobes){
+    const du=Math.abs(k-sx),a=min(du,1-du)/w,d=(h-sy)/b;
+    const q=(a*a)**3+(d*d)**3;
+    value+=p*(.77*Math.exp(-1.65*q)+.23*Math.exp(-.82*(a*a+d*d)));
    }
-   map[j]=T.DataUtils.toHalfFloat(value);map[j+1]=T.DataUtils.toHalfFloat(value*1.012);map[j+2]=T.DataUtils.toHalfFloat(value*1.055);map[j+3]=T.DataUtils.toHalfFloat(1);
+   const ground=max(0,-sky);
+   map[j]=half(value*(1+.22*ground));map[j+1]=half(value*(1-.055*ground));
+   map[j+2]=half(value*(1+.048*sky-.13*ground));map[j+3]=half(1);
  }
  const environment=new T.DataTexture(map,512,256,T.RGBAFormat,T.HalfFloatType);
  environment.mapping=T.EquirectangularReflectionMapping;
@@ -3193,29 +3360,59 @@ function setupStudio(T,view){
  const envTarget=generator.fromEquirectangular(environment);
  scene.environment=envTarget.texture;scene.environmentIntensity=.56;
  generator.dispose();environment.dispose();
- const floor=new T.Mesh(new T.PlaneGeometry(56,56),new T.ShadowMaterial({color:0x4d3225,opacity:.079,transparent:true,depthWrite:false}));
+ const floor=new T.Mesh(new T.PlaneGeometry(56,56),new T.ShadowMaterial({color:0x55493d,opacity:.056,transparent:true,depthWrite:false}));
  floor.rotation.x=-PI/2;floor.position.y=-.018;floor.receiveShadow=true;floor.renderOrder=-3;scene.add(floor);
  const settings={
-  day:[0xfff6ed,1.72,0xe1edff,.52,0xfff3de,1.96,.83,.38],
-  warm:[0xffd7ab,1.96,0xffe9ca,.61,0xffc482,2.04,.83,.35],
-  rim:[0xe2efff,1.04,0xffe5d7,.47,0xd5e8ff,3.51,.67,.34]
+  day:[0xfff5e9,1.67,0xdceaff,.39,0xfff4e4,.86,1.01,.58],
+  warm:[0xffddba,1.85,0xfff0df,.40,0xffcb98,1.17,.93,.47],
+  rim:[0xe2edff,.84,0xffe8db,.33,0xe3efff,2.41,.82,.49]
  };
- function lights(style){
-  const [c,k,f,g,e,a,b,d]=settings[style]||settings.day;
+ const film={value:new T.Vector3(1,1,.94)};
+ function lights(pose){
+  const [c,k,f,g,e,a,b,d]=settings[pose.light]||settings.day;
   key.color.setHex(c);key.intensity=k;fill.color.setHex(f);fill.intensity=g;
   edge.color.setHex(e);edge.intensity=a;hemi.intensity=b;scene.environmentIntensity=d;
+  const soft=pose.look==='soft',crisp=pose.look==='clear';
+  film.value.set(1.075*Math.pow(2,(pose.ev||0)/10),soft?.91:crisp?1.095:1.005,soft?.845:crisp?1.01:.947);
+ }
+ function applyResponse(material){
+   const prepare=material.onBeforeCompile;
+   // Preserve the physical shader and skin hook; keep lighting changes uniform-only.
+   material.customProgramCacheKey=()=>material===skin?'skin11':'portrait11';
+   material.onBeforeCompile=(shader,device)=>{
+     prepare.call(material,shader,device);
+     shader.uniforms.portraitFilm=film;
+     shader.fragmentShader=shader.fragmentShader.replace('#include <common>',
+       `#include <common>
+uniform vec3 portraitFilm;
+// Shoulder compression acts on the maximum channel, so bright yellows
+// keep their hue. Apply an exposure and a contrast curve before sRGB output.
+vec3 portraitResponse(vec3 lightValue, vec3 response){
+  vec3 c=max(lightValue*response.x,vec3(0.));
+  float y=dot(c,vec3(.2126,.7152,.0722));
+  c=mix(vec3(y),c,response.z);
+  c*=pow(clamp((y+.012)/.192,.085,4.),response.y-1.);
+  float p=max(max(c.r,c.g),c.b);
+  float w=max(0.,p-.61);
+  float peak=p-w+.39*w/(.39+w);
+  c*=peak/max(.00001,p);
+  c=mix(c,vec3(peak),.24*w/(.52+w));
+  return clamp(c+vec3(.0016,.00165,.0018)*(1.-peak),0.,1.);
+}`)
+       .replace('#include <tonemapping_fragment>','gl_FragColor.rgb=portraitResponse(gl_FragColor.rgb,portraitFilm);');
+   };
  }
  function texture(data,width,color=false){
   const tex=new T.DataTexture(data,width,width/2,T.RGBAFormat);
   tex.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;
   tex.generateMipmaps=true;tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.LinearFilter;
-  tex.anisotropy=min(4,renderer.capabilities.getMaxAnisotropy());tex.needsUpdate=true;return tex;
+  tex.anisotropy=min(8,renderer.capabilities.getMaxAnisotropy());tex.needsUpdate=true;return tex;
  }
  // A shared height and roughness texture carries all microstructure. Colour
  // may be regenerated independently without rebuilding the animal or the maps.
  const heights=scaleMaps(),relief=texture(heights,2048),microNormal=texture(normalMaps(heights),2048);
  let highRelief=null,highNormal=null;
- const skin=new T.MeshPhysicalMaterial({metalness:0,roughness:1,ior:1.43,specularIntensity:.83,clearcoat:.036,clearcoatRoughness:.56,normalMap:microNormal,normalScale:new T.Vector2(.7,.7),roughnessMap:relief,vertexColors:true,side:T.DoubleSide});
+ const skin=new T.MeshPhysicalMaterial({metalness:0,roughness:1,ior:1.415,specularIntensity:.58,clearcoat:.011,clearcoatRoughness:.63,normalMap:microNormal,normalScale:new T.Vector2(.7,.7),roughnessMap:relief,vertexColors:true,side:T.DoubleSide});
  // Single-pass approximation. Split the diffuse term into surface reflection
  // and longer-range dermal transport. Each light contributes its actual
  // irradiance after shadowing. Keep the scale normals for specular highlights.
@@ -3235,31 +3432,35 @@ function setupStudio(T,view){
       float cosine=dot(dermalNormal,light.direction);
       // Broaden the terminator most in red. Integrate a wrapped cosine over
       // the sphere with a (1 + wrap)^-2 normalization for each channel.
-      const vec3 wrap=vec3(.52,.255,.125);
+      const vec3 wrap=vec3(.48,.31,.185);
       const vec3 denom=(1.0+wrap)*(1.0+wrap);
       vec3 scatter=max(vec3(0.0),cosine+wrap)/denom;
       // Forward scattering is confined to the translucent folds and digits.
       float back=max(-cosine,0.0);
       float through=back*(.18+.82*pow2(max(-dot(V,light.direction),0.0)));
-      scatter+=vec3(.56,.177,.079)*through*vSoftTissue;
+      scatter+=vec3(.46,.191,.097)*through*vSoftTissue;
       reflected.directDiffuse+=dermalWeight*light.color*BRDF_Lambert(mat.diffuseColor)*(scatter-surface);
     }
     #undef RE_Direct
     #define RE_Direct RE_Direct_Skin`)
    .replace('#include <lights_physical_fragment>',`#include <lights_physical_fragment>
     // Shadowed pits and black spots absorb locally, even on a pale morph.
-    float pigmentPass=smoothstep(.018,.38,dot(diffuseColor.rgb,vec3(.38,.52,.10)));
-    dermalNormal=normalize(mix(normal,nonPerturbedNormal,.74));
-    dermalWeight=tissueScatter*pigmentPass*(.12+.68*vSoftTissue);
+    float pigmentPass=smoothstep(.006,.28,dot(diffuseColor.rgb,vec3(.32,.58,.10)));
+    dermalNormal=normalize(mix(normal,nonPerturbedNormal,.86));
+    dermalWeight=tissueScatter*pigmentPass*(.25+.60*vSoftTissue);
     #ifdef USE_ROUGHNESSMAP
       dermalWeight*=.80+.20*texelRoughness.r;
-      material.roughness=clamp(material.roughness+.036-.089*vSoftTissue*texelRoughness.r,.43,1.0);
+      // Attenuate subpixel specular flashes without blurring the albedo.
+      vec3 dxN=dFdx(normal),dyN=dFdy(normal);
+      float variance=min(.084,.17*(dot(dxN,dxN)+dot(dyN,dyN)));
+      material.roughness=clamp(material.roughness+.012+variance-.086*vSoftTissue*texelRoughness.r,.51,.96);
     #endif`);
  };
- const iris=new T.MeshPhysicalMaterial({roughness:.24,metalness:0,clearcoat:.92,clearcoatRoughness:.08,ior:1.38,specularIntensity:.94,envMapIntensity:1.16,side:T.DoubleSide});
+ const iris=new T.MeshPhysicalMaterial({roughness:.265,metalness:0,clearcoat:.85,clearcoatRoughness:.105,ior:1.38,specularIntensity:.94,envMapIntensity:.94,side:T.DoubleSide});
  const oral=new T.MeshPhysicalMaterial({roughness:.29,clearcoat:.46,clearcoatRoughness:.18,side:T.DoubleSide});
- const glass=new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,roughness:.05,metalness:0,clearcoat:1,clearcoatRoughness:.025,opacity:.077,ior:1.38,specularIntensity:1,depthWrite:false,side:T.FrontSide,envMapIntensity:1.45});
- const footShadow=new T.Mesh(new T.PlaneGeometry(25,18),new T.MeshBasicMaterial({transparent:true,opacity:.83,depthWrite:false,toneMapped:false}));
+ const glass=new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,roughness:.05,metalness:0,clearcoat:1,clearcoatRoughness:.025,opacity:.064,ior:1.38,specularIntensity:1,depthWrite:false,side:T.FrontSide,envMapIntensity:1.45});
+ for(const mat of [skin,iris,oral,glass])applyResponse(mat);
+ const footShadow=new T.Mesh(new T.PlaneGeometry(25,18),new T.MeshBasicMaterial({transparent:true,opacity:.76,depthWrite:false,toneMapped:false}));
  footShadow.rotation.x=-PI/2;footShadow.position.y=.001;footShadow.renderOrder=-2;scene.add(footShadow);
  function contact(raw){
    const image=document.createElement('canvas');image.width=1000;image.height=720;
@@ -3347,23 +3548,84 @@ function setupStudio(T,view){
   }
   geo.attributes.normal.needsUpdate=geo.attributes.position.needsUpdate=geo.attributes.uv.needsUpdate=clearGeo.attributes.position.needsUpdate=true;
  }
+ // Keep the active design plus the comparison design resident. Rotations,
+ // lighting and changes to the eyes all reuse the same skin textures.
+ let backup=null,worker=null,busy=false,requested=null;
+ function paintWorker(){
+   const {scaleMaps,normalMaps,pigmentMap}=initAtlasModules();
+   self.onmessage=({data:{state,id,size,detail}})=>{
+     const result={id,size},transfer=[];
+     if(detail){
+       const h=scaleMaps(3072);
+       result.relief=h.slice();result.normal=normalMaps(h,3072);
+       transfer.push(result.relief.buffer,result.normal.buffer);
+     }
+     result.pixels=pigmentMap(state,size);
+     self.postMessage(result,[...transfer,result.pixels.buffer]);
+   };
+ }
+ function repaint({id,size,pixels}){
+   const map=texture(pixels,size,true);
+   if(id!==currentKey&&currentKey){
+     backup?.map.dispose();backup={id:currentKey,map:albedo,size:resolution};
+   }else albedo?.dispose();
+   albedo=map;currentKey=id;resolution=size;
+   for(const material of [skin,oral]){
+     if(!material.map)material.needsUpdate=true;
+     material.map=map;
+   }
+ }
+ function detailMaps(height,normals){
+   if(highRelief)return;
+   highRelief=texture(height,3072);highNormal=texture(normals,3072);
+ }
+ function schedule(){
+   if(!worker||busy||!requested)return;
+   const task=requested;requested=null;
+   if(currentKey!==task.id||resolution>=task.size)return;
+   busy=true;worker.postMessage({...task,detail:task.size>2048&&!highRelief});
+ }
+ // The standalone page bundles this exact module factory once. No network
+ // dependency; render synchronously when workers are blocked or not available.
+ if(refine&&typeof Worker==='function'&&typeof initAtlasModules==='function'){
+   try{
+     const url=URL.createObjectURL(new Blob([initAtlasModules.toString(),'\n(',paintWorker.toString(),')();'],{type:'text/javascript'}));
+     try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+     worker.onmessage=({data})=>{
+       busy=false;
+       if(data.relief)detailMaps(data.relief,data.normal);
+       if(data.id===currentKey&&resolution<data.size){repaint(data);refine()}
+       schedule();
+     };
+     worker.onerror=()=>{worker.terminate();worker=null;requested=null;refine()};
+   }catch{worker=null}
+ }
  function draw(s,pose,w,h,fast=false,photo=false){
-  const unique=JSON.stringify([s.hue,s.sat,s.light,s.black,s.headBlack,s.tailBlack,s.contrast,s.dots,s.spot,s.head,s.band,s.coverage,s.pattern,s.stripe,s.carrot,s.side,s.lavender,s.eyeL,s.eyeR,s.iris,s.pupil,s.seed,s.g,s.grain]);
-  const macro=photo||pose.focus>=1&&!fast;
-  const mapSize=macro?3072:fast?384:1536;
-  if(macro&&!highRelief){const heights=scaleMaps(3072);highRelief=texture(heights,3072);highNormal=texture(normalMaps(heights,3072),3072);}
-  skin.normalMap=macro?highNormal:microNormal;skin.roughnessMap=macro?highRelief:relief;
-  if(unique!==currentKey||mapSize>resolution){
-    const map=texture(pigmentMap(s,mapSize),mapSize,true);
-    for(const material of [skin,oral]){
-      if(!material.map)material.needsUpdate=true;
-      material.map=map;
-    }
-    albedo?.dispose();albedo=map;
-    resolution=mapSize;currentKey=unique;
+  const unique=JSON.stringify([s.hue,s.sat,s.light,s.black,s.headBlack,s.tailBlack,s.contrast,s.dots,s.spot,s.head,s.band,s.coverage,s.pattern,s.stripe,s.carrot,s.side,s.lavender,s.seed,s.g,s.grain]);
+  const macro=photo||pose.focus>=1||pose.zoom>1.23;
+  const large=photo&&max(w,h)>=3000&&(globalThis.navigator?.deviceMemory||8)>=6&&(renderer.capabilities.maxTextureSize||4096)>=4096;
+  const target=large?4096:macro?3072:2048;
+  const deferred=worker&&!photo&&!pose.compare;
+  if(unique!==currentKey&&backup?.id===unique){
+    const was={id:currentKey,map:albedo,size:resolution};
+    albedo=backup.map;currentKey=backup.id;resolution=backup.size;backup=was;
+    skin.map=oral.map=albedo;
   }
+  if(currentKey!==unique||(!fast&&resolution<target)){
+    const size=fast?768:deferred?1152:target;
+    if(currentKey!==unique||size>resolution)repaint({id:unique,size,pixels:pigmentMap(s,size)});
+    if(!fast&&deferred&&resolution<target){
+     requested={id:unique,state:{...s,g:s.g.slice()},size:target};schedule();
+    }
+  }
+  if(macro&&!fast&&!deferred&&!highRelief){
+    const h=scaleMaps(3072);detailMaps(h,normalMaps(h,3072));
+  }
+  const useDetail=highRelief&&(macro||resolution>=3072);
+  skin.normalMap=useDetail?highNormal:microNormal;skin.roughnessMap=useDetail?highRelief:relief;
   const nextEyeKey=JSON.stringify([s.g,s.iris,s.eyeL,s.eyeR,s.pupil,s.seed]),ew=fast?512:1024;
   if(nextEyeKey!==eyeKey||ew>eyeResolution){const e=texture(eyeMap(s,ew),ew,true);if(!iris.map)iris.needsUpdate=true;iris.map=e;eyeAlbedo?.dispose();eyeAlbedo=e;eyeKey=nextEyeKey;eyeResolution=ew;}
+
   if(renderer.getContext().isContextLost())throw Error('WebGL context lost');
   if(view.width!==w||view.height!==h)renderer.setSize(w,h,false);
   if(view.width!==w||view.height!==h)throw Error('Canvas dimensions not supported');
@@ -3377,21 +3639,22 @@ function setupStudio(T,view){
   camera.projectionMatrix.elements[8]=sx;camera.projectionMatrix.elements[9]=sy;
   camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
   floor.visible=footShadow.visible=pose.pitch>.019;
-  lights(pose.light);
-  skin.normalScale.set(s.grain*.011,s.grain*.011);
-  const albino=s.g.slice(0,3).some(a=>a===2);tissue.value=albino?1.06:.82;
+  lights(pose);
+  const depth=s.grain*.0077;skin.normalScale.set(depth,depth);
+  const albino=s.g.slice(0,3).some(a=>a===2);tissue.value=albino?1.09:.94;
   renderer.render(scene,camera);
   return view;
  }
  function dispose(){
+  worker?.terminate();backup?.map.dispose();
   for(const item of [geo,clearGeo,albedo,eyeAlbedo,skin,iris,glass,oral,relief,microNormal,highRelief,highNormal,footShadow.material.map,footShadow.material,footShadow.geometry,floor.material,floor.geometry,envTarget,key.shadow,renderer])item?.dispose?.();
  }
  return {draw,dispose,canvas:view};
 }
-function createStudio(T){
+function createStudio(T,refine){
  const surface=document.createElement('canvas');
  surface.id='threeView';surface.setAttribute('aria-hidden','true');
- return setupStudio(T,surface);
+ return setupStudio(T,surface,refine);
 }
 
 return {getThree,lensSettings,createStudio};
@@ -3999,7 +4262,33 @@ function viewer(current,changedView){
  let running=browser&&!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
  let renderer=null,clock=0,tapped=-100,last=0,targetX=0,targetY=0,eyeX=0,eyeY=0;
  let poseNow={},renderStamp=0,nextTick=0,hold=0,inView=true;
- const currentPose=()=>({...pose,act:{...poseNow}});
+ const lighting={light:'day',look:'natural',ev:0};
+ const currentPose=()=>({...pose,...lighting,act:comparison?{}:{...poseNow},compare:comparison});
+ const toggle=$('#lookButton'),filmPanel=$('#lookPanel'),ev=$('#lookEV');
+ function editLighting(open){
+   filmPanel.hidden=!open;
+   toggle.setAttribute('aria-expanded',String(open));
+   stage.classList.toggle('lighting',open);
+   if(!open)toggle.focus();
+ }
+ function lightRefresh(){
+   for(const el of $$('[data-light-key]'))el.setAttribute('aria-pressed',String(lighting[el.dataset.lightKey]===el.dataset.lightChoice));
+   ev.value=lighting.ev;
+   const text=(lighting.ev>0?'+':'')+(lighting.ev/10).toFixed(1)+' EV';
+   $('#lookPanel output').textContent=text;ev.setAttribute('aria-valuetext',text);
+   toggle.classList.toggle('custom',lighting.light!=='day'||lighting.look!=='natural'||lighting.ev!==0);
+   refresh();
+ }
+ toggle.addEventListener('click',()=>editLighting(filmPanel.hidden));
+ $('#lookClose').addEventListener('click',()=>editLighting(false));
+ $('#lookReset').addEventListener('click',()=>{Object.assign(lighting,{light:'day',look:'natural',ev:0});lightRefresh()});
+ for(const el of $$('[data-light-key]'))el.addEventListener('click',()=>{
+   lighting[el.dataset.lightKey]=el.dataset.lightChoice;lightRefresh();
+ });
+ ev.addEventListener('input',()=>{lighting.ev=Number(ev.value);lightRefresh()});
+ stage.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&!filmPanel.hidden){e.stopPropagation();editLighting(false)}
+ });
  function signal(){
   const playing=running&&!comparison;
   motion.disabled=comparison;
@@ -4016,7 +4305,7 @@ function viewer(current,changedView){
  }
  function live(s,w,h,quick,continuous=false){
    const cam=currentPose();
-   if(renderer&&!comparison){
+   if(renderer){
     try{
       renderer.draw(s,cam,w,h,quick);
       renderer.canvas.hidden=false;canvas.hidden=true;
@@ -4031,7 +4320,7 @@ function viewer(current,changedView){
      cam.lod=.54;
    }
    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-   paintModel(canvas,s,comparison?pose:cam,quick);
+   paintModel(canvas,s,cam,quick);
  }
  async function capture(s,pose,w,h,{light='day'}={}){
    const output=document.createElement('canvas');output.width=w;output.height=h;
@@ -4074,7 +4363,7 @@ function viewer(current,changedView){
    if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{inView=e.isIntersecting}).observe(stage);
    getThree().then(T=>{
      if(!T){offline();return}
-     renderer=createStudio(T);
+     renderer=createStudio(T,()=>{if(!turning&&!modal.open&&!comparison&&!dirty)refresh()});
      layer.insertBefore(renderer.canvas,base);
      renderer.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();offline();refresh()},{once:true});
      hud.classList.add('ready');hud.textContent='Three.js';hud.title='WebGL 2 で描画中';
@@ -4088,10 +4377,12 @@ function viewer(current,changedView){
    stage.classList.toggle('comparing',comparison);
    const s=current(),rect=layer.getBoundingClientRect();
    let w=Math.max(240,rect.width),h=Math.max(140,rect.height);
-   const unit=quick&&!renderer?Math.min(1,466/w,340/h):Math.min(1.65,renderer?1570/w:1340/w,950/h);
+   const pixelRatio=Math.min(2.3,Math.max(1.7,window.devicePixelRatio||1));
+   const unit=renderer?Math.min(pixelRatio,2160/w,1440/h,Math.sqrt(2180000/(w*h))):
+     quick?Math.min(1,555/w,380/h):Math.min(1.65,1340/w,950/h);
    w=Math.round(w*unit);h=Math.round(h*unit);
    lastSize[0]=w;lastSize[1]=h;
-   live(s,w,h,quick);
+   if(!comparison)live(s,w,h,quick);
    canvas.setAttribute('aria-label',styleName(s)+'の立体モデル');
    $('#wait').hidden=true;
    base.hidden=!comparison;
@@ -4100,10 +4391,17 @@ function viewer(current,changedView){
    if(comparison){
       const compareId=changed(s)&&s.id!=='custom'?s.id:s.id==='normal'?'bandit':'normal';
       const p=preset(compareId);
-      const identity=compareId+JSON.stringify(pose)+w+','+h+quick;
+      const cam=currentPose();
+      const identity=compareId+JSON.stringify(cam)+w+','+h+quick;
       if(identity!==lastComparison){
-       base.width=w;base.height=h;paintModel(base,p,pose,quick);lastComparison=identity;
+       base.width=w;base.height=h;
+       if(renderer){
+        try{base.getContext('2d').drawImage(renderer.draw(p,cam,w,h,quick),0,0)}
+        catch{offline();paintModel(base,p,cam,quick)}
+       }else paintModel(base,p,cam,quick);
+       lastComparison=identity;
       }
+      live(s,w,h,quick);
       $('#legend').innerHTML='<b>'+styleName(p)+'</b><b>現在のデザイン</b>';
       split.setAttribute('aria-label','左が'+styleName(p)+'、右が現在のデザイン。比較位置');
    }
@@ -4310,18 +4608,19 @@ function photoStudio(s,pose,capture,show,message){
   const title=styleName(subject),safeName=Array.from(title.replace(/[<>:"/\\|?*\u0000-\u001f]/g,'_')).slice(0,48).join('');
   const rect=$('#layer').getBoundingClientRect();
   const original=clamp((rect.width/rect.height)||1.6,.72,2.45);
-  const opts={tone:'cream',light:'day',aspect:'current',size:'1920',zoom:Math.round(base.zoom*100),angle:0};
+  const opts={tone:'cream',light:base.light||'day',look:base.look||'natural',ev:base.ev||0,aspect:'current',size:'1920',zoom:Math.round(base.zoom*100),angle:0};
   const ratio=()=>opts.aspect==='current'?original:opts.aspect==='square'?1:16/9;
-  const camera=()=>({...base,zoom:opts.zoom/100,yaw:base.yaw+opts.angle*Math.PI/180});
+  const camera=()=>({...base,look:opts.look,ev:opts.ev,zoom:opts.zoom/100,yaw:base.yaw+opts.angle*Math.PI/180});
   const modal=$('#modal');
   $('#modalInside').innerHTML=dialogHead('撮影スタジオ')+
     '<section id="photoStudio" class="dialog-body">'+
     '<div class="ps-compose"><div class="ps-heading"><h3>'+esc(title)+'</h3>'+
     '<button type="button" class="text-button ps-reset">'+icon('reset',15)+'構図を戻す</button></div>'+
     '<div class="ps-mat"><canvas role="img" aria-label="撮影プレビュー"></canvas><span class="ps-wait">プレビューを準備中</span></div>'+
-    '<div class="ps-angles">'+slider('zoom','倍率',45,350,opts.zoom,'%')+slider('angle','左右の角度',-45,45,0,'°')+'</div></div>'+
+    '<div class="ps-angles">'+slider('zoom','倍率',45,350,opts.zoom,'%')+slider('angle','左右の角度',-45,45,0,'°')+slider('ev','露出',-10,10,opts.ev,' EV')+'</div></div>'+
     '<div class="ps-panel">'+
     group('light','照明',[['day','自然光'],['warm','暖色光'],['rim','輪郭光']],opts.light)+
+    group('look','色調',[['natural','標準'],['soft','ソフト'],['clear','鮮明']],opts.look)+
     group('tone','背景',Object.entries(papers).map(([v,row])=>[v,row[0]]),opts.tone)+
     group('aspect','画角',[['current','現在'],['wide','16 : 9'],['square','1 : 1']],opts.aspect)+
     group('size','解像度（長辺）',[['1920','1,920 px'],['3840','4K · 3,840 px']],opts.size)+
@@ -4349,7 +4648,7 @@ function photoStudio(s,pose,capture,show,message){
     for(const input of knobs){
       const k=input.dataset.psKnob,v=opts[k];
       input.value=v;
-      const text=k==='zoom'?v+'%':(v>0?'+':'')+v+'°';
+      const text=k==='ev'?(v>0?'+':'')+(v/10).toFixed(1)+' EV':k==='zoom'?v+'%':(v>0?'+':'')+v+'°';
       input.previousElementSibling.textContent=text;
       input.setAttribute('aria-valuetext',text);
     }
