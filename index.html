@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="morph-model-revision" content="13.1-atlas-20261222">
+<meta name="morph-model-revision" content="13.2-atlas-20261222">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f5ee">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzE3NGU0NCIvPgogPHBhdGggZmlsbD0iI2ZmZjllOCIgZD0iTTggNDZRMyAyNCAxNyAyMUwxMyAxN0g5VjEySDE4TDIzIDIwSDMxVjhIMzdMMzggMThRNTEgNiA1OSAxM1E2MCAyMyA0NyAyN0w0OSAzMEg1NVYzNUg0NUw0MCAyN1EzNSAzMSAyNyAzMUwzMSAzOEgyNUwyMCAzMFExMCAyOSAxMiA0NloiLz4KIDxjaXJjbGUgY3g9IjUxIiBjeT0iMTcuNSIgcj0iMi41IiBmaWxsPSIjMTY0ZTQzIi8+CiA8ZyBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogPHBhdGggc3Ryb2tlPSIjZThiZTc0IiBzdHJva2Utd2lkdGg9IjQuNiIgZD0iTTExIDQ2UTIxIDM2IDMzIDQ3VDU0IDQ2TTIwIDQzVjUxTTQ1IDQzVjUxIi8+CiA8cGF0aCBzdHJva2U9IiNmZmY5ZTgiIHN0cm9rZS13aWR0aD0iNS4yIiBkPSJNMTAgNDRRMjAgNTkgMzMgNDdUNTQgNDciLz4KIDwvZz48L3N2Zz4=" type="image/svg+xml">
@@ -4033,7 +4033,7 @@ function setupStudio(T,view,refine){
  function applyResponse(material){
    const prepare=material.onBeforeCompile;
    // Preserve the physical shader and skin hook; keep lighting changes uniform-only.
-   material.customProgramCacheKey=()=>material===skin?'scales12':material===iris?'cornea12':'portrait12';
+   material.customProgramCacheKey=()=>material===skin?'scales13':material===iris?'cornea12':'portrait12';
    material.onBeforeCompile=(shader,device)=>{
      prepare.call(material,shader,device);
      shader.uniforms.portraitFilm=film;
@@ -4074,9 +4074,24 @@ vec3 portraitResponse(vec3 lightValue, vec3 response){
  const tissue={value:.5};
  skin.onBeforeCompile=shader=>{
    shader.uniforms.tissueScatter=tissue;
-   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nattribute float softTissue; varying float vSoftTissue;')
-   .replace('#include <begin_vertex>','#include <begin_vertex>\nvSoftTissue=softTissue;');
-   shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nuniform float tissueScatter; varying float vSoftTissue;')
+   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nattribute float softTissue; attribute vec3 scaleField; varying vec3 vScaleField; varying float vSoftTissue;')
+   .replace('#include <begin_vertex>','#include <begin_vertex>\nvSoftTissue=softTissue; vScaleField=scaleField;');
+   shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nuniform float tissueScatter; varying vec3 vScaleField; varying float vSoftTissue;')
+   .replace('#include <color_fragment>',`#include <color_fragment>
+     #ifdef USE_MAP
+       // Carry the actual cheek pigment up to the end of the crease.
+       if(vScaleField.x < 0.0) diffuseColor.rgb=mix(diffuseColor.rgb,
+           texture2D(map,vScaleField.yz).rgb, -vScaleField.x);
+     #endif`)
+   .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+     #ifdef USE_ROUGHNESSMAP
+       // Local occlusion below scale crowns under a large diffuse source.
+       // The mask is attached to the mesh, so the relief follows the eyelids.
+       float pocket=1.0-smoothstep(.32,.59,texelRoughness.r);
+       float gain=max(vScaleField.x,0.);
+       diffuseColor.rgb*=1.0+gain*(.071*smoothstep(.51,.76,texelRoughness.r)-.165*pocket);
+       roughnessFactor-=gain*.064*smoothstep(.46,.8,texelRoughness.r);
+     #endif`)
    .replace('#include <lights_physical_pars_fragment>',`#include <lights_physical_pars_fragment>
     vec3 dermalNormal;
     float dermalWeight;
@@ -4191,7 +4206,7 @@ vec3 portraitResponse(vec3 lightValue, vec3 response){
   if(model){scene.remove(model,cornea);geo.dispose();clearGeo.dispose()}
   raw=rest;contact(rest);
   const {xyz:a,indices}=animated,n=a.length/10;
-  const verts=new Float32Array(n*3),norm=new Float32Array(n*3),uv=new Float32Array(n*2),color=new Float32Array(n*3),soft=new Float32Array(n);
+  const verts=new Float32Array(n*3),norm=new Float32Array(n*3),uv=new Float32Array(n*2),color=new Float32Array(n*3),soft=new Float32Array(n),field=new Float32Array(n*3);
   const groups=[[],[],[]],eyes=new Set();
   for(let j=0;j<indices.length;j+=3){
     const p=a[indices[j]*10+9],k=p===1||p===2?1:p===14?2:0;
@@ -4203,16 +4218,48 @@ vec3 portraitResponse(vec3 lightValue, vec3 response){
   let offset=0;
   groups.forEach((g,i)=>{sorted.set(g,offset);geo.addGroup(offset,g.length,i);offset+=g.length});
   geo.setIndex(new T.BufferAttribute(sorted,1));
+  function ramp(t){t=min(1,max(0,t));return t*t*(3-2*t)}
+  function bell(t){return Math.exp(-t*t)}
   for(let i=0;i<n;i++){
     const j=i*10,p=a[j+9],u=a[j+6],v=a[j+7];
     if(p===1||p===2)eyeUV(uv,2*i,p,u,v);else uvOnAtlas(uv,2*i,p,u,v);
     soft[i]=thinSkin(p,u,v);
     const w=a[j+8]*(.73+.27*min(1,max(0,(a[j+1]-.01)*1.66)));
-    color[i*3]=color[i*3+1]=color[i*3+2]=w*w;
+    const m=i*3;
+    color[m]=color[m+1]=color[m+2]=w*w;
+    if(p===0&&u<3.3){
+      const lip=bell((Math.abs(v)-1.81)/.232)*ramp((2.38-u)*2.5);
+      field[m]=max(.73*lip,.56*ramp((1.04-u)*2),.27*ramp((3.3-u)*2));
+    }else if(p===3){
+      field[m]=1.00*ramp((.61-u)*3.3);
+    }else if(p===4&&u>2.06){
+      const sign=(a[j]+7.25)*.535+(a[j+2]-2.18)*.845>0?1:-1;
+      uvOnAtlas(field,m+1,0,u,sign*(1.823+.015*(v-.5)));
+      field[m]=-ramp((u-2.095)/.236);
+    }else if(p===5){
+      field[m]=.71;
+    }else if(p===6){
+      field[m]=.83*bell((u-.78)/.156);
+      const arc=8*v+.49*sin(3*v)+.24*sin(5*v);
+      const shade=1-(.077-.073*cos(arc))*bell((u-.818)/.125);
+      color[m]*=shade;color[m+1]*=shade;color[m+2]*=shade;
+    }else if(p===7){
+      const {arch,dorsal,scale}=earProfile(u,v<-.5?-1-v:v);
+      const wall=bell((arch-.476)/.117),hood=bell((arch-.575)/.075);
+      // The overhang occludes the upper canal. Diffuse warm light
+      // bounces from the throat onto the inside of its lower wall.
+      const ring=ramp((arch-.565)*10)*ramp((1-u)*11);
+      const crown=1+ring*(.301*scale-.101);
+      const cavity=crown*(1-.30*hood*dorsal);
+      const bounce=wall*(1-.86*dorsal);
+      color[m]*=cavity*(1+.78*bounce);color[m+1]*=cavity*(1+.54*bounce);color[m+2]*=cavity*(1+.34*bounce);
+      field[m]=ring*1.31;
+    }
   }
   attr={verts,norm,uv,eyes:[...eyes],shell:new Float32Array(n*3)};
   const dynamic=(array,k)=>new T.BufferAttribute(array,k).setUsage(T.DynamicDrawUsage);
   geo.setAttribute('position',dynamic(verts,3));geo.setAttribute('normal',dynamic(norm,3));
+  geo.setAttribute('scaleField',new T.BufferAttribute(field,3));
   geo.setAttribute('uv',dynamic(uv,2));geo.setAttribute('color',new T.BufferAttribute(color,3));geo.setAttribute('softTissue',new T.BufferAttribute(soft,1));
   model=new T.Mesh(geo,[skin,iris,oral]);model.castShadow=true;model.receiveShadow=true;
   model.frustumCulled=false;
