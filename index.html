@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="morph-model-revision" content="14.0-fieldguide-20261222">
+<meta name="morph-model-revision" content="15.0-portrait-20261222">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f5ee">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzE3NGU0NCIvPgogPHBhdGggZmlsbD0iI2ZmZjllOCIgZD0iTTggNDZRMyAyNCAxNyAyMUwxMyAxN0g5VjEySDE4TDIzIDIwSDMxVjhIMzdMMzggMThRNTEgNiA1OSAxM1E2MCAyMyA0NyAyN0w0OSAzMEg1NVYzNUg0NUw0MCAyN1EzNSAzMSAyNyAzMUwzMSAzOEgyNUwyMCAzMFExMCAyOSAxMiA0NloiLz4KIDxjaXJjbGUgY3g9IjUxIiBjeT0iMTcuNSIgcj0iMi41IiBmaWxsPSIjMTY0ZTQzIi8+CiA8ZyBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogPHBhdGggc3Ryb2tlPSIjZThiZTc0IiBzdHJva2Utd2lkdGg9IjQuNiIgZD0iTTExIDQ2UTIxIDM2IDMzIDQ3VDU0IDQ2TTIwIDQzVjUxTTQ1IDQzVjUxIi8+CiA8cGF0aCBzdHJva2U9IiNmZmY5ZTgiIHN0cm9rZS13aWR0aD0iNS4yIiBkPSJNMTAgNDRRMjAgNTkgMzMgNDdUNTQgNDciLz4KIDwvZz48L3N2Zz4=" type="image/svg+xml">
@@ -1241,6 +1241,29 @@ footer.shell{color:#646c60;font-size:.77rem;padding-block:17px 22px}
  }
  .stage.near:has(.view [data-val="8"][aria-pressed="true"]) #title.long{font-size:.79rem;line-height:1.3}
 }
+
+.stage .tools .shoot span{display:none}
+@container(min-width:680px){
+ .stage .tools .circle.shoot{display:flex;width:auto;gap:5px;padding:0 14px;border-radius:24px;align-items:center;font-weight:650;font-size:13px}
+ .stage .tools .shoot span{display:inline}
+}
+#photoStudio .ps-frame{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;margin:0 0 12px}
+#photoStudio .ps-frame>strong{margin:0}
+#photoStudio .ps-frame>div{grid-template-columns:repeat(4,minmax(0,1fr))}
+#photoStudio .ps-aspect>div{grid-template-columns:repeat(6,minmax(0,1fr))}
+#photoStudio .ps-aspect button{grid-column:span 2}
+#photoStudio .ps-aspect button:nth-child(n+4){grid-column:span 3}
+#photoStudio .ps-frame button,#photoStudio .ps-aspect button,#photoStudio .ps-moment button{padding:3px 0;white-space:nowrap}
+#photoStudio .ps-frame button{min-height:34px}
+#photoStudio .ps-panel{gap:12px}
+#photoStudio .ps-angles{row-gap:8px;column-gap:19px}
+@media(max-width:500px){
+ #photoStudio .ps-frame{gap:6px;grid-template-columns:47px minmax(0,1fr)}
+ #photoStudio .ps-angles{column-gap:12px}
+ #photoStudio .ps-range{font-size:.76rem}
+}
+@media(max-width:375px){#photoStudio .ps-frame{grid-template-columns:30px minmax(0,1fr)}}
+#photoStudio .ps-moment>div{grid-template-columns:repeat(2,minmax(0,1fr))}
 </style>
 
 </head>
@@ -1268,7 +1291,7 @@ footer.shell{color:#646c60;font-size:.77rem;padding-block:17px 22px}
     <div class="rotate-instruct" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13 18c5-.25 9-2.4 9-5s-4.5-5-10-5S2 10.4 2 13c0 2 2.1 3.3 5.4 4.4l-1.3-3m1.3 3-3.5 1.4M12 4v10"/></svg>ドラッグで回転</div>
     <div class="tools">
       <button id="lookButton" class="circle" title="照明と色調" aria-label="照明と色調" aria-controls="lookPanel" aria-expanded="false"><i data-icon="sun" data-size="20"></i></button>
-      <button data-action="photo" class="circle shoot" title="撮影スタジオ" aria-label="撮影スタジオ"><i data-icon="camera" data-size="21"></i></button>
+      <button data-action="photo" class="circle shoot" title="撮影スタジオ" aria-label="撮影スタジオ"><i data-icon="camera" data-size="21"></i><span>撮影</span></button>
       <button data-action="compare" class="circle" title="ノーマルと比較" aria-label="ノーマルと比較" aria-pressed="false"><i data-icon="compare" data-size="20"></i></button>
       <button data-action="expand" class="circle" title="拡大表示" aria-label="拡大表示"><i data-icon="expand" data-size="19"></i></button>
     </div>
@@ -2133,7 +2156,7 @@ function lidSpan(x,y,almond) {
  // this profile outside the visible aperture monotone across the brow.
  const upper=smooth(-.29,.39,y),side=x*x/(1+.63*max(0,x*x-1));
  const temporal=x*smooth(.15,1,abs(x));
- return (1-.137*upper)*(1-(almond-.306*upper)*side)*(1+(.047-.14*upper)*temporal);
+ return (1-.113*upper)*(1-(almond-.128*upper)*side)*(1+(.008-.076*upper)*temporal);
 }
 // Shared coordinates for two staggered rows of ciliary shields. The
 // geometry, pigmentation and microrelief must agree on the same seams,
@@ -2293,8 +2316,8 @@ function mesh(s,lod=1) {
  [3.22,.595, .419,.561,.71,.48,.864,.371,.981,.236,1.068,.069,1.121,-.139,1.124,-.274,1.115,-.365,1.093,-.485,1.03,-.67,.859,-.899,.506,-1.056,-1.115],
  [3.62,.36, .39,.299,.658,.184,.826,.043,.952,-.14,1.013,-.308,1.023,-.484,1.007,-.589,.982,-.661,.951,-.755,.871,-.904,.699,-1.06,.401,-1.205,-1.25]];
  const eyeFrames=[-1,1].map(k=>{
-   const C=head(1.595,.514,k*.735),U=unit(add(scale(B,k),A,-.59)),V=unit(add(U,up,.088)),H=unit(add(A,B,.59*k)),W=scale(unit(cross3(V,H)),k);
-   return {C,V,H,W,rx:.397,ry:.291,k,part:k===1?1:2,almond:.114,cant:.032,dome:.106,base:.034};
+   const C=head(1.582,.503,k*.737),U=unit(add(scale(B,k),A,-.629)),V=unit(add(U,up,.077)),H=unit(add(A,B,.629*k)),W=scale(unit(cross3(V,H)),k);
+   return {C,V,H,W,rx:.409,ry:.284,k,part:k===1?1:2,almond:.218,cant:.046,dome:.103,base:.032};
  });
  const cranium=stations.map(([d,...row])=>[d,0,...row.slice(0,-1),0,row.at(-1)]);
  if(cranium.some(r=>r.length!==1+2*meridian.length))throw Error('Invalid head station');
@@ -2310,18 +2333,30 @@ function mesh(s,lod=1) {
    // transition to the supraocular ridges without a flat plate at the crown.
    const crown=gauss(angle,.762);
    const bridge=smooth(.047,.33,d)*(1-smooth(.83,1.58,d));
-   height+=bridge*(.041*gauss(angle-.725,.522)-.016*gauss(angle,.319));
+   height+=bridge*(.041*gauss(angle-.725,.522)-.009*gauss(angle,.319));
    const frontal=gauss(d-1.61,.69),occiput=gauss(d-2.46,.61);
-   height-=(.058*frontal+.141*occiput)*crown;
+   // The narrow saddle between the eyes broadens over the skull.
+   // Keep a depression at the root of the snout and taper into the nape.
+   height+=(.024*frontal-.047*occiput)*crown;
+   height+=.036*gauss(d-1.844,.668)*gauss(angle,.557);
+   height-=.039*gauss(d-1.598,.459)*gauss(angle-.88,.275);
+   height+=.036*gauss(d-.625,.39)*gauss(angle,.714);
+   height+=.019*gauss(d-.212,.209)*gauss(angle-.41,.62);
    height-=.012*gauss(d-2.427,.614)*gauss(angle-.934,.484);
    height-=.018*gauss(d-1.76,.331)*gauss(angle-1.092,.256);
    const muzzle=smooth(.025,.356,d)*(1-smooth(.786,1.216,d));
    lateral+=muzzle*smooth(0,.42,angle)*(.055*gauss(angle-1.46,.791)+.024*gauss(angle-1.077,.545));
    // Paired adductor pads slope toward the hinge and the neck.
    height+=.041*gauss(d-2.31,.322)*gauss(angle-.846,.293);
-   const jowl=gauss(d-2.341,.44);
+   // Paired temporal muscles underneath the cheek, with a shorter
+   // lower lobe joining the hinge. No radial inflation of the neck.
+   const jowl=gauss(d-2.319,.536);
+   const jawPad=gauss(d-2.248,.669)*gauss(angle-1.691,.58);
+   const underEye=gauss(d-1.712,.505)*gauss(angle-1.939,.295);
+   lateral+=(.127*jawPad+.047*underEye+.027*gauss(d-2.55,.63)*gauss(angle-1.336,.6))*smooth(.22,.85,angle);
+   height+=.028*jowl*gauss(angle-1.22,.55)-.035*gauss(d-2.116,.49)*gauss(angle-2.09,.29);
    lateral+=jowl*(-.015*gauss(angle-1.573,.245)+.009*gauss(angle-1.928,.188));
-   lateral-=.119*gauss(d-2.546,.724)*gauss(angle-2.413,.363)*smooth(0,.448,PI-angle);
+   lateral-=.064*gauss(d-2.546,.724)*gauss(angle-2.413,.363)*smooth(0,.448,PI-angle);
    // Fleshy upper lip and a shallow fold behind each jaw hinge.
    const pad=gauss(angle-1.76,.083)*smooth(.035,.29,d)*(1-smooth(1.98,2.37,d));
    // Undulating supralabials, a relief break along the contact line
@@ -2332,10 +2367,10 @@ function mesh(s,lod=1) {
    const lobe=cos(27.49*d+.754*sin(6.7*d)+.226*cos(12*angle+5*d));
    lateral+=pad*(.014-.004*lobe)-.004*roll*gauss(margin,.031);
    lateral+=.0095*roll*gauss(margin-.083,.086);
-   height+=roll*gauss(margin,.207)*(.0027*sin(16*along)+.0009*sin(38*along)+.014*gauss(d-.28,.32)-.012*gauss(d-.94,.35));
+   height+=roll*gauss(margin,.207)*(.0027*sin(16*along)+.0009*sin(38*along)+.003*gauss(d-.28,.32)-.009*gauss(d-.94,.35));
    const corner=gauss(d-2.194,.21),furrow=gauss(margin-.046-.35*(d-2.10),.046);
    lateral+=corner*(.007*gauss(margin+.045,.157)-.005*furrow);
-   height+=.021*corner*gauss(margin,.219);
+   height+=.013*corner*gauss(margin,.219);
    // More fullness under the rostrum, easing into a soft submental fold.
    height-=.008*gauss(d-.415,.424)*smooth(1.93,2.49,angle)*smooth(.009,.13,d);
    lateral+=.011*gauss(d-1.02,.72)*gauss(angle-2.12,.244);
@@ -2372,7 +2407,17 @@ function mesh(s,lod=1) {
    lateral+=.007*gauss(d-2.385,.255)*(gauss(angleFold+.086,.093)-gauss(angleFold,.061));
    // Ease the cheek into the hinge above the mouth corner.
    const bulge=gauss(d-2.188,.227)*gauss(angle-1.618,.237);
-   lateral-=.035*bulge;
+   lateral-=.009*bulge;
+   // A continuous, rolled lip. The mouth seam follows this surface on
+   // both sides so the pale lower edge never detaches from the muzzle.
+   const vermilion=smooth(.032,.235,d)*(1-smooth(1.41,2.46,d));
+   lateral+=vermilion*(.017*gauss(angle-1.584,.348)+.024*gauss(angle-2.103,.373));
+   height+=vermilion*(-.031*gauss(d-.854,.646)*gauss(angle-seam,.415)
+      -.056*gauss(d-.634,.539)*smooth(2.02,2.61,angle));
+   height+=.034*gauss(d-1.996,.451)*gauss(angle-1.87,.408);
+   // Preserve the gular fold under the jaw but tuck it in near the neck.
+   height+=.117*gauss(d-2.948,.717)*smooth(2.19,2.956,angle);
+   height+=.029*gauss(d-2.395,.544)*gauss(angle-2.462,.303);
    const f=smooth(3.18,3.6,d);
    lateral=lerp(lateral,row.w*sin(angle),f);
    height=lerp(height+N[1],row.y+row.h*cos(angle),f);
@@ -2475,7 +2520,7 @@ function mesh(s,lod=1) {
      const scale=(.0096*scute+.0053*bead)*(1-.34*temporal-.17*nasal)
        -(.0012+.0025*upper)*furrow
        +.0027*sin(39*a+8*f+.61*k)*cos(19*f+sin(17*a))*gauss(f-.563,.197);
-     const h=lid[1]+scale+smooth(0,.068,f)*(.017*upper+.003*temporal)+(.034*upper+.004)*ridge
+     const h=lid[1]+scale+smooth(0,.068,f)*(.025*upper+.004*temporal)+(.039*upper+.003)*ridge
        -(.002+.013*upper+.002*lower)*fold-.008*temporal-.002*nasal
        -.006*lower*gauss(f-.313,.134)-.022*cs*smooth(.12,.592,f)
        -.007*temporal*gauss(f-.268,.147);
@@ -2521,7 +2566,7 @@ function mesh(s,lod=1) {
       const cap=1-smooth(lower?1.64:2.05,lower?2.29:2.456,d),wt=.124+.876*cap;
       const x=4.81*d+.112*sin(5.9*d)+.054*sin(15*d+t)+.4;
       const plate=smooth(.015,.204,abs(x-Math.round(x)));
-      const width=(.0097+.0015*cos(4.1*d)+.0011*sin(23*d)+.0043*gauss(d-2.091,.193))*wt;
+      const width=(.0105+.0015*cos(4.1*d)+.0011*sin(23*d)+.0043*gauss(d-2.091,.193))*wt;
       const span=(.095+.005*cos(12.6*d)+.003*plate)*wt;
       const delta=lower?width*.83+span*t:width*(2*t-1);
       const a=seam+delta/(.204+jawRow.h);
@@ -2922,9 +2967,10 @@ function makeSkin(s,fast=false,asMap=false){
    const farLid=part===3&&v<-.5;
    if(farLid)v=-1-v;
    if(part===14){
-     const m=asMap?1:diffuse+.034*sin(64*u)*sin(v*97);
-     const spec=asMap?0:shine*1.72;
-     out[i]=227*m+spec;out[i+1]=(94+39*u)*m+spec;out[i+2]=(114+48*u)*m+spec;
+     const ridge=.95+.05*cos(4*PI*v)-.049*cos(12*PI*v)*sin(PI*u);
+     const m=(asMap?1:diffuse+.008*sin(64*u)*sin(v*97))*(.95+.05*u)*ridge;
+     const spec=asMap?0:shine*1.24;
+     out[i]=231*m+spec;out[i+1]=(87+49*u)*m+spec;out[i+2]=(98+51*u)*m+spec;
      return;
    }
    if(part===1||part===2){
@@ -2951,15 +2997,15 @@ function makeSkin(s,fast=false,asMap=false){
      const branch=abs(ax-.503+.149*v*v+.055*sin(6*v+part+u*2.5)+.087*curl+.025*fine);
      const trunk=(1-feather((branch-.009)*26))*feather((.90-radius)*5.5);
      const lace=max(trunk,.955*feather(main*1.85),.78*feather(retic*1.61)*clip(.88+.76*amb));
-     const veins=(.18+fibres+.27*fine+.21*amb+.17*curl-.39*tissue)*(1-lace)-.845*lace;
+     const veins=(.126+fibres+.247*fine+.21*amb+.152*curl-.362*tissue)*(1-lace)-.762*lace;
      // Irregular dark limbus and shadow from the upper eyelid. The upper
      // margin falls away sooner, leaving a luminous lower ring.
      const rim=feather((radius+.035*amb+.014*curl-.704)*5.23);
-     const top=(.92-.085*clip(v+.17))*(1-.64*feather((v+.24*u*u-.33)*1.99));
+     const top=(.916-.103*clip(v+.17))*(1-.722*feather((v+.25*u*u-.241)*1.83));
      let a=(red?.77:black?.71:.985)+.026*radius+(black?.026:red?.14:alb?.64:1)*veins;
      a*=1-.924*rim;
-     const width=(.014+.0041*s.pupil)*(alb?.76:1);
-     const taper=max(.016,1-(v/.927)**2)**.88;
+     const width=(.009+.0069*s.pupil+.000012*s.pupil*s.pupil)*(alb?.81:1);
+     const taper=max(.012,1-(v/.931)**2)**(.81-.00335*s.pupil);
      const extent=width*taper*(1+.036*sin(v*27)+.017*cos(v*57));
      const edgeDistance=abs(u-.016*sin(v*4.1)+.016*v)-extent;
      const pupil=1-feather((edgeDistance+.005)*100);
@@ -2974,7 +3020,7 @@ function makeSkin(s,fast=false,asMap=false){
      const catchlight=clip(1-((u+.25-halfU)**2*94+(v-.335-halfV)**2*211));
      const glint=clip(1-((u+.055-halfU)**2+(v-.30-halfV)**2)*424);
      const reflect=clip((v-.11)*1.6)*.11+shine*.007;
-     let spec=asMap?0:catchlight*285+glint*175+reflect*119;
+     let spec=asMap?0:catchlight*239+glint*142+reflect*144;
      const shade=asMap?top:top*(.53+.61*diffuse);
      const brown=b===2&&!solid?clip((-veins-.11)*4)*(1-pupil):0;
      const amber=clip(1-abs(radius-.53)*2.15)*(.3+.7*clip((sin(radial*8+radius*8)+1)*.5))*(solid?0:1)*(1-lace);
@@ -3084,7 +3130,7 @@ function makeSkin(s,fast=false,asMap=false){
      // A radial coordinate with near-uniform texel density at the corners
      // keeps the fine ciliary scales round rather than streaked.
      U=(.336+.216*u)*along;V=(.288+.192*u)*upper;
-     const rimWidth=.165+.054*lower-.023*along*along+.019*sin(11*v+.8)+.018*cos(5*v);
+     const rimWidth=.193+.058*lower-.023*along*along+.019*sin(11*v+.8)+.018*cos(5*v);
      const margin=fold?feather(.5+(rimWidth-u)*7.8):feather((.109-u)*11);
      const tear=feather((.060-u)*18);
      if(!noPattern){
@@ -3092,7 +3138,7 @@ function makeSkin(s,fast=false,asMap=false){
        const coverage=fold?feather((u+.027)*1.72):.14*u;
        spot=lidPig*coverage*min(.67,.28+s.head*.021);
      }
-     const cream=(.36+.38*lower)*(.57+.43*wide);
+     const cream=(.50+.28*lower)*(.61+.39*wide);
      // The dependent margin has a translucent ivory edge. Melanistic
      // morphs retain dark lids, while albinos have a warmer tear line.
      underside=(fold?.058+.4*lower*feather((u-.21)*1.6):.19+.2*lower)
@@ -3679,7 +3725,7 @@ function heartbeat(t,x=0,y=0,tap=-100,playing=true){
  const breath=smooth(cycle/.31)*(1-smooth((cycle-.34)/.47))*(.76+.12*sin(.63*t));
  const turn=.101*x+.41*hx,tilt=.07*y+.32*hy+.006*breath-.011*sniff;
  const gazeX=.15*x+gx-.48*turn,gazeY=.135*y+gy-.42*tilt;
- const rest=.028+.043*sniff-.14*gazeY;
+ const rest=.066+.039*sniff-.121*gazeY;
  return {breath,gular:gularPulse(t)*(1-.79*sniff),turn,tilt,gazeX,gazeY,blink,
    blinkL:left+(1-left)*cap(rest+.006*sin(.52*t)),
    blinkR:right+(1-right)*cap(rest-.006*sin(.52*t)),
@@ -3785,19 +3831,21 @@ function lids(a,{start,nu,nv,k:{eye,sign}},blink){
 function lick(a,{start,nu,nv},phase){
  const extent=sin(PI*phase)**.79;
  const curl=smooth((phase-.09)/.43)*(1-smooth((phase-.59)/.38));
- const lateral=.28*sin(PI*phase*1.25);
+ const lateral=.182*sin(PI*phase*1.36);
  for(let i=0;i<=nu;i++){
-  const t=i/nu,round=sqrt(max(.0001,1-max(0,(t-.76)/.24)**2));
-  const width=(.098+.073*t+.024*sin(t*PI))*round*min(1,extent*3.5);
-  const bend=1.03*extent*t,angle=2.75*t*curl-.20;
-  const arc=2.75*curl;
-  const fwd=arc>.0001?1.03*extent*(sin(angle)-sin(-.20))/arc:bend*cos(-.20);
-  const lift=arc>.0001?1.03*extent*(cos(-.20)-cos(angle))/arc:bend*sin(-.20);
+  const t=i/nu,round=sqrt(max(.0001,1-max(0,(t-.62)/.38)**2));
+  const width=(.117+.123*t+.072*sin(t*PI))*round*min(1,extent*3.5);
+  const length=extent*(.857-.148*curl);
+  const bend=length*t,arc=3.64*curl,angle=arc*t-.20;
+  const fwd=arc>.0001?length*(sin(angle)-sin(-.20))/arc:bend*cos(-.20);
+  const lift=arc>.0001?length*(cos(-.20)-cos(angle))/arc:bend*sin(-.20);
   for(let j=0;j<=nv;j++){
    const az=j/nv*2*PI,ac=cos(az),as=sin(az);
-   const z=lateral*t*t+ac*width;
-   const dd=.052-fwd+sin(angle)*as*width*.39;
-   const y=2.227+lift+cos(angle)*as*width*.39-.012*as**8*extent;
+   const z=lateral*t*t+ac*width*(1-.104*as**2);
+   const groove=.021*as**8*extent*sin(PI*t);
+   const section=as*width*(.264+.043*t)-groove;
+   const dd=.052-fwd+sin(angle)*section;
+   const y=2.221+lift+cos(angle)*section;
    const p=10*(start+i*(nv+1)+j);
    a[p]=-7.25+.845*dd+.535*z;a[p+1]=y;a[p+2]=2.18-.535*dd+.845*z;
    a[p+3]=.845*sin(angle)*as+.535*ac;a[p+4]=cos(angle)*as;a[p+5]=-.535*sin(angle)*as+.845*ac;
@@ -3852,7 +3900,7 @@ const {viewFor,raster,paintModel,picture}=(()=>{
 const {min,max,sin,cos,ceil,floor,sqrt,abs,pow}=Math;
 const clip=x=>max(0,min(1,x));
 const lens=[
- [-.32,.409,0],[-.16,1.566,0],[-.721,.11,1],[-.105,.092,2],[-1.91,.092,3],[-.643,.261,5],[-.253,.062,6],[.624,.094,7],[.355,-.038,8],[-.29,.29,4]
+ [-.879,.299,0],[-.16,1.566,0],[-.885,.194,1],[-.105,.092,2],[-1.91,.092,3],[-.643,.261,5],[-.253,.062,6],[.624,.094,7],[.355,-.038,8],[-.29,.29,4]
 ];
 function viewFor(index=0){const [yaw,pitch,focus]=lens[index]||lens[0];return {yaw,pitch,focus,zoom:1,px:0,py:0}}
 const scratch=[];
@@ -3880,8 +3928,8 @@ function raster(s,w,h,pose=viewFor(),quick=false,thumb=false) {
  const W=pose.filmW||w,H=pose.filmH||h;
  const lamp=pose.light||'day';
  const sy=sin(yaw),cy=cos(yaw),sp=sin(pitch),cp=cos(pitch);
- const size=focus===8?3.29:focus===5?1.32:focus===6?2.33:focus===7?1.47:focus===1?4.78:focus===2||focus===3?1.79:focus>1?2.78:16;
- const dist=focus?13.3:34;
+ const size=focus===8?3.29:focus===5?1.32:focus===6?2.33:focus===7?1.47:focus===1?4.06:focus===2||focus===3?1.79:focus>1?2.78:16;
+ const dist=pose.dist||(focus===1?17.6:focus?13.3:34);
  const C=focus===8?[-4.975,1.96,1.088]:focus===5?[-6.972,2.475,2.416]:focus===6?[-6.142,2.254,2.411]:focus===7?[-4.284,2.256,1.647]:focus===1?[-5.86,2.36,1.31]:focus===2?[-5.506,2.735,2.078]:focus===3?[-6.416,2.735,.643]:focus===4?[-5.693,2.42,1.44]:[-.46,1.13,-.18];
  const n=xyz.length/10,work=new Float32Array(n*8);
  let left=1e4,right=-1e4,top=1e4,bottom=-1e4;
@@ -3954,7 +4002,7 @@ function raster(s,w,h,pose=viewFor(),quick=false,thumb=false) {
  }
  // The contact shadow is projected onto the same floor in every view.
  let shadow;
- if(!focus&&pitch>0){
+ if((!focus||focus===1||focus===8)&&pitch>.019){
   shadow=new Float32Array(length);
   for(const [wx,wz,wr,gap,opacity] of shadows){
     const x=wx-C[0],z=wz-C[2],y=-C[1],zz=sy*x+cy*z;
@@ -4010,8 +4058,8 @@ async function getThree(){
 function lensSettings(s,pose,width,height,original){
  const {yaw,pitch,focus,zoom,px,py}=pose;
  const sy=sin(yaw),cy=cos(yaw),sp=sin(pitch),cp=cos(pitch);
- const size=focus===8?3.29:focus===5?1.32:focus===6?2.33:focus===7?1.47:focus===1?4.78:focus===2||focus===3?1.79:2.78;
- const dist=focus?13.3:34;
+ const size=focus===8?3.29:focus===5?1.32:focus===6?2.33:focus===7?1.47:focus===1?4.06:focus===2||focus===3?1.79:2.78;
+ const dist=pose.dist||(focus===1?17.6:focus?13.3:34);
  const C=focus===8?[-4.975,1.96,1.088]:focus===5?[-6.972,2.475,2.416]:focus===6?[-6.142,2.254,2.411]:focus===7?[-4.284,2.256,1.647]:focus===1?[-5.86,2.36,1.31]:focus===2?[-5.506,2.735,2.078]:focus===3?[-6.416,2.735,.643]:focus===4?[-5.693,2.42,1.44]:[-.46,1.13,-.18];
  let sx=px*width,sy0=py*height,scale;
  if(!focus){
@@ -4038,17 +4086,18 @@ function createMacroLens(T,renderer){
     !T.WebGLRenderTarget||!T.DepthTexture||!T.ShaderMaterial||
     !renderer.setRenderTarget||!renderer.getRenderTarget||
     renderer.capabilities.maxSamples<2)return skip;
- let target,plane,pass,quad,failed=false;
+ let target,plane,pass,quad,samples=0,failed=false;
  const camera2=new T.OrthographicCamera(-1,1,1,-1,0,2);
  function dispose(){
    target?.dispose();plane?.dispose();pass?.dispose();
    target=plane=pass=quad=null;
  }
- function init(w,h){
+ function init(w,h,n){
+   samples=n;
    const depthTexture=new T.DepthTexture(w,h,T.UnsignedIntType);
    target=new T.WebGLRenderTarget(w,h,{
      depthTexture,depthBuffer:true,stencilBuffer:false,
-     samples:Math.min(4,renderer.capabilities.maxSamples),
+     samples:n,
      colorSpace:T.SRGBColorSpace,generateMipmaps:false
    });
    const taps=[];
@@ -4073,7 +4122,7 @@ function createMacroLens(T,renderer){
        float blurAt(float z){
          // Perspective depth in model units. Preserve the front half-space.
          float depth=focusRange.x/(focusRange.y-z*focusRange.z);
-         return smoothstep(.0,3.5,depth-focusRange.w);
+         return smoothstep(.0,3.09,depth-focusRange.w);
        }
        void main(){
          vec4 col=texture2D(plate,st);
@@ -4103,14 +4152,16 @@ function createMacroLens(T,renderer){
  }
  function render(scene,camera,pose,w,h,dist){
    // Avoid allocating very large multisampled depth buffers on 4K exports.
-   if(failed||!pose.focus||pose.focus===4||w*h>2350000||renderer.getRenderTarget())return false;
+   if(failed||!pose.focus||pose.focus===4||w*h>4300000||renderer.getRenderTarget())return false;
    try{
-     if(!target)init(w,h);
+     const n=Math.min(w*h<=1400000?4:2,renderer.capabilities.maxSamples);
+     if(target&&samples!==n)dispose();
+     if(!target)init(w,h,n);
      else if(target.width!==w||target.height!==h)target.setSize(w,h);
-     const u=pass.uniforms,r=Math.min(7,Math.min(w,h)*(pose.focus===1?.007:.009));
+     const u=pass.uniforms,r=Math.min(13,Math.min(w,h)*(pose.focus===1?.0098:.009));
      u.spread.value.set(r/w,r/h);
      u.focusRange.value.set(camera.near*camera.far,camera.far,camera.far-camera.near,
-       dist+(pose.focus===1?.75:.46));
+       dist+(pose.focus===1?.52:.46));
      renderer.setRenderTarget(target);
      renderer.render(scene,camera);
      renderer.setRenderTarget(null);
@@ -4303,14 +4354,14 @@ vec3 portraitResponse(vec3 lightValue, vec3 response){
       p=mat2(cos(angle),sin(angle),-sin(angle),cos(angle))*p;
       p/=halfSpan;
       float pixel=min(.64,.65*length(fwidth(p)));
-      float penumbra=.19+pixel;
-      vec2 q=abs(p)-vec2(.79,.75);
+      float penumbra=.285+pixel;
+      vec2 q=abs(p)-vec2(.73,.706);
       float edge=length(max(q,vec2(0.)))+min(0.,max(q.x,q.y))-.22;
       float pane=1.-smoothstep(-penumbra,penumbra,edge);
       float mullion=smoothstep(.028,.15+pixel,abs(p.x-.31));
-      float sky=.74+.26*smoothstep(-.8,.83,p.y);
+      float sky=.60+.38*smoothstep(-.86,.53,p.y);
       return smoothstep(.81,.93,dot(ray,forward))*
-        (pane*(.38+.62*mullion)*sky+.11*exp(-.78*dot(p,p)));
+        (pane*(.43+.57*mullion)*sky+.142*exp(-.71*dot(p,p))+.32*exp(-14.*dot(p-vec2(-.40,.31),p-vec2(-.40,.31))));
     }`)
    .replace('#include <map_fragment>',`
      // Refract the incident ray through the convex cap and intersect
@@ -4344,14 +4395,19 @@ vec3 portraitResponse(vec3 lightValue, vec3 response){
      float fres=.025+(.975*pow(1.-faceCos,5.));
      // The two windows and a distant bounce card slide independently
      // of the pupil. Block reflection at the hidden edge of the cornea.
-     float pane=eyeWindow(reflectedRay,vec3(-.188,.566,1.),vec2(.142,.091),-.155);
-     pane+=.83*eyeWindow(reflectedRay,vec3(-1.,.54,-.178),vec2(.136,.086),.12);
+     float pane=eyeWindow(reflectedRay,vec3(-.188,.566,1.),vec2(.139,.119),-.179);
+     pane+=.83*eyeWindow(reflectedRay,vec3(-1.,.54,-.178),vec2(.142,.115),.143);
+     // Oblique side windows reach the two outward-facing corneas when
+     // the viewer is on the animal's midline. Use the world reflection
+     // vector: the highlights leave the eye naturally as the head turns.
      float card=eyeWindow(reflectedRay,vec3(.506,.563,.872),vec2(.108,.063),.111);
+     float sideGlow=eyeWindow(reflectedRay,vec3(.663,.255,.71),vec2(.098,.070),-.273);
+     sideGlow+=.88*eyeWindow(reflectedRay,vec3(-.158,.219,-.968),vec2(.094,.067),.196);
      float filmEdge=1.-smoothstep(.58,.891,radius2);
      float sky=smoothstep(-.025,.59,reflectedRay.y);
      float gain=filmEdge*min(1.42,.92+fres*3.2);
-     vec3 reflectedColor=opticalLight*(.695*pane+.197*card)
-                        +vec3(.006,.009,.015)*sky;
+     vec3 reflectedColor=opticalLight*(.562*pane+.114*card+.545*sideGlow)
+                        +vec3(.008,.012,.018)*sky;
      outgoingLight=totalDiffuse*(1.-.61*fres)+.23*totalSpecular+reflectedColor*gain;
      #include <opaque_fragment>
    `);
@@ -5091,7 +5147,7 @@ function help(){
  <p>右上の ${icon('compare',17)} は同じ角度での比較です。境界線を左右に動かすと、選んだ見本と調整後の違いを確かめられます。</p>
  <h3>動きを観察して撮影する</h3>
  <p>ステージの再生・一時停止で呼吸や瞬き、舌なめずりを切り替えます。マウスを近づけると顔と視線が動き、モデルを軽くタップすると舌を出します。</p>
- <p>カメラから今の角度を最大4Kで撮影できます。光と背景は撮影画面で選べます。Three.jsはアプリに同梱しています。WebGL 2を利用できない環境では同じ原型を簡易3Dで表示します。</p>
+ <p>カメラを開くと今の表情を止めて撮影できます。正面・斜め上・横顔の構図で、撮影距離や表情、光、背景を選べます。縦長の4 : 5や9 : 16にも対応し、最大4Kで保存できます。Three.jsはアプリに同梱しています。WebGL 2を利用できない環境では同じ原型を簡易3Dで表示します。</p>
  <h3>名前の由来を知る</h3>
  <p>デザインや遺伝子のタブにあるモルフ名を押すと、呼称の根拠と設定した形質を確認できます。「系統名」ではタンジェリンの系統を選んで、参考にした名前を保存できます。色や模様から血統は推定しません。</p>
  <h3>特徴を調整する</h3><p>プリセットを選ぶと、そのモルフの特徴に合わせて4つの設定が上に並びます。残りの設定は下のグループを開いて調整できます。数値は描画のための目安で、個体の測定値ではありません。</p>
@@ -5322,12 +5378,14 @@ function viewer(current,changedView){
    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
    paintModel(canvas,s,cam,quick);
  }
- async function capture(s,pose,w,h,{light='day'}={}){
+ async function capture(s,pose,w,h,{light='day',preview=false}={}){
    const output=document.createElement('canvas');output.width=w;output.height=h;
    const c=output.getContext('2d'),cam={...pose,light};
    if(renderer){
      try{
-       const img=renderer.draw(s,cam,w,h,false,true);
+       // Reuse the interactive textures during framing. Only a final
+       // capture should block on the high resolution pigment maps.
+       const img=renderer.draw(s,cam,w,h,false,!preview);
        c.drawImage(img,0,0);return output;
      }catch(e){console.warn('Photo fallback',e);if(renderer.canvas.getContext('webgl2')?.isContextLost())offline()}
    }
@@ -5608,31 +5666,42 @@ function photoStudio(s,pose,capture,show,message){
   const title=styleName(subject),safeName=Array.from(title.replace(/[<>:"/\\|?*\u0000-\u001f]/g,'_')).slice(0,48).join('');
   const rect=$('#layer').getBoundingClientRect();
   const original=clamp((rect.width/rect.height)||1.6,.72,2.45);
-  const opts={tone:'cream',light:base.light||'day',look:base.look||'natural',ev:base.ev||0,aspect:'current',size:'1920',zoom:Math.round(base.zoom*100),angle:0};
-  const ratio=()=>opts.aspect==='current'?original:opts.aspect==='square'?1:16/9;
-  const camera=()=>({...base,look:opts.look,ev:opts.ev,zoom:opts.zoom/100,yaw:base.yaw+opts.angle*Math.PI/180});
+  const opts={tone:'cream',light:base.light||'day',look:base.look||'natural',ev:base.ev||0,aspect:'current',size:'1920',zoom:Math.round(base.zoom*100),angle:0,pitch:0,distance:100,frame:'current',moment:'current'};
+  const ratio=()=>opts.aspect==='current'?original:opts.aspect==='square'?1:opts.aspect==='portrait'?4/5:opts.aspect==='story'?9/16:16/9;
+  function camera(){
+    const frame=opts.frame, p=frame==='current'?base:{...viewFor(2),
+      ...(frame==='front'?{yaw:-1.006,pitch:.055}:frame==='profile'?{yaw:.38,pitch:.081}:{})};
+    const act=opts.moment==='calm'?{blink:.89,tilt:-.028,gular:.24}:
+      opts.moment==='lick'?{blink:.115,tongue:.49,tilt:-.027}:opts.moment==='awake'?{blink:.066,gular:.11}:base.act;
+    const dist=(p.dist||(p.focus===1?17.6:p.focus?13.3:34))*opts.distance/100;
+    return {...p,act,dist:Math.max(12.45,dist),look:opts.look,ev:opts.ev,zoom:opts.zoom/100,
+       py:frame!=='current'&&ratio()<1?-.055:p.py,
+       yaw:p.yaw+opts.angle*Math.PI/180,pitch:clamp(p.pitch+opts.pitch*Math.PI/180,-.53,Math.PI/2)};
+  }
   const modal=$('#modal');
   $('#modalInside').innerHTML=dialogHead('撮影スタジオ')+
     '<section id="photoStudio" class="dialog-body">'+
     '<div class="ps-compose"><div class="ps-heading"><h3>'+esc(title)+'</h3>'+
     '<button type="button" class="text-button ps-reset">'+icon('reset',15)+'構図を戻す</button></div>'+
+    group('frame','構図',[['current','現在'],['front','正面'],['portrait','斜め上'],['profile','横顔']],opts.frame)+
     '<div class="ps-mat"><canvas role="img" aria-label="撮影プレビュー"></canvas><span class="ps-wait">プレビューを準備中</span></div>'+
-    '<div class="ps-angles">'+slider('zoom','倍率',45,350,opts.zoom,'%')+slider('angle','左右の角度',-45,45,0,'°')+slider('ev','露出',-10,10,opts.ev,' EV')+'</div></div>'+
+    '<div class="ps-angles">'+slider('zoom','倍率',45,350,opts.zoom,'%')+slider('distance','撮影距離',75,175,100,'%')+slider('angle','左右の角度',-45,45,0,'°')+slider('pitch','上下の角度',-20,30,0,'°')+slider('ev','露出',-10,10,opts.ev,' EV')+'</div></div>'+
     '<div class="ps-panel">'+
+    group('moment','表情',[['current','現在'],['awake','ぱっちり'],['calm','うっとり'],['lick','舌ぺろ']],opts.moment)+
     group('light','照明',[['day','自然光'],['warm','暖色光'],['rim','輪郭光']],opts.light)+
     group('look','色調',[['natural','標準'],['soft','ソフト'],['clear','鮮明']],opts.look)+
     group('tone','背景',Object.entries(papers).map(([v,row])=>[v,row[0]]),opts.tone)+
-    group('aspect','画角',[['current','現在'],['wide','16 : 9'],['square','1 : 1']],opts.aspect)+
+    group('aspect','縦横比',[['current','現在'],['wide','16 : 9'],['square','1 : 1'],['portrait','4 : 5'],['story','9 : 16']],opts.aspect)+
     group('size','解像度（長辺）',[['1920','1,920 px'],['3840','4K · 3,840 px']],opts.size)+
     '</div><div class="ps-footer"><div class="ps-info"><strong></strong>'+
-    '<p role="status" aria-live="polite">モデルと背景のみ、文字なしで撮影します。</p>'+
+    '<p role="status" aria-live="polite">倍率で大きさを、撮影距離で遠近感を調整できます。</p>'+
     '<a class="ps-retry" hidden>画像をもう一度保存</a></div>'+
     '<button type="button" class="primary ps-save">'+icon('save',18)+'PNGを保存</button></div></section>';
   const root=$('#photoStudio'),find=selector=>root.querySelector(selector);
   const preview=find('canvas'),save=find('.ps-save'),retry=find('.ps-retry'),wait=find('.ps-wait'),info=find('.ps-info p');
   const canvas=preview.getContext('2d');
   const options=[...root.querySelectorAll('[data-ps-key]')],knobs=[...root.querySelectorAll('[data-ps-knob]')],reset=find('.ps-reset');
-  const readyText='モデルと背景のみ、文字なしで撮影します。';
+  const readyText='倍率で大きさを、撮影距離で遠近感を調整できます。';
   let foreground=null,task=0,timeout,working=false,closed=false,blobURL='';
   const open=()=>!closed&&root.isConnected&&modal.open;
   function recycle(c){if(c){c.width=0;c.height=0}}
@@ -5648,7 +5717,7 @@ function photoStudio(s,pose,capture,show,message){
     for(const input of knobs){
       const k=input.dataset.psKnob,v=opts[k];
       input.value=v;
-      const text=k==='ev'?(v>0?'+':'')+(v/10).toFixed(1)+' EV':k==='zoom'?v+'%':(v>0?'+':'')+v+'°';
+      const text=k==='ev'?(v>0?'+':'')+(v/10).toFixed(1)+' EV':(k==='zoom'||k==='distance')?v+'%':(v>0?'+':'')+v+'°';
       input.previousElementSibling.textContent=text;
       input.setAttribute('aria-valuetext',text);
     }
@@ -5674,7 +5743,7 @@ function photoStudio(s,pose,capture,show,message){
     timeout=setTimeout(async()=>{
       if(!open()||token!==task)return;
       try{
-        const scene=await capture(subject,camera(),w,h,{light:opts.light});
+        const scene=await capture(subject,camera(),w,h,{light:opts.light,preview:true});
         if(!open()||token!==task){recycle(scene);return}
         recycle(foreground);foreground=scene;
         composite();wait.hidden=true;
@@ -5688,13 +5757,17 @@ function photoStudio(s,pose,capture,show,message){
     if(working)return;
     const {psKey:key,psVal:v}=button.dataset;
     if(opts[key]===v)return;
+    if(key==='frame'){
+      opts.zoom=v==='current'?Math.round(base.zoom*100):v==='profile'?92:100;
+      opts.angle=0;opts.pitch=0;opts.distance=100;
+    }
     opts[key]=v;update(key);
   };
   for(const knob of knobs)knob.oninput=()=>{
     if(!working){opts[knob.dataset.psKnob]=Number(knob.value);update('camera',65)}
   };
   reset.onclick=()=>{
-    opts.zoom=Math.round(base.zoom*100);opts.angle=0;opts.aspect='current';update('camera');
+    Object.assign(opts,{frame:'current',moment:'current',zoom:Math.round(base.zoom*100),angle:0,pitch:0,distance:100,aspect:'current'});update('camera');
   };
   function busy(value){
     working=value;
