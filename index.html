@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="morph-model-revision" content="13.2-atlas-20261222">
+<meta name="morph-model-revision" content="14.0-fieldguide-20261222">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f5ee">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzE3NGU0NCIvPgogPHBhdGggZmlsbD0iI2ZmZjllOCIgZD0iTTggNDZRMyAyNCAxNyAyMUwxMyAxN0g5VjEySDE4TDIzIDIwSDMxVjhIMzdMMzggMThRNTEgNiA1OSAxM1E2MCAyMyA0NyAyN0w0OSAzMEg1NVYzNUg0NUw0MCAyN1EzNSAzMSAyNyAzMUwzMSAzOEgyNUwyMCAzMFExMCAyOSAxMiA0NloiLz4KIDxjaXJjbGUgY3g9IjUxIiBjeT0iMTcuNSIgcj0iMi41IiBmaWxsPSIjMTY0ZTQzIi8+CiA8ZyBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogPHBhdGggc3Ryb2tlPSIjZThiZTc0IiBzdHJva2Utd2lkdGg9IjQuNiIgZD0iTTExIDQ2UTIxIDM2IDMzIDQ3VDU0IDQ2TTIwIDQzVjUxTTQ1IDQzVjUxIi8+CiA8cGF0aCBzdHJva2U9IiNmZmY5ZTgiIHN0cm9rZS13aWR0aD0iNS4yIiBkPSJNMTAgNDRRMjAgNTkgMzMgNDdUNTQgNDciLz4KIDwvZz48L3N2Zz4=" type="image/svg+xml">
@@ -1116,7 +1116,7 @@ nav .current:after{background:#a47e42}
 .motion,.view,.zoom{bottom:4.45%;height:40px}
 .motion{left:3%;width:40px}
 .view{left:calc(3% + 49px);padding:3px}
-.view button{font-size:.825rem;letter-spacing:.01em;padding:0;width:clamp(40px,6.48cqw,54px);color:#47594f}
+.view button{font-size:.825rem;letter-spacing:.01em;padding:0;width:clamp(38px,6.05cqw,51px);color:#47594f}
 .zoom{right:3%;padding-inline:3px}
 .zoom button{width:31px;height:31px}.zoom [data-action=actual]{font-size:.8rem;min-width:47px}
 @container(max-width:580px){
@@ -1204,6 +1204,32 @@ footer.shell{color:#646c60;font-size:.77rem;padding-block:17px 22px}
  .section-head span,nav svg{display:none}
  .tabs button,nav button{font-size:.765rem}
 }
+
+/* Index of plates and literature */
+.library .plate-intro{font-size:.9rem;color:#586256;margin:0 0 13px;letter-spacing:.03em}
+.plate-intro b{font:600 1.19rem Georgia,serif;color:var(--forest)}
+.library .filters{gap:6px;margin:12px 0 16px}
+.library .ln-directory-links{margin:0 0 12px}
+.library .ln-directory-links button{font-size:.8rem}
+.atlas-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;border-block:1px solid #e1dccd;margin:7px 0 16px;padding:4px 0;color:#646953;font-size:.88rem;font-variant-numeric:tabular-nums}
+.atlas-pager button{font-weight:600;color:var(--forest);min-height:36px;padding:0 12px;border-radius:6px}
+.atlas-pager button:hover:enabled{background:var(--peach)}
+.atlas-pager button:disabled{opacity:.34;cursor:default}
+#pagerEnd .atlas-pager{margin-top:16px}
+#libraryGrid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:18px 13px}
+#libraryGrid .preset strong,#libraryGrid .preset em{white-space:normal;overflow-wrap:anywhere;line-height:1.36}
+#libraryGrid .preset strong{font-size:.855rem}
+#libraryGrid .preset em{font-size:.86rem}
+.plate-source{font-size:.8rem;margin:0 0 13px}
+.plate-source summary{cursor:pointer;color:var(--forest);font-weight:600}
+.plate-source p,.plate-note,#atlasReading p{font-size:.8rem;color:#636856;line-height:1.75;margin:6px 0}
+.library .plate-note{margin-top:18px}
+.plate-cites{display:flex;gap:6px 13px;flex-wrap:wrap}
+.plate-cites a{font-size:.8rem;color:#205943;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#atlasReading i{font-family:Georgia,serif;color:#77664c}
+#atlasReading article{padding:15px 0;border-top:1px solid #e1dccd}
+#atlasReading h3{margin-top:20px}
+@media(max-width:680px){#libraryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 11px}.library .filters button{padding:5px 9px;font-size:.75rem}.library .ln-directory-links{gap:7px 13px}}
 </style>
 
 </head>
@@ -1212,7 +1238,7 @@ footer.shell{color:#646c60;font-size:.77rem;padding-block:17px 22px}
   <button class="brand" data-action="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MiA2OCI+CjxnIGZpbGw9IiMxNjRlNDMiPgogPHBhdGggZD0iTTkgNTVDLTEgNDEgNCAyNCAxOSAyMGM3LTIgMTMtMSAxOCAwIDUgMSA3LTEgMTAtNSAzLTUgMTEtNyAxOS01IDUgMiA0IDYgMSAxMC00IDYtOSA5LTE1IDgtNS0yLTctMS0xMiAzLTYgNC0xNCA0LTIwIDItMTAtMy0xNCAxMC04IDE5WiIvPgogPHBhdGggZD0iTTQyIDI0UTMyIDE5IDM1IDExTDI3IDlRMjQgNiAyOCA1TDM4IDZRNDIgNyA0MCAxM0w0NyAxOVpNNDkgMjVRNDUgMzYgNTQgMzlMNjIgMzZRNjQgMzMgNjEgMzJMNTQgMzMgNTIgMjRaTTIzIDIyIDE3IDExIDkgMTJRNSAxNSAxMCAxN0wxNCAxNiAxNSAyNVpNMjMgMjggMjEgMzkgMjkgNDNRMzMgNDQgMzMgNDBMMjcgMzYgMzEgMjlaIi8+CjwvZz4KPGNpcmNsZSBjeD0iNTkiIGN5PSIxNiIgcj0iMi4xIiBmaWxsPSIjZmZmZGYzIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiA8cGF0aCBzdHJva2U9IiNhYjgwM2YiIHN0cm9rZS13aWR0aD0iMi41IiBkPSJNMTcgNDh2MTBtNy0xMHYxMG0yMC05djhtNy0xMHYxMiIvPgogPHBhdGggc3Ryb2tlPSIjYWI4MDNmIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0xMCA1M3ExMC0xMyAyNCAwdDI5LTIiLz4KIDxwYXRoIHN0cm9rZT0iIzE2NGU0MyIgc3Ryb2tlLXdpZHRoPSI0LjgiIGQ9Ik05IDUxcTEwIDE2IDI1IDJ0MjkgMSIvPgo8L2c+Cjwvc3ZnPg==" alt=""><span>Morph Studio<small>LEOPARD GECKO ATLAS</small></span></button>
   <nav aria-label="メイン">
     <button data-action="home" class="current"><i data-icon="dna" data-size="21"></i>シミュレーター</button>
-    <button data-action="guide"><i data-icon="book"></i>モルフ図鑑</button>
+    <button data-action="presets"><i data-icon="book"></i>モルフ図鑑</button>
     <button data-action="collection"><i data-icon="grid" data-size="17"></i>コレクション<span id="count" hidden></span></button>
   </nav>
   <div class="head-actions">
@@ -1246,6 +1272,7 @@ footer.shell{color:#646c60;font-size:.77rem;padding-block:17px 22px}
       <button data-action="view" data-val="5" aria-pressed="false">鼻孔</button>
       <button data-action="view" data-val="6" aria-pressed="false">口元</button>
       <button data-action="view" data-val="7" aria-pressed="false">耳</button>
+      <button data-action="view" data-val="8" aria-pressed="false">喉</button>
     </div>
     <div class="floating zoom" aria-label="表示倍率">
       <button data-action="out" aria-label="縮小"><i data-icon="minus"></i></button><button data-action="actual" title="倍率と位置を戻す">100%</button><button data-action="in" aria-label="拡大"><i data-icon="plus"></i></button>
@@ -1253,7 +1280,7 @@ footer.shell{color:#646c60;font-size:.77rem;padding-block:17px 22px}
     <div id="wait" role="status">3Dモデルを準備しています</div>
   </section>
   <section class="presets">
-    <div class="section-head"><h2>モルフ図版</h2><span lang="en">MORPH PLATES</span><button data-action="presets">全36種を見る<i data-icon="right" data-size="16"></i></button></div>
+    <div class="section-head"><h2>モルフ図版</h2><span lang="en">MORPH PLATES</span><button data-action="presets">全165図版を見る<i data-icon="right" data-size="16"></i></button></div>
     <div id="quick" class="preset-grid"></div>
   </section>
   <aside>
@@ -1453,7 +1480,7 @@ function plans(target) {
 
 return {locus,cross,phenotypeChance,plans};
 })();
-const {catalog}=(()=>{
+const {catalog,readingIndex}=(()=>{
 // g = [Tremper, Rainwater, Bell, Mack Snow, Eclipse, Blizzard, Murphy Patternless].
 // These are example genotypes, not deductions from photographs. The remaining
 // controls describe individual looks. A zero at all seven loci does not encode
@@ -1470,226 +1497,176 @@ const {catalog}=(()=>{
 // https://www.gex-fp.co.jp/exoterra/breed/leopardgecko/leopardgecko_sub2/leopardgecko_01-001/
 // https://leopatch.com/column/blizzard-combo_quality/
 // https://meito-suien.com/2021/11/626339.html
-const catalog = [
-  {
-    id:'bandit', name:'バンディット', en:'Bandit', category:'外見・系統',
-    summary:'鼻孔と目の間を太い黒帯が横切ります。頭頂の斑紋は少なく、黄地に背中の濃い縦じまが映える例です。',
-    breed:'バンディットの血統記録がある親同士で、鼻帯のつながりと成体の黒さを比較します。同じ系統から鼻帯のない子も生まれ、帯の出現率は未確定です。',
-    g:[0,0,0,0,0,0,0], values:{hue:46,sat:68,light:94,band:76,coverage:100,head:4,spot:69,dots:14,contrast:100,pattern:'bold',stripe:68,side:17,carrot:7,seed:31}
-  },
-  {
-    id:'night', name:'ブラックナイト', en:'Black Night', category:'外見・系統',
-    summary:'頭から胴、脚、尾まで黒みが広がる系統です。斜めから見ると黒い地色の中に模様や鱗の凹凸が浮かびます。',
-    breed:'由来の確認できるブラックナイトを候補に、頭・胴・尾の黒さと健康状態を成体で評価します。近交を避け、血統の割合と黒さを分けて記録します。',
-    g:[0,0,0,0,0,0,0], values:{hue:33,sat:36,light:62,black:99,headBlack:98,tailBlack:99,contrast:26,head:12,dots:42,spot:56,side:4,carrot:0,lavender:0,grain:85,iris:'gold',seed:42}
-  },
-  {
-    id:'tangerine', name:'タンジェリン', en:'Tangerine', category:'外見・系統',
-    summary:'背中から体側まで温かいみかん色が広がります。斑点の残り方も、黄橙から赤橙までの色幅も個体ごとに違います。',
-    breed:'成長後も濃い橙色が残るタンジェリン同士が候補です。胴の発色と尾の色はそれぞれ記録し、子の色味は幅をもって考えます。',
-    g:[0,0,0,0,0,0,0], values:{hue:25,sat:91,light:97,dots:17,head:12,spot:34,carrot:32,side:9,lavender:0,iris:'gold',seed:68}
-  },
-  {
-    id:'super', name:'スーパーマックスノー', en:'Super Mack Snow', category:'単一形質',
-    summary:'黄色が現れず、淡い灰白色の地に黒い斑点が並びます。目全体が黒く見えるのも特徴です。',
-    breed:'マックスノー同士なら、この座位でスーパーになる理論確率は25％です。黒い目だけを根拠にエクリプスの有無は判定できません。',
-    g:[0,0,0,2,0,0,0], values:{dots:87,head:28,spot:32,contrast:100,carrot:0,eyeL:100,eyeR:100,iris:'black',lavender:0,seed:76}
-  },
-  {
-    id:'raptor', name:'ラプター', en:'RAPTOR', category:'複合',
-    summary:'トレンパーアルビノとエクリプスの組み合わせです。赤い目と、斑点の少ない橙色の体を持つ例を再現しました。',
-    breed:'エクリプスを保有するトレンパーアルビノ同士が一例です。計算は2形質がそろう条件を扱います。赤い目の範囲、無斑や橙色の強さには個体差があります。',
-    g:[2,0,0,0,2,0,0], values:{hue:29,sat:76,light:96,dots:0,head:1,spot:23,contrast:38,carrot:49,eyeL:100,eyeR:100,iris:'ruby',side:22,lavender:0,seed:5}
-  },
-  {
-    id:'normal', name:'ノーマル', en:'Normal', category:'単一形質',
-    summary:'成体の黄地に不規則な黒い斑点が散り、銀色の虹彩に黒い瞳孔が見えます。ほかのモルフと比べる基準です。',
-    breed:'ここでは両親とも対象の7形質を持たない場合を基準にします。ノーマルに見える個体でも、潜性の変異を保有している可能性があります。',
-    g:[0,0,0,0,0,0,0], values:{}
-  },
-  {
-    id:'highyellow', name:'ハイイエロー', en:'High Yellow', category:'外見・系統',
-    summary:'鮮やかな黄色が広く見える定番の系統です。黒い斑点がやや少なく、頭から背まで地色がよく見えます。',
-    breed:'黄色が強い個体を候補に、成体になったときの地色と斑点の数を比べます。黄色の強さを単純な遺伝比で予測することはできません。',
-    g:[0,0,0,0,0,0,0], values:{hue:51,sat:89,light:97,dots:37,spot:40,head:14,carrot:6,lavender:0,seed:23}
-  },
-  {
-    id:'mack', name:'マックスノー', en:'Mack Snow', category:'単一形質',
-    summary:'ふ化時の白黒の帯に、成長につれて黄色が現れます。ここでは薄い黄色と黒い斑点の成体を表示しています。',
-    breed:'スーパーマックスノーとスノー変異を持たない親の組み合わせなら、この座位で全ての子がマックスノーになります。成体の黄色の濃さには幅があります。',
-    g:[0,0,0,1,0,0,0], values:{dots:65,head:24,spot:43,contrast:100,carrot:0,side:20,seed:71}
-  },
-  {
-    id:'tremper', name:'トレンパーアルビノ', en:'Tremper Albino', category:'単一形質',
-    summary:'黄色い地色を保ち、黒い斑点が淡い褐色に見えます。メラニン合成に関わるTYRが候補遺伝子です。',
-    breed:'トレンパーの変異を両親が1つずつ持つ場合、この座位で発現する理論確率は25％です。アルビノの系統は血統記録でも確認します。',
-    g:[2,0,0,0,0,0,0], values:{pupil:21}
-  },
-  {
-    id:'bell', name:'ベルアルビノ', en:'Bell Albino', category:'単一形質',
-    summary:'黄地に比較的はっきりした褐色斑が残る例です。研究ではOCA2の変異と、虹彩に残る淡褐色の筋が報告されました。',
-    breed:'ベルアルビノとベルのヘテロなら、この座位で半数の子が発現する計算です。ほかのアルビノ系統の保有記録と区別します。',
-    g:[0,0,2,0,0,0,0], values:{pupil:20}
-  },
-  {
-    id:'rainwater', name:'レインウォーターアルビノ', en:'Rainwater Albino', category:'単一形質',
-    summary:'黒い色素が少なく、黄地に淡い色の斑点が浮かびます。SLC24A5の変異が報告され、ラスベガスアルビノとも呼ばれます。',
-    breed:'両親が同じレインウォーターの変異を持つことが条件です。見た目の淡さだけで、親のアルビノ系統を判定することはできません。',
-    g:[0,2,0,0,0,0,0], values:{pupil:22}
-  },
-  {
-    id:'eclipse', name:'エクリプス', en:'Eclipse', category:'単一形質',
-    summary:'虹彩の全体や一部が黒く見えます。片方はフルアイ、もう片方は半分ほど黒いスネークアイにした例です。',
-    breed:'エクリプスのヘテロ同士なら、この座位でホモになる理論確率は25％です。左右の着色範囲は親と同じになるとは限りません。',
-    g:[0,0,0,0,2,0,0], values:{eyeL:100,eyeR:54,head:13,side:25,dots:46,carrot:14,seed:12}
-  },
-  {
-    id:'blizzard', name:'ブリザード', en:'Blizzard', category:'単一形質',
-    summary:'ふ化したときから帯や斑点がほとんど見られません。白や灰色を基調に、黄みや紫みが残る個体もいます。',
-    breed:'両親にブリザードの変異がある組み合わせを確認します。無地に見えるマーフィーパターンレスは別の形質として扱います。',
-    g:[0,0,0,0,0,2,0], values:{pattern:'none',hue:43,sat:5,light:94,dots:0,head:0,carrot:0,lavender:22,side:5,grain:62,seed:51}
-  },
-  {
-    id:'murphy', name:'マーフィーパターンレス', en:'Murphy Patternless', category:'単一形質',
-    summary:'幼体の模様が成長につれて薄れるタイプです。淡い黄色の胴と、紫がかった尾の色の違いを見比べてください。',
-    breed:'マーフィーパターンレスの発現個体と同じ形質のヘテロが一例です。成体の写真に加えて幼体時の柄と血統を確認します。',
-    g:[0,0,0,0,0,0,2], values:{pattern:'none',hue:49,sat:37,light:84,lavender:42,carrot:0,dots:0,head:0,side:16,grain:74,seed:91}
-  },
-  {
-    id:'hypo', name:'ハイポ', en:'Hypo', category:'外見・系統',
-    summary:'頭と尾を除き、胴の黒い斑点が少ない表現です。流通上の目安の一つである1〜10個の範囲をイメージしています。',
-    breed:'胴に少数の斑点が残る親同士で、成体の斑点の数と位置を確認します。頭と尾の斑点は別に記録します。',
-    g:[0,0,0,0,0,0,0], values:{hue:39,sat:84,light:94,dots:7,head:17,spot:42,carrot:8,seed:55}
-  },
-  {
-    id:'superhypo', name:'スーパーハイポ', en:'Super Hypo', category:'外見・系統',
-    summary:'胴に黒い点がなく、頭と尾には斑点が残ります。胴だけが無斑になるところが見どころです。',
-    breed:'成体で胴の斑点が消えた親を候補にします。この「スーパー」は斑点の少なさを指し、変異のコピー数は示しません。',
-    g:[0,0,0,0,0,0,0], values:{hue:36,sat:83,light:92,dots:0,head:12,spot:46,carrot:11,lavender:1,seed:89}
-  },
-  {
-    id:'shtctb', name:'スーパーハイポタンジェリン・キャロットテール・ボールディ', en:'SHTCTB', category:'外見・系統',
-    summary:'胴と頭に黒い点がなく、橙色の体から尾の付け根に濃い色が続く例です。略称の最後のBは無斑の頭を指します。',
-    breed:'胴の無斑、頭の無斑、体の橙色、尾の橙色の広がりをそれぞれ両親で確認します。4つがそろう確率は算出できません。',
-    g:[0,0,0,0,0,0,0], values:{hue:23,sat:94,light:97,dots:0,head:0,carrot:66,lavender:0,side:14,iris:'gold',seed:63}
-  },
-  {
-    id:'carrot', name:'キャロットテール', en:'Carrot Tail', category:'外見・系統',
-    summary:'尾の付け根から先端に向かって橙色が広がる表現です。胴に黒い斑点があっても、この特徴は見られます。',
-    breed:'元の尾を持つ親で、橙色の濃さと長さを記録します。尾に占める橙色の面積から遺伝確率は求められません。',
-    g:[0,0,0,0,0,0,0], values:{hue:40,sat:80,light:94,dots:28,head:15,carrot:73,spot:38,lavender:0,seed:21}
-  },
-  {
-    id:'mandarin', name:'マンダリン', en:'Mandarin Tangerine', category:'外見・系統',
-    summary:'深い橙色の体と、尾の付け根に広がる赤橙色が印象的なタンジェリンの外見・系統です。',
-    breed:'マンダリンの由来が追える親を候補に、成長後の背中と尾の発色を比較します。色だけで特定の系統とは判定できません。',
-    g:[0,0,0,0,0,0,0], values:{hue:17,sat:93,light:91,dots:4,head:6,spot:27,side:10,carrot:58,lavender:0,iris:'copper',seed:32}
-  },
-  {
-    id:'bold', name:'ボールドストライプ', en:'Bold Stripe', category:'外見・系統',
-    summary:'明るい背中の両側を、濃く太い2本の縦じまが縁取ります。鼻先の横帯を持つバンディットと比べてみましょう。',
-    breed:'縦じまの幅、左右の対称性、尾に向かう線の連続性を両親で確認します。縞の遺伝については見解が分かれています。',
-    g:[0,0,0,0,0,0,0], values:{pattern:'bold',hue:42,sat:81,light:94,stripe:84,head:10,spot:62,dots:8,contrast:100,band:0,seed:52}
-  },
-  {
-    id:'reverse', name:'リバースストライプ', en:'Reverse Stripe', category:'外見・系統',
-    summary:'背骨に沿って、中央に暗い線が走ります。明るい背中を2本の線で挟むボールドストライプと配置が異なります。',
-    breed:'背中の中央に線が残る親を候補に、成体での太さと途切れ方を記録します。線の配置や長さには個体差があります。',
-    g:[0,0,0,0,0,0,0], values:{pattern:'reverse',hue:39,sat:69,light:93,stripe:52,dots:18,head:12,carrot:18,seed:41}
-  },
-  {
-    id:'red', name:'レッドストライプ', en:'Red Stripe', category:'外見・系統',
-    summary:'黄橙色の地に、赤みを帯びた2本の線が走る外見・系統です。上から見ると地色との違いが際立ちます。',
-    breed:'レッドストライプの親同士で、赤い線の濃さと長さを比べます。レインウォーターアルビノの有無は別に記録します。',
-    g:[0,0,0,0,0,0,0], values:{pattern:'red',hue:34,sat:82,light:97,stripe:67,dots:5,head:8,contrast:87,carrot:36,lavender:0,seed:96}
-  },
-  {
-    id:'jungle', name:'ジャングル', en:'Jungle', category:'外見・系統',
-    summary:'胴の帯が不規則に崩れ、大小の斑紋が入り交じります。尾の輪模様の乱れも観察ポイントです。',
-    breed:'胴と尾の両方に崩れた柄を持つ親を比較します。配置のばらつきが大きく、同じ柄の再現率は予測できません。',
-    g:[0,0,0,0,0,0,0], values:{pattern:'jungle',hue:44,sat:81,light:92,dots:28,spot:78,head:12,stripe:67,contrast:100,seed:87}
-  },
-  {
-    id:'halloween', name:'ハロウィンマスク', en:'Halloween Mask', category:'外見・系統',
-    summary:'頭の上に複雑な暗色の斑紋が集まり、お面や顔のように見えます。頭頂を真上から観察してみましょう。',
-    breed:'頭部に特徴的な斑紋を持つ親の血統と、成長に伴う柄の変化を確認します。顔に見える形や左右の対称性は一定ではありません。',
-    g:[0,0,0,0,0,0,0], values:{pattern:'mask',hue:43,sat:79,light:94,dots:39,spot:57,head:6,contrast:100,band:0,seed:19}
-  },
-  {
-    id:'pearl', name:'ブラックパール', en:'Black Pearl', category:'外見・系統',
-    summary:'全身の黒さを追求した系統です。ここでは黒褐色の地に暗い模様がうっすら残る個体を描きました。',
-    breed:'ブラックパールの血統を確認し、親の成体時の色と健康状態を記録します。ブラックナイトとの系統の違いは、黒さだけでは判定できません。',
-    g:[0,0,0,0,0,0,0], values:{hue:29,sat:43,light:61,black:89,headBlack:85,tailBlack:86,dots:64,head:22,spot:54,contrast:74,carrot:0,side:8,lavender:0,grain:82,seed:36}
-  },
-  {
-    id:'wy', name:'ホワイト＆イエロー', en:'White & Yellow', category:'外見・系統',
-    summary:'W&Yの外見例です。背中の明るい黄橙色と、腹から体側へ広がる白、細かく散る斑点を表現しています。',
-    breed:'W&Yは顕性として扱われることがありますが、この7座位の計算対象外です。一部の系統で平衡感覚の異常が報告されており、繁殖歴と健康の確認を優先してください。',
-    g:[0,0,0,0,0,0,0], values:{hue:41,sat:82,light:98,side:47,dots:43,spot:22,head:18,carrot:15,lavender:8,seed:66}
-  },
-  {
-    id:'giant', name:'スーパージャイアント', en:'Super Giant', category:'外見・系統',
-    summary:'トレンパー由来の大型系統です。標準のモデルより長く大きく表示し、通常のヒョウ柄を残しました。',
-    breed:'作出者は繁殖記録を再評価し、潜性との見解を示しています。大型化は今回の7座位の計算対象外です。血統と成体の体長を確認し、過体重と区別します。',
-    g:[0,0,0,0,0,0,0], values:{size:115,bulk:59,tailFat:60,hue:45,sat:76,light:91,dots:54,spot:53,head:20,seed:64}
-  },
-  {
-    id:'sunglow', name:'サングロー', en:'Sunglow', category:'複合',
-    summary:'アルビノと、斑点の少ない鮮やかな橙色を組み合わせた表現です。ここではトレンパー系を例にしています。',
-    breed:'トレンパーの変異とスーパーハイポタンジェリンの特徴を持つ親が候補です。アルビノの発現確率から、無斑や橙色の強さまでは予測できません。',
-    g:[2,0,0,0,0,0,0], values:{hue:24,sat:87,light:98,head:0,dots:0,carrot:58,side:12,lavender:0,contrast:45,pupil:22,seed:82}
-  },
-  {
-    id:'firewater', name:'ファイアウォーター', en:'Firewater', category:'複合',
-    summary:'レインウォーターアルビノの淡い模様と、選別されたタンジェリンの濃い橙色を持つ系統です。',
-    breed:'Hot Geckos由来の系譜とレインウォーターの保有記録を確認します。計算できるのはアルビノの条件で、橙色の程度や血統の由来は含みません。',
-    g:[0,2,0,0,0,0,0], values:{hue:20,sat:82,light:93,dots:12,spot:51,head:7,contrast:68,carrot:41,lavender:0,side:17,pupil:22,seed:56}
-  },
-  {
-    id:'radar', name:'レーダー', en:'RADAR', category:'複合',
-    summary:'ベルアルビノとエクリプスの組み合わせです。赤い目と、明るい橙色の胴に残る褐色の斑点を表現しました。',
-    breed:'エクリプスを保有するベルアルビノ同士が一例です。ベルとトレンパーを区別し、目の赤い範囲は左右別に確認します。',
-    g:[0,0,2,0,2,0,0], values:{hue:32,sat:75,light:95,eyeL:92,eyeR:100,iris:'ruby',pupil:20,dots:23,spot:38,head:8,carrot:22,side:19,seed:28}
-  },
-  {
-    id:'typhoon', name:'タイフーン', en:'Typhoon', category:'複合',
-    summary:'レインウォーターアルビノにエクリプスが重なり、目の全体や一部が赤みを帯びます。ここでは片目に虹彩を残しました。',
-    breed:'エクリプスを保有するレインウォーターアルビノ同士が一例です。2形質がそろっても、目の着色範囲や体の模様には幅があります。',
-    g:[0,2,0,0,2,0,0], values:{hue:38,sat:60,light:97,eyeL:59,eyeR:100,iris:'ruby',pupil:18,head:5,dots:15,spot:45,carrot:25,side:21,seed:29}
-  },
-  {
-    id:'diablo', name:'ディアブロブランコ', en:'Diablo Blanco', category:'複合',
-    summary:'トレンパーアルビノ、エクリプス、ブリザードが重なったモルフです。白い無地の体に赤い目が映えます。',
-    breed:'ブリザードを保有するラプター同士が一例です。両親で3形質の記録を確認します。体の白さや目の赤さは個体によって変わります。',
-    g:[2,0,0,0,2,2,0], values:{pattern:'none',hue:42,sat:2,light:99,head:0,dots:0,carrot:0,eyeL:100,eyeR:100,iris:'ruby',pupil:17,lavender:3,side:7,grain:60,seed:43}
-  },
-  {
-    id:'knight', name:'ホワイトナイト', en:'White Knight', category:'複合',
-    summary:'ベルアルビノ、エクリプス、ブリザードを組み合わせた白い個体です。わずかにクリーム色を残した例です。',
-    breed:'ブリザードを保有するレーダー同士が一例です。ディアブロブランコとよく似るため、アルビノの系統を血統記録で確認します。',
-    g:[0,0,2,0,2,2,0], values:{pattern:'none',hue:47,sat:9,light:98,dots:0,head:0,carrot:0,eyeL:100,eyeR:96,iris:'ruby',pupil:19,lavender:0,side:10,grain:65,seed:53}
-  },
-  {
-    id:'total', name:'トータルエクリプス', en:'Total Eclipse', category:'複合',
-    summary:'スーパーマックスノーとエクリプスの組み合わせです。明るい地色に黒い斑点と黒い目が際立ちます。',
-    breed:'エクリプスを保有するスーパーマックスノー同士が一例です。スーパーマックスノー単独でも目は黒いため、エクリプスの有無は血統から確認します。',
-    g:[0,0,0,2,2,0,0], values:{eyeL:100,eyeR:100,iris:'black',carrot:0,dots:75,head:13,spot:35,contrast:100,side:32,lavender:0,seed:39}
-  },
-  {
-    id:'blazing', name:'ブレイジングブリザード', en:'Blazing Blizzard', category:'複合',
-    summary:'ブリザードにアルビノが重なった無地のモルフです。トレンパー系で、目に淡い虹彩を残す例を表示しています。',
-    breed:'ブリザードを保有するトレンパーアルビノ同士が一例です。アルビノの系統を明記し、エクリプスの保有状況も別に確認します。',
-    g:[2,0,0,0,0,2,0], values:{pattern:'none',hue:44,sat:12,light:97,dots:0,head:0,carrot:0,side:8,lavender:9,pupil:22,grain:63,seed:34}
-  },
-  {
-    id:'ember', name:'エンバー', en:'Ember', category:'複合',
-    summary:'トレンパーアルビノ、エクリプス、マーフィーパターンレスを持ちます。赤い目と淡い黄色の無地を合わせた成体例です。',
-    breed:'マーフィーパターンレスを保有するラプター同士が一例です。ブリザードを使うディアブロブランコとは、無地に関わる形質が異なります。',
-    g:[2,0,0,0,2,0,2], values:{pattern:'none',hue:43,sat:33,light:95,dots:0,head:0,carrot:0,side:16,lavender:21,eyeL:100,eyeR:100,iris:'ruby',pupil:20,seed:47}
-  }
+const catalog=[
+{"id":"bandit","name":"バンディット","en":"Bandit","category":"外見・系統","summary":"鼻孔と目の間を太い黒帯が横切ります。頭頂の斑紋は少なく、黄地に背中の濃い縦じまが映える例です。","breed":"バンディットの血統記録がある親同士で、鼻帯のつながりと成体の黒さを比較します。同じ系統から鼻帯のない子も生まれ、帯の出現率は未確定です。","g":[0,0,0,0,0,0,0],"values":{"hue":46,"sat":68,"light":94,"band":76,"coverage":100,"head":4,"spot":69,"dots":14,"contrast":100,"pattern":"bold","stripe":68,"side":17,"carrot":7,"seed":31},"sources":["https://totokoleopa.amebaownd.com/posts/14071379"],"aliases":[]},
+{"id":"night","name":"ブラックナイト","en":"Black Night","category":"外見・系統","summary":"頭から胴、脚、尾まで黒みが広がる系統です。斜めから見ると黒い地色の中に模様や鱗の凹凸が浮かびます。","breed":"由来の確認できるブラックナイトを候補に、頭・胴・尾の黒さと健康状態を成体で評価します。近交を避け、血統の割合と黒さを分けて記録します。","g":[0,0,0,0,0,0,0],"values":{"hue":33,"sat":36,"light":62,"black":99,"headBlack":98,"tailBlack":99,"contrast":26,"head":12,"dots":42,"spot":56,"side":4,"carrot":0,"lavender":0,"grain":85,"iris":"gold","seed":42},"sources":["https://animallover1794.com/morphs/leopard-gecko"],"aliases":[]},
+{"id":"tangerine","name":"タンジェリン","en":"Tangerine","category":"外見・系統","summary":"背中から体側まで温かいみかん色が広がります。斑点の残り方も、黄橙から赤橙までの色幅も個体ごとに違います。","breed":"成長後も濃い橙色が残るタンジェリン同士が候補です。胴の発色と尾の色はそれぞれ記録し、子の色味は幅をもって考えます。","g":[0,0,0,0,0,0,0],"values":{"hue":25,"sat":91,"light":97,"dots":17,"head":12,"spot":34,"carrot":32,"side":9,"lavender":0,"iris":"gold","seed":68},"sources":["https://totokoleopa.amebaownd.com/posts/14071377/"],"aliases":[]},
+{"id":"super","name":"スーパーマックスノー","en":"Super Mack Snow","category":"単一形質","summary":"黄色が現れず、淡い灰白色の地に黒い斑点が並びます。目全体が黒く見えるのも特徴です。","breed":"マックスノー同士なら、この座位でスーパーになる理論確率は25％です。黒い目だけを根拠にエクリプスの有無は判定できません。","g":[0,0,0,2,0,0,0],"values":{"dots":87,"head":28,"spot":32,"contrast":100,"carrot":0,"eyeL":100,"eyeR":100,"iris":"black","lavender":0,"seed":76},"sources":["https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":["スーパースノー"]},
+{"id":"raptor","name":"ラプター","en":"RAPTOR","category":"複合","summary":"トレンパーアルビノとエクリプスの組み合わせです。赤い目と、斑点の少ない橙色の体を持つ例を再現しました。","breed":"エクリプスを保有するトレンパーアルビノ同士が一例です。計算は2形質がそろう条件を扱います。赤い目の範囲、無斑や橙色の強さには個体差があります。","g":[2,0,0,0,2,0,0],"values":{"hue":29,"sat":76,"light":96,"dots":0,"head":1,"spot":23,"contrast":38,"carrot":49,"eyeL":100,"eyeR":100,"iris":"ruby","side":22,"lavender":0,"seed":5},"sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":[]},
+{"id":"normal","name":"ノーマル","en":"Normal","category":"単一形質","summary":"成体の黄地に不規則な黒い斑点が散り、銀色の虹彩に黒い瞳孔が見えます。ほかのモルフと比べる基準です。","breed":"ここでは両親とも対象の7形質を持たない場合を基準にします。ノーマルに見える個体でも、潜性の変異を保有している可能性があります。","g":[0,0,0,0,0,0,0],"values":{},"sources":["https://animallover1794.com/morphs/leopard-gecko"],"aliases":[]},
+{"id":"highyellow","name":"ハイイエロー","en":"High Yellow","category":"外見・系統","summary":"鮮やかな黄色が広く見える定番の系統です。黒い斑点がやや少なく、頭から背まで地色がよく見えます。","breed":"黄色が強い個体を候補に、成体になったときの地色と斑点の数を比べます。黄色の強さを単純な遺伝比で予測することはできません。","g":[0,0,0,0,0,0,0],"values":{"hue":51,"sat":89,"light":97,"dots":37,"spot":40,"head":14,"carrot":6,"lavender":0,"seed":23},"sources":["https://animallover1794.com/morphs/leopard-gecko"],"aliases":[]},
+{"id":"mack","name":"マックスノー","en":"Mack Snow","category":"単一形質","summary":"ふ化時の白黒の帯に、成長につれて黄色が現れます。ここでは薄い黄色と黒い斑点の成体を表示しています。","breed":"スーパーマックスノーとスノー変異を持たない親の組み合わせなら、この座位で全ての子がマックスノーになります。成体の黄色の濃さには幅があります。","g":[0,0,0,1,0,0,0],"values":{"dots":65,"head":24,"spot":43,"contrast":100,"carrot":0,"side":20,"seed":71},"sources":["https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":[]},
+{"id":"tremper","name":"トレンパーアルビノ","en":"Tremper Albino","category":"単一形質","summary":"黄色い地色を保ち、黒い斑点が淡い褐色に見えます。メラニン合成に関わるTYRが候補遺伝子です。","breed":"トレンパーの変異を両親が1つずつ持つ場合、この座位で発現する理論確率は25％です。アルビノの系統は血統記録でも確認します。","g":[2,0,0,0,0,0,0],"values":{"pupil":21},"sources":["https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":[]},
+{"id":"bell","name":"ベルアルビノ","en":"Bell Albino","category":"単一形質","summary":"黄地に比較的はっきりした褐色斑が残る例です。研究ではOCA2の変異と、虹彩に残る淡褐色の筋が報告されました。","breed":"ベルアルビノとベルのヘテロなら、この座位で半数の子が発現する計算です。ほかのアルビノ系統の保有記録と区別します。","g":[0,0,2,0,0,0,0],"values":{"pupil":20},"sources":["https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":[]},
+{"id":"rainwater","name":"レインウォーターアルビノ","en":"Rainwater Albino","category":"単一形質","summary":"黒い色素が少なく、黄地に淡い色の斑点が浮かびます。SLC24A5の変異が報告され、ラスベガスアルビノとも呼ばれます。","breed":"両親が同じレインウォーターの変異を持つことが条件です。見た目の淡さだけで、親のアルビノ系統を判定することはできません。","g":[0,2,0,0,0,0,0],"values":{"pupil":22},"sources":["https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":[]},
+{"id":"eclipse","name":"エクリプス","en":"Eclipse","category":"単一形質","summary":"虹彩の全体や一部が黒く見えます。片方はフルアイ、もう片方は半分ほど黒いスネークアイにした例です。","breed":"エクリプスのヘテロ同士なら、この座位でホモになる理論確率は25％です。左右の着色範囲は親と同じになるとは限りません。","g":[0,0,0,0,2,0,0],"values":{"eyeL":100,"eyeR":54,"head":13,"side":25,"dots":46,"carrot":14,"seed":12},"sources":["https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":[]},
+{"id":"blizzard","name":"ブリザード","en":"Blizzard","category":"単一形質","summary":"ふ化したときから帯や斑点がほとんど見られません。白や灰色を基調に、黄みや紫みが残る個体もいます。","breed":"両親にブリザードの変異がある組み合わせを確認します。無地に見えるマーフィーパターンレスは別の形質として扱います。","g":[0,0,0,0,0,2,0],"values":{"pattern":"none","hue":43,"sat":5,"light":94,"dots":0,"head":0,"carrot":0,"lavender":22,"side":5,"grain":62,"seed":51},"sources":["https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":[]},
+{"id":"murphy","name":"マーフィーパターンレス","en":"Murphy Patternless","category":"単一形質","summary":"幼体の模様が成長につれて薄れるタイプです。淡い黄色の胴と、紫がかった尾の色の違いを見比べてください。","breed":"マーフィーパターンレスの発現個体と同じ形質のヘテロが一例です。成体の写真に加えて幼体時の柄と血統を確認します。","g":[0,0,0,0,0,0,2],"values":{"pattern":"none","hue":49,"sat":37,"light":84,"lavender":42,"carrot":0,"dots":0,"head":0,"side":16,"grain":74,"seed":91},"sources":["https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":[]},
+{"id":"hypo","name":"ハイポ","en":"Hypo","category":"外見・系統","summary":"頭と尾を除き、胴の黒い斑点が少ない表現です。流通上の目安の一つである1〜10個の範囲をイメージしています。","breed":"胴に少数の斑点が残る親同士で、成体の斑点の数と位置を確認します。頭と尾の斑点は別に記録します。","g":[0,0,0,0,0,0,0],"values":{"hue":39,"sat":84,"light":94,"dots":7,"head":17,"spot":42,"carrot":8,"seed":55},"sources":["https://animallover1794.com/morphs/leopard-gecko"],"aliases":[]},
+{"id":"superhypo","name":"スーパーハイポ","en":"Super Hypo","category":"外見・系統","summary":"胴に黒い点がなく、頭と尾には斑点が残ります。胴だけが無斑になるところが見どころです。","breed":"成体で胴の斑点が消えた親を候補にします。この「スーパー」は斑点の少なさを指し、変異のコピー数は示しません。","g":[0,0,0,0,0,0,0],"values":{"hue":36,"sat":83,"light":92,"dots":0,"head":12,"spot":46,"carrot":11,"lavender":1,"seed":89},"sources":["https://animallover1794.com/morphs/leopard-gecko"],"aliases":[]},
+{"id":"shtctb","name":"スーパーハイポタンジェリン・キャロットテール・ボールディ","en":"SHTCTB","category":"外見・系統","summary":"胴と頭に黒い点がなく、橙色の体から尾の付け根に濃い色が続く例です。略称の最後のBは無斑の頭を指します。","breed":"胴の無斑、頭の無斑、体の橙色、尾の橙色の広がりをそれぞれ両親で確認します。4つがそろう確率は算出できません。","g":[0,0,0,0,0,0,0],"values":{"hue":23,"sat":94,"light":97,"dots":0,"head":0,"carrot":66,"lavender":0,"side":14,"iris":"gold","seed":63},"sources":["https://totokoleopa.amebaownd.com/posts/14071377/","https://animallover1794.com/morphs/leopard-gecko"],"aliases":[]},
+{"id":"carrot","name":"キャロットテール","en":"Carrot Tail","category":"外見・系統","summary":"尾の付け根から先端に向かって橙色が広がる表現です。胴に黒い斑点があっても、この特徴は見られます。","breed":"元の尾を持つ親で、橙色の濃さと長さを記録します。尾に占める橙色の面積から遺伝確率は求められません。","g":[0,0,0,0,0,0,0],"values":{"hue":40,"sat":80,"light":94,"dots":28,"head":15,"carrot":73,"spot":38,"lavender":0,"seed":21},"sources":["https://animallover1794.com/morphs/leopard-gecko"],"aliases":[]},
+{"id":"mandarin","name":"マンダリン","en":"Mandarin Tangerine","category":"外見・系統","summary":"深い橙色の体と、尾の付け根に広がる赤橙色が印象的なタンジェリンの外見・系統です。","breed":"マンダリンの由来が追える親を候補に、成長後の背中と尾の発色を比較します。色だけで特定の系統とは判定できません。","g":[0,0,0,0,0,0,0],"values":{"hue":17,"sat":93,"light":91,"dots":4,"head":6,"spot":27,"side":10,"carrot":58,"lavender":0,"iris":"copper","seed":32},"sources":["https://totokoleopa.amebaownd.com/posts/14071377/"],"aliases":[]},
+{"id":"bold","name":"ボールドストライプ","en":"Bold Stripe","category":"外見・系統","summary":"明るい背中の両側を、濃く太い2本の縦じまが縁取ります。鼻先の横帯を持つバンディットと比べてみましょう。","breed":"縦じまの幅、左右の対称性、尾に向かう線の連続性を両親で確認します。縞の遺伝については見解が分かれています。","g":[0,0,0,0,0,0,0],"values":{"pattern":"bold","hue":42,"sat":81,"light":94,"stripe":84,"head":10,"spot":62,"dots":8,"contrast":100,"band":0,"seed":52},"sources":["https://totokoleopa.amebaownd.com/posts/14071379"],"aliases":[]},
+{"id":"reverse","name":"リバースストライプ","en":"Reverse Stripe","category":"外見・系統","summary":"背骨に沿って、中央に暗い線が走ります。明るい背中を2本の線で挟むボールドストライプと配置が異なります。","breed":"背中の中央に線が残る親を候補に、成体での太さと途切れ方を記録します。線の配置や長さには個体差があります。","g":[0,0,0,0,0,0,0],"values":{"pattern":"reverse","hue":39,"sat":69,"light":93,"stripe":52,"dots":18,"head":12,"carrot":18,"seed":41},"sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"red","name":"レッドストライプ","en":"Red Stripe","category":"外見・系統","summary":"黄橙色の地に、赤みを帯びた2本の線が走る外見・系統です。上から見ると地色との違いが際立ちます。","breed":"レッドストライプの親同士で、赤い線の濃さと長さを比べます。レインウォーターアルビノの有無は別に記録します。","g":[0,0,0,0,0,0,0],"values":{"pattern":"red","hue":34,"sat":82,"light":97,"stripe":67,"dots":5,"head":8,"contrast":87,"carrot":36,"lavender":0,"seed":96},"sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"jungle","name":"ジャングル","en":"Jungle","category":"外見・系統","summary":"胴の帯が不規則に崩れ、大小の斑紋が入り交じります。尾の輪模様の乱れも観察ポイントです。","breed":"胴と尾の両方に崩れた柄を持つ親を比較します。配置のばらつきが大きく、同じ柄の再現率は予測できません。","g":[0,0,0,0,0,0,0],"values":{"pattern":"jungle","hue":44,"sat":81,"light":92,"dots":28,"spot":78,"head":12,"stripe":67,"contrast":100,"seed":87},"sources":["https://animallover1794.com/morphs/leopard-gecko"],"aliases":[]},
+{"id":"halloween","name":"ハロウィンマスク","en":"Halloween Mask","category":"外見・系統","summary":"頭の上に複雑な暗色の斑紋が集まり、お面や顔のように見えます。頭頂を真上から観察してみましょう。","breed":"頭部に特徴的な斑紋を持つ親の血統と、成長に伴う柄の変化を確認します。顔に見える形や左右の対称性は一定ではありません。","g":[0,0,0,0,0,0,0],"values":{"pattern":"mask","hue":43,"sat":79,"light":94,"dots":39,"spot":57,"head":6,"contrast":100,"band":0,"seed":19},"sources":["https://animallover1794.com/morphs/leopard-gecko"],"aliases":[]},
+{"id":"pearl","name":"ブラックパール","en":"Black Pearl","category":"外見・系統","summary":"全身の黒さを追求した系統です。ここでは黒褐色の地に暗い模様がうっすら残る個体を描きました。","breed":"ブラックパールの血統を確認し、親の成体時の色と健康状態を記録します。ブラックナイトとの系統の違いは、黒さだけでは判定できません。","g":[0,0,0,0,0,0,0],"values":{"hue":29,"sat":43,"light":61,"black":89,"headBlack":85,"tailBlack":86,"dots":64,"head":22,"spot":54,"contrast":74,"carrot":0,"side":8,"lavender":0,"grain":82,"seed":36},"sources":["https://www.morphmarket.com/morphpedia/leopard-geckos/black-pearl/","https://animallover1794.com/morphs/leopard-gecko"],"aliases":[]},
+{"id":"wy","name":"ホワイト＆イエロー","en":"White & Yellow","category":"外見・系統","summary":"W&Yの外見例です。背中の明るい黄橙色と、腹から体側へ広がる白、細かく散る斑点を表現しています。","breed":"W&Yは顕性として扱われることがありますが、この7座位の計算対象外です。一部の系統で平衡感覚の異常が報告されており、繁殖歴と健康の確認を優先してください。","g":[0,0,0,0,0,0,0],"values":{"hue":41,"sat":82,"light":98,"side":47,"dots":43,"spot":22,"head":18,"carrot":15,"lavender":8,"seed":66},"sources":["https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":["W&Y","ホワイトアンドイエロー","ホワイト＆イエロー"]},
+{"id":"giant","name":"スーパージャイアント","en":"Super Giant","category":"外見・系統","summary":"トレンパー由来の大型系統です。標準のモデルより長く大きく表示し、通常のヒョウ柄を残しました。","breed":"作出者は繁殖記録を再評価し、潜性との見解を示しています。大型化は今回の7座位の計算対象外です。血統と成体の体長を確認し、過体重と区別します。","g":[0,0,0,0,0,0,0],"values":{"size":115,"bulk":59,"tailFat":60,"hue":45,"sat":76,"light":91,"dots":54,"spot":53,"head":20,"seed":64},"sources":["https://leopa-life.com/morph-illustratedbook/"],"aliases":[]},
+{"id":"sunglow","name":"サングロー","en":"Sunglow","category":"外見・系統","summary":"アルビノと、斑点の少ない鮮やかな橙色を組み合わせた表現です。ここではトレンパー系を例にしています。","breed":"トレンパーの変異とスーパーハイポタンジェリンの特徴を持つ親が候補です。アルビノの発現確率から、無斑や橙色の強さまでは予測できません。","g":[2,0,0,0,0,0,0],"values":{"hue":24,"sat":87,"light":98,"head":0,"dots":0,"carrot":58,"side":12,"lavender":0,"contrast":45,"pupil":22,"seed":82},"sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"firewater","name":"ファイアウォーター","en":"Firewater","category":"外見・系統","summary":"レインウォーターアルビノの淡い模様と、選別されたタンジェリンの濃い橙色を持つ系統です。","breed":"Hot Geckos由来の系譜とレインウォーターの保有記録を確認します。計算できるのはアルビノの条件で、橙色の程度や血統の由来は含みません。","g":[0,2,0,0,0,0,0],"values":{"hue":20,"sat":82,"light":93,"dots":12,"spot":51,"head":7,"contrast":68,"carrot":41,"lavender":0,"side":17,"pupil":22,"seed":56},"sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"radar","name":"レーダー","en":"RADAR","category":"複合","summary":"ベルアルビノとエクリプスの組み合わせです。赤い目と、明るい橙色の胴に残る褐色の斑点を表現しました。","breed":"エクリプスを保有するベルアルビノ同士が一例です。ベルとトレンパーを区別し、目の赤い範囲は左右別に確認します。","g":[0,0,2,0,2,0,0],"values":{"hue":32,"sat":75,"light":95,"eyeL":92,"eyeR":100,"iris":"ruby","pupil":20,"dots":23,"spot":38,"head":8,"carrot":22,"side":19,"seed":28},"sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":[]},
+{"id":"typhoon","name":"タイフーン","en":"Typhoon","category":"複合","summary":"レインウォーターアルビノにエクリプスが重なり、目の全体や一部が赤みを帯びます。ここでは片目に虹彩を残しました。","breed":"エクリプスを保有するレインウォーターアルビノ同士が一例です。2形質がそろっても、目の着色範囲や体の模様には幅があります。","g":[0,2,0,0,2,0,0],"values":{"hue":38,"sat":60,"light":97,"eyeL":59,"eyeR":100,"iris":"ruby","pupil":18,"head":5,"dots":15,"spot":45,"carrot":25,"side":21,"seed":29},"sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":[]},
+{"id":"diablo","name":"ディアブロブランコ","en":"Diablo Blanco","category":"複合","summary":"トレンパーアルビノ、エクリプス、ブリザードが重なったモルフです。白い無地の体に赤い目が映えます。","breed":"ブリザードを保有するラプター同士が一例です。両親で3形質の記録を確認します。体の白さや目の赤さは個体によって変わります。","g":[2,0,0,0,2,2,0],"values":{"pattern":"none","hue":42,"sat":2,"light":99,"head":0,"dots":0,"carrot":0,"eyeL":100,"eyeR":100,"iris":"ruby","pupil":17,"lavender":3,"side":7,"grain":60,"seed":43},"sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":[]},
+{"id":"knight","name":"ホワイトナイト","en":"White Knight","category":"複合","summary":"ベルアルビノ、エクリプス、ブリザードを組み合わせた白い個体です。わずかにクリーム色を残した例です。","breed":"ブリザードを保有するレーダー同士が一例です。ディアブロブランコとよく似るため、アルビノの系統を血統記録で確認します。","g":[0,0,2,0,2,2,0],"values":{"pattern":"none","hue":47,"sat":9,"light":98,"dots":0,"head":0,"carrot":0,"eyeL":100,"eyeR":96,"iris":"ruby","pupil":19,"lavender":0,"side":10,"grain":65,"seed":53},"sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":[]},
+{"id":"total","name":"トータルエクリプス","en":"Total Eclipse","category":"複合","summary":"スーパーマックスノーとエクリプスの組み合わせです。明るい地色に黒い斑点と黒い目が際立ちます。","breed":"エクリプスを保有するスーパーマックスノー同士が一例です。スーパーマックスノー単独でも目は黒いため、エクリプスの有無は血統から確認します。","g":[0,0,0,2,2,0,0],"values":{"eyeL":100,"eyeR":100,"iris":"black","carrot":0,"dots":75,"head":13,"spot":35,"contrast":100,"side":32,"lavender":0,"seed":39},"sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":[]},
+{"id":"blazing","name":"ブレイジングブリザード","en":"Blazing Blizzard","category":"複合","summary":"ブリザードにアルビノが重なった無地のモルフです。トレンパー系で、目に淡い虹彩を残す例を表示しています。","breed":"ブリザードを保有するトレンパーアルビノ同士が一例です。アルビノの系統を明記し、エクリプスの保有状況も別に確認します。","g":[2,0,0,0,0,2,0],"values":{"pattern":"none","hue":44,"sat":12,"light":97,"dots":0,"head":0,"carrot":0,"side":8,"lavender":9,"pupil":22,"grain":63,"seed":34},"sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":[]},
+{"id":"ember","name":"エンバー","en":"Ember","category":"複合","summary":"トレンパーアルビノ、エクリプス、マーフィーパターンレスを持ちます。赤い目と淡い黄色の無地を合わせた成体例です。","breed":"マーフィーパターンレスを保有するラプター同士が一例です。ブリザードを使うディアブロブランコとは、無地に関わる形質が異なります。","g":[2,0,0,0,2,0,2],"values":{"pattern":"none","hue":43,"sat":33,"light":95,"dots":0,"head":0,"carrot":0,"side":16,"lavender":21,"eyeL":100,"eyeR":100,"iris":"ruby","pupil":20,"seed":47},"sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":[]},
+{"id":"mackeclipse","name":"マックスノーエクリプス","en":"Mack Snow Eclipse","g":[0,0,0,1,2,0,0],"aliases":["スノーエクリプス"],"category":"複合","summary":"マックスノーの明るい地色に黒い斑点が残ります。鼻先の白抜けと、左右で黒い部分の広さが違う目に注目してください。","breed":"マックスノーエクリプスとエクリプスの組み合わせが一例です。目の黒い範囲は子ごとに変わります。","values":{"eyeL":100,"eyeR":56,"iris":"black","hue":50,"sat":43,"light":94,"dots":64,"head":14,"spot":41,"side":35,"contrast":99,"carrot":0,"lavender":15,"seed":62},"sources":["https://leopa-life.com/macsnoweclipse/","https://spin1011spin.com/leopard-gekko-morph/"]},
+{"id":"snowraptor","name":"スノーラプター","en":"Mack Snow RAPTOR","g":[2,0,0,1,2,0,0],"aliases":["マックスノーラプター","Snow RAPTOR"],"category":"複合","summary":"ラプターにマックスノーが重なり、橙色が淡く見える例です。背中に薄い帯を残し、片目に赤いスネークアイを表現しました。","breed":"スノーラプターとラプターが候補です。ここではスノーをマック系に限定し、パターンレスストライプの有無は計算に含めません。","values":{"eyeL":57,"eyeR":100,"iris":"ruby","hue":34,"sat":51,"light":96,"dots":11,"head":4,"spot":40,"pattern":"bands","contrast":43,"side":30,"carrot":16,"lavender":11,"pupil":17,"seed":63},"sources":["https://leopa-life.com/snow-raptor/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"superraptor","name":"スーパーラプター","en":"Super RAPTOR","g":[2,0,0,2,2,0,0],"aliases":["スーパースノーラプター","Super Snow RAPTOR"],"category":"複合","summary":"スーパーマックスノーとラプターの組み合わせです。淡い桃色を帯びた白地に、小さな薄茶の斑点と深い赤目を合わせました。","breed":"マック系のスノーラプター同士が候補です。スーパー体の目も一色に見えるため、エクリプスは親の記録で確認します。","values":{"eyeL":100,"eyeR":100,"iris":"ruby","hue":39,"sat":8,"light":94,"dots":67,"head":12,"spot":29,"contrast":45,"side":39,"carrot":0,"lavender":9,"pupil":18,"seed":74},"sources":["https://totokoleopa.amebaownd.com/posts/8228703","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"snowradar","name":"スノーレーダー","en":"Mack Snow RADAR","g":[0,0,2,1,2,0,0],"aliases":["マックスノーレーダー","Snow RADAR"],"category":"複合","summary":"ベルアルビノとエクリプスにマックスノーが重なります。淡黄の地に赤褐色の斑点が散り、赤い目には左右差のある例です。","breed":"スノーレーダーとレーダーの組み合わせが一例です。アルビノはどちらもベル系として扱います。","values":{"eyeL":100,"eyeR":64,"iris":"ruby","hue":43,"sat":52,"light":97,"dots":28,"head":8,"spot":36,"contrast":74,"side":34,"carrot":8,"lavender":15,"pupil":21,"seed":45},"sources":["https://leopa-life.com/snow-radar/","https://spin1011spin.com/leopard-gekko-morph/"]},
+{"id":"superradar","name":"スーパーレーダー","en":"Super RADAR","g":[0,0,2,2,2,0,0],"aliases":["スーパースノーレーダー","Super Snow RADAR"],"category":"複合","summary":"ベル系のレーダーとスーパーマックスノーの組み合わせです。白っぽい胴に細かい赤褐色斑が並び、両目に赤みが出た例です。","breed":"マックスノーを一つずつ持つスノーレーダー同士が候補です。赤い目の明るさまでは予測できません。","values":{"eyeL":100,"eyeR":100,"iris":"ruby","hue":33,"sat":7,"light":97,"dots":79,"head":17,"spot":32,"contrast":68,"side":23,"carrot":0,"lavender":16,"pupil":15,"seed":32},"sources":["https://totokoleopa.amebaownd.com/posts/8228703","https://leopa-life.com/snow-radar/"]},
+{"id":"snowtyphoon","name":"スノータイフーン","en":"Mack Snow Typhoon","g":[0,2,0,1,2,0,0],"aliases":["マックスノータイフーン","Snow Typhoon"],"category":"複合","summary":"タイフーンにマックスノーが重なった例です。淡い黄色の体に薄茶の模様を残し、片方の目に赤褐色の着色を入れました。","breed":"スノータイフーンとタイフーンが候補です。マーフィーパターンレスを保有するだけの個体と、発現している個体は区別します。","values":{"eyeL":53,"eyeR":100,"iris":"copper","hue":44,"sat":56,"light":95,"dots":32,"head":10,"spot":48,"contrast":69,"side":37,"carrot":9,"lavender":6,"pupil":25,"seed":46},"sources":["https://leopa-life.com/interview02-leopatonishiafu/","https://www.der-leopardgecko.de/der-leopardgecko/farbformen-von-a-z/typhoon-super-typhoon/"]},
+{"id":"supertyphoon","name":"スーパータイフーン","en":"Super Typhoon","g":[0,2,0,2,2,0,0],"aliases":["スーパースノータイフーン","Super Snow Typhoon"],"category":"複合","summary":"スーパーマックスノー、レインウォーターアルビノ、エクリプスの組み合わせです。白地にごく淡い褐色の点が浮かぶ例です。","breed":"マック系のスノータイフーン同士が候補です。スーパー体でも目だけからエクリプスを特定することはできません。","values":{"eyeL":100,"eyeR":100,"iris":"ruby","hue":46,"sat":5,"light":97,"dots":71,"head":12,"spot":29,"contrast":64,"side":41,"carrot":0,"lavender":5,"pupil":24,"seed":65},"sources":["https://www.der-leopardgecko.de/der-leopardgecko/farbformen-von-a-z/typhoon-super-typhoon/","https://www.morphmarket.com/morphpedia/leopard-geckos/albino-rainwater/","https://www.morphmarket.com/morphpedia/leopard-geckos/snow-mack/"]},
+{"id":"bellblazing","name":"ベルブレイジングブリザード","en":"Bell Blazing Blizzard","g":[0,0,2,0,0,2,0],"aliases":[],"category":"複合","summary":"ベルアルビノとブリザードの組み合わせです。模様のない淡い体色と、赤みのある虹彩を表現しました。","breed":"ブリザードをヘテロで持つベルアルビノ同士が候補です。ホワイトナイトの条件には、さらにエクリプスの発現が加わります。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"iris":"ruby","hue":34,"sat":9,"light":97,"side":15,"pupil":18,"lavender":8,"grain":63,"seed":27},"sources":["https://totokoleopa.amebaownd.com/posts/8228703","https://spin1011spin.com/leopard-gekko-shurui-tangerine-albino/"]},
+{"id":"rainblazing","name":"レインウォーターブレイジングブリザード","en":"Rainwater Blazing Blizzard","g":[0,2,0,0,0,2,0],"aliases":[],"category":"複合","summary":"レインウォーターアルビノとブリザードを合わせた無地の例です。胴にわずかな黄みを残し、目には虹彩の筋が見えます。","breed":"ブリザードをヘテロで持つレインウォーターアルビノ同士が一例です。タイフーンブリザードとはエクリプスの条件が異なります。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"iris":"copper","hue":51,"sat":17,"light":95,"side":9,"pupil":27,"lavender":13,"grain":69,"seed":73},"sources":["https://totokoleopa.amebaownd.com/posts/8228703","https://www.morphmarket.com/morphpedia/leopard-geckos/albino-rainwater/","https://spin1011spin.com/leopard-gekko-shurui-tangerine-albino/"]},
+{"id":"typhoonblizzard","name":"タイフーンブリザード","en":"Typhoon Blizzard","g":[0,2,0,0,2,2,0],"aliases":[],"category":"複合","summary":"タイフーンのレインウォーターアルビノとエクリプスに、ブリザードが重なります。赤い目と淡いクリーム色の体を持つ例です。","breed":"ブリザードをヘテロで持つタイフーン同士が候補です。見た目が近いホワイトナイトやディアブロブランコとは、アルビノの系統が違います。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"eyeL":100,"eyeR":71,"iris":"ruby","hue":46,"sat":10,"light":98,"side":12,"pupil":24,"lavender":8,"grain":65,"seed":22},"sources":["https://leopatch.com/column/blizzard-combo_quality/","https://www.morphmarket.com/morphpedia/leopard-geckos/albino-rainwater/"]},
+{"id":"snowdiablo","name":"スノーディアブロブランコ","en":"Snow Diablo Blanco","g":[2,0,0,1,2,2,0],"aliases":["マックスノーディアブロブランコ"],"category":"複合","summary":"ディアブロブランコにマックスノーを一つ加えた例です。体にはわずかな黄みが残り、目全体が深い赤に見えます。","breed":"スノーディアブロブランコとディアブロブランコが候補です。胴の白さだけではマックスノーの数を区別できません。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"eyeL":100,"eyeR":100,"iris":"ruby","hue":43,"sat":4,"light":100,"side":26,"pupil":19,"lavender":4,"grain":69,"seed":30},"sources":["https://leopatch.com/column/blizzard-combo_quality/"]},
+{"id":"snowknight","name":"スノーホワイトナイト","en":"Snow White Knight","g":[0,0,2,1,2,2,0],"aliases":["マックスノーホワイトナイト"],"category":"複合","summary":"ホワイトナイトにマックスノーを一つ重ねた構成です。斑点のない白い体に、左右で赤みの範囲が少し異なる目を合わせました。","breed":"スノーホワイトナイトとホワイトナイトが一例です。両親のベルアルビノ、エクリプス、ブリザードの記録を確認します。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"eyeL":83,"eyeR":100,"iris":"ruby","hue":30,"sat":3,"light":98,"side":20,"pupil":15,"lavender":2,"grain":60,"seed":50},"sources":["https://leopatch.com/column/blizzard-combo_quality/"]},
+{"id":"snowtyphoonblizzard","name":"スノータイフーンブリザード","en":"Snow Typhoon Blizzard","g":[0,2,0,1,2,2,0],"aliases":["マックスノータイフーンブリザード"],"category":"複合","summary":"レインウォーター系のタイフーンブリザードにマックスノーが一つ加わります。淡い地色と暗赤色の目が見える例です。","breed":"スノータイフーンブリザードとタイフーンブリザードが候補です。白さの違いには個体差があり、アルビノ系統は記録で確かめます。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"eyeL":100,"eyeR":100,"iris":"ruby","hue":50,"sat":7,"light":96,"side":24,"pupil":26,"lavender":6,"grain":67,"seed":33},"sources":["https://leopatch.com/column/blizzard-combo_quality/"]},
+{"id":"superdiablo","name":"スーパースノーディアブロブランコ","en":"Super Snow Diablo Blanco","g":[2,0,0,2,2,2,0],"aliases":["スーパーディアブロブランコ"],"category":"複合","summary":"ディアブロブランコにスーパーマックスノーが重なる構成です。無地の胴から尾にかけて淡い桃色が透ける例を表現しました。","breed":"スノーディアブロブランコ同士が候補です。両親からマックスノーを一つずつ受け継ぐとスーパー体になります。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"eyeL":100,"eyeR":100,"iris":"ruby","hue":44,"sat":1,"light":99,"side":37,"pupil":16,"lavender":0,"grain":74,"seed":13},"sources":["https://leopatch.com/column/blizzard-combo_quality/"]},
+{"id":"superknight","name":"スーパースノーホワイトナイト","en":"Super Snow White Knight","g":[0,0,2,2,2,2,0],"aliases":["スーパーホワイトナイト"],"category":"複合","summary":"スーパーマックスノーとホワイトナイトの組み合わせです。ベル系の白い無地に、目全体が赤く見える例を合わせました。","breed":"スノーホワイトナイト同士が候補です。エクリプスを持たないベル系のスーパースノーブレイジングブリザードと外見が似ることがあります。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"eyeL":100,"eyeR":100,"iris":"ruby","hue":31,"sat":1,"light":98,"side":28,"pupil":13,"lavender":3,"grain":61,"seed":79},"sources":["https://leopatch.com/column/blizzard-combo_quality/"]},
+{"id":"supertyphoonblizzard","name":"スーパースノータイフーンブリザード","en":"Super Snow Typhoon Blizzard","g":[0,2,0,2,2,2,0],"aliases":[],"category":"複合","summary":"レインウォーターアルビノ、エクリプス、ブリザードにスーパーマックスノーが重なります。白い無地の体と赤い目を持つ例です。","breed":"スノータイフーンブリザード同士が候補です。スーパー体かどうか、どのアルビノ系統を使ったかは、親の形質記録も確認します。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"eyeL":100,"eyeR":100,"iris":"ruby","hue":50,"sat":1,"light":97,"side":16,"pupil":28,"lavender":5,"grain":70,"seed":84},"sources":["https://leopatch.com/column/blizzard-combo_quality/"]},
+{"id":"cyclone","name":"サイクロン","en":"Cyclone","g":[0,2,0,0,2,0,2],"aliases":["パターンレスタイフーン","Patternless Typhoon"],"category":"複合","summary":"タイフーンにマーフィーパターンレスを合わせます。成体の体は無地に近く、尾に薄い紫色が残る例です。","breed":"マーフィーパターンレスをヘテロで持つタイフーン同士が候補です。ブリザードで無地になるタイフーンブリザードとは別の構成です。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"eyeL":100,"eyeR":60,"iris":"ruby","hue":49,"sat":30,"light":97,"side":17,"pupil":25,"lavender":34,"grain":64,"seed":10},"sources":["https://totokoleopa.amebaownd.com/posts/8228703","https://www.morphmarket.com/morphpedia/leopard-geckos/albino-rainwater/","https://leopa-life.com/interview02-leopatonishiafu/"]},
+{"id":"snowflake","name":"スノーフレーク","en":"Snowflake","g":[2,0,0,1,2,0,2],"aliases":["マックスノーエンバー","Mack Snow Ember"],"category":"複合","summary":"エンバーにマックスノーが一つ加わります。トレンパー系の赤い目と、淡く黄みがかった無地の胴を表現しました。","breed":"スノーフレークとエンバーの組み合わせが一例です。ここでのパターンレスはマーフィーを指し、パターンレスストライプとは区別します。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"eyeL":76,"eyeR":100,"iris":"ruby","hue":45,"sat":21,"light":97,"side":19,"pupil":19,"lavender":24,"grain":65,"seed":80},"sources":["https://totokoleopa.amebaownd.com/posts/8228703","https://www.morphmarket.com/morphpedia/leopard-geckos/snow-mack/"]},
+{"id":"banana","name":"バナナブリザード","en":"Banana Blizzard","g":[0,0,0,0,0,2,2],"aliases":[],"category":"複合","summary":"ブリザードとマーフィーパターンレスが両方発現している例です。黄みの強いブリザードをこう呼ぶ場合もあります。","breed":"マーフィーパターンレスをヘテロで持つブリザード同士が一例です。黄色の濃さは二つの形質がそろった証拠にはなりません。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"iris":"silver","hue":52,"sat":44,"light":90,"side":10,"pupil":31,"lavender":9,"grain":70,"seed":67},"sources":["https://totokoleopa.amebaownd.com/posts/8228703"]},
+{"id":"bananablazing","name":"バナナブレイジングブリザード","en":"Banana Blazing Blizzard","g":[2,0,0,0,0,2,2],"aliases":[],"category":"複合","summary":"バナナブリザードにトレンパーアルビノが重なります。淡黄色の無地と、虹彩の筋が見える目を合わせた例です。","breed":"トレンパーアルビノをヘテロで持つバナナブリザード同士が一例です。体が黄色いブレイジングブリザードすべてが該当するわけではありません。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"iris":"silver","hue":50,"sat":31,"light":98,"side":15,"pupil":24,"lavender":3,"grain":67,"seed":61},"sources":["https://totokoleopa.amebaownd.com/posts/8228703"]},
+{"id":"snowblizzard","name":"マックスノーブリザード","en":"Mack Snow Blizzard","g":[0,0,0,1,0,2,0],"aliases":["スノーブリザード"],"category":"複合","summary":"マックスノーとブリザードの組み合わせです。成体では通常のブリザードと区別しにくいほど淡い無地になることがあります。","breed":"マックスノーブリザードとブリザードが候補です。ブリザード単独でも黒い目を持つ例があるので、スーパー体の判定には記録が必要です。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"iris":"silver","hue":45,"sat":5,"light":86,"side":9,"pupil":33,"lavender":15,"grain":71,"seed":89},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"superblizzard","name":"スーパーマックスノーブリザード","en":"Super Snow Blizzard","g":[0,0,0,2,0,2,0],"aliases":["スーパースノーブリザード","Mack Super Snow Blizzard"],"category":"複合","summary":"白から淡い灰色の無地と、黒く見える両目を表現しました。ブリザードにスーパーマックスノーが重なった例です。","breed":"マックスノーブリザード同士が一例です。黒い目はスーパー体でも生じるため、エクリプスの有無は別に確認します。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"eyeL":100,"eyeR":100,"iris":"black","hue":41,"sat":3,"light":96,"side":28,"pupil":26,"lavender":0,"grain":64,"seed":59},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"snowpat","name":"マックスノーパターンレス","en":"Mack Snow Patternless","g":[0,0,0,1,0,0,2],"aliases":["マックスノーマーフィーパターンレス","Mack Snow Murphy Patternless"],"category":"複合","summary":"マックスノーとマーフィーパターンレスの組み合わせです。成長とともに模様が薄れた淡黄色の胴と、薄紫の尾を表現しました。","breed":"マックスノーパターンレスとマーフィーパターンレスが候補です。成体の外見だけではマックスノーの有無を判別しにくい組み合わせです。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"iris":"silver","hue":49,"sat":25,"light":91,"side":16,"pupil":35,"lavender":41,"grain":73,"seed":15},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"platinum","name":"スーパープラチナ","en":"Super Platinum","g":[0,0,0,2,0,0,2],"aliases":["スーパーマックスノーパターンレス","Super Snow Murphy Patternless","スーパースノーパターンレス"],"category":"複合","summary":"スーパーマックスノーとマーフィーパターンレスが重なった呼び名です。明るい無地の胴と黒い目、淡紫色の尾を見比べてください。","breed":"マックスノーパターンレス同士が候補です。無地と黒い目が似るスーパーマックスノーブリザードとは、模様を消す形質が異なります。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"eyeL":100,"eyeR":100,"iris":"black","hue":42,"sat":2,"light":95,"side":27,"pupil":29,"lavender":35,"grain":72,"seed":25},"sources":["https://totokoleopa.amebaownd.com/posts/8228703","https://www.morphmarket.com/morphpedia/leopard-geckos/snow-mack/","https://spin1011spin.com/leopard-gekko-morph/"]},
+{"id":"macktremper","name":"マックスノーアルビノ（トレンパー）","en":"Mack Snow Albino (Tremper)","g":[2,0,0,1,0,0,0],"aliases":["マックスノートレンパーアルビノ","Mack Snow Tremper Albino"],"category":"複合","summary":"薄い黄色の地に褐色の斑点が散ります。成長して黄みが戻り、尾の付け根に少し橙色が残った例です。","breed":"マックスノートレンパーアルビノとトレンパーアルビノが一例です。両親で同じアルビノ系統を確認し、マックスノーを一つ受け継ぐ条件を見ます。","values":{"iris":"silver","hue":39,"sat":53,"light":95,"dots":53,"spot":39,"head":17,"contrast":80,"side":21,"lavender":12,"carrot":5,"grain":64,"pupil":21,"seed":53},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"mackrainwater","name":"マックスノーアルビノ（レインウォーター）","en":"Mack Snow Albino (Rainwater)","g":[0,2,0,1,0,0,0],"aliases":["マックスノーレインウォーターアルビノ","Mack Snow Rainwater Albino"],"category":"複合","summary":"明るい黄地に淡い茶色の大きな斑点を合わせています。マックスノーによる黄みの抑え方には個体差があります。","breed":"マックスノーレインウォーターアルビノとレインウォーターアルビノが一例です。両親で同じアルビノ系統を確認し、マックスノーを一つ受け継ぐ条件を見ます。","values":{"iris":"copper","hue":48,"sat":60,"light":96,"dots":47,"spot":54,"head":12,"contrast":80,"side":23,"lavender":10,"carrot":3,"grain":68,"pupil":25,"seed":29},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"mackbell","name":"マックスノーアルビノ（ベル）","en":"Mack Snow Albino (Bell)","g":[0,0,2,1,0,0,0],"aliases":["マックスノーベルアルビノ","Mack Snow Bell Albino"],"category":"複合","summary":"クリーム色の体に、赤褐色の斑点がはっきり残る例です。ベル系の虹彩の色と模様も拡大して観察できます。","breed":"マックスノーベルアルビノとベルアルビノが一例です。両親で同じアルビノ系統を確認し、マックスノーを一つ受け継ぐ条件を見ます。","values":{"iris":"ruby","hue":41,"sat":46,"light":93,"dots":62,"spot":37,"head":21,"contrast":89,"side":18,"lavender":16,"carrot":0,"grain":73,"pupil":17,"seed":78},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"supertremper","name":"スーパーマックスノーアルビノ（トレンパー）","en":"Super Snow Albino (Tremper)","g":[2,0,0,2,0,0,0],"aliases":["スーパースノートレンパーアルビノ","Super Snow Tremper Albino"],"category":"複合","summary":"白っぽい地に薄茶の点が並びます。スーパー体のため、エクリプスがなくても目全体が暗赤色に見える例です。","breed":"マックスノートレンパーアルビノ同士が候補です。両親からマックスノーを一つずつ受け継ぎ、トレンパー系のアルビノも発現する組み合わせです。","values":{"eyeL":100,"eyeR":100,"iris":"ruby","hue":41,"sat":4,"light":96,"dots":75,"spot":31,"head":17,"contrast":49,"side":30,"lavender":12,"carrot":0,"grain":69,"pupil":21,"seed":76},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"superrainwater","name":"スーパーマックスノーアルビノ（レインウォーター）","en":"Super Snow Albino (Rainwater)","g":[0,2,0,2,0,0,0],"aliases":["スーパースノーレインウォーターアルビノ","Super Snow Rainwater Albino"],"category":"複合","summary":"淡い桃色を帯びた白地に薄い褐色斑が浮かびます。スーパー体の目は暗赤色で、光によって黒っぽく見えることがあります。","breed":"マックスノーレインウォーターアルビノ同士が候補です。両親からマックスノーを一つずつ受け継ぎ、レインウォーター系のアルビノも発現する組み合わせです。","values":{"eyeL":100,"eyeR":100,"iris":"ruby","hue":44,"sat":5,"light":96,"dots":66,"spot":38,"head":16,"contrast":61,"side":34,"lavender":5,"carrot":0,"grain":64,"pupil":27,"seed":18},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"superbell","name":"スーパーマックスノーアルビノ（ベル）","en":"Super Snow Albino (Bell)","g":[0,0,2,2,0,0,0],"aliases":["スーパースノーベルアルビノ","Super Snow Bell Albino"],"category":"複合","summary":"淡い地色に小さな赤褐色の斑点が多く散ります。赤みを帯びた両目と背中の細かな斑点を見比べてください。","breed":"マックスノーベルアルビノ同士が候補です。両親からマックスノーを一つずつ受け継ぎ、ベル系のアルビノも発現する組み合わせです。","values":{"eyeL":100,"eyeR":100,"iris":"ruby","hue":37,"sat":6,"light":94,"dots":91,"spot":29,"head":23,"contrast":62,"side":26,"lavender":12,"carrot":0,"grain":70,"pupil":14,"seed":60},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"pattremper","name":"パターンレスアルビノ（トレンパー）","en":"Patternless Albino (Tremper)","g":[2,0,0,0,0,0,2],"aliases":["トレンパーパターンレスアルビノ","Tremper Albino Murphy Patternless"],"category":"複合","summary":"マーフィーパターンレスとトレンパーアルビノの組み合わせです。淡い黄橙色の胴と、薄紫の尾を持つ成体例です。","breed":"マーフィーパターンレスをヘテロで持つトレンパーアルビノ同士が候補です。無地の由来はブリザードとは異なります。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"iris":"silver","hue":41,"sat":42,"light":94,"spot":0,"contrast":0,"side":14,"lavender":30,"grain":65,"pupil":22,"seed":1},"sources":["https://spin1011spin.com/leopard-gekko-shurui-tangerine-albino/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"patrainwater","name":"パターンレスアルビノ（レインウォーター）","en":"Patternless Albino (Rainwater)","g":[0,2,0,0,0,0,2],"aliases":["レインウォーターパターンレスアルビノ","Rainwater Albino Murphy Patternless"],"category":"複合","summary":"明るい黄色の胴と淡い尾を合わせました。レインウォーターアルビノにマーフィーパターンレスが重なった例です。","breed":"マーフィーパターンレスをヘテロで持つレインウォーターアルビノ同士が候補です。無地の由来はブリザードとは異なります。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"iris":"copper","hue":51,"sat":38,"light":98,"spot":0,"contrast":0,"side":15,"lavender":28,"grain":70,"pupil":26,"seed":64},"sources":["https://spin1011spin.com/leopard-gekko-shurui-tangerine-albino/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"patbell","name":"パターンレスアルビノ（ベル）","en":"Patternless Albino (Bell)","g":[0,0,2,0,0,0,2],"aliases":["ベルパターンレスアルビノ","Bell Albino Murphy Patternless"],"category":"複合","summary":"ベルアルビノとマーフィーパターンレスの組み合わせです。斑点の消えた黄みのある体に、赤みのある虹彩が映える例です。","breed":"マーフィーパターンレスをヘテロで持つベルアルビノ同士が候補です。無地の由来はブリザードとは異なります。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"iris":"ruby","hue":38,"sat":37,"light":92,"spot":0,"contrast":0,"side":11,"lavender":41,"grain":72,"pupil":16,"seed":96},"sources":["https://spin1011spin.com/leopard-gekko-shurui-tangerine-albino/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"mackpattremper","name":"マックスノーパターンレスアルビノ（トレンパー）","en":"Mack Snow Patternless Albino (Tremper)","g":[2,0,0,1,0,0,2],"aliases":["マックスノートレンパーパターンレスアルビノ","Mack Snow Patternless Tremper Albino"],"category":"複合","summary":"マーフィーパターンレスを持つトレンパー系にマックスノーが重なります。淡い黄地と白っぽい尾を持つ成体例です。","breed":"マックスノートレンパーパターンレスアルビノとトレンパーパターンレスアルビノが一例です。どちらもマーフィーパターンレスの発現個体を想定します。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"iris":"silver","hue":42,"sat":25,"light":97,"spot":0,"contrast":0,"side":17,"lavender":17,"grain":71,"pupil":19,"seed":38},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"mackpatrainwater","name":"マックスノーパターンレスアルビノ（レインウォーター）","en":"Mack Snow Patternless Albino (Rainwater)","g":[0,2,0,1,0,0,2],"aliases":["マックスノーレインウォーターパターンレスアルビノ","Mack Snow Patternless Rainwater Albino"],"category":"複合","summary":"マックスノー、レインウォーターアルビノ、マーフィーパターンレスを持つ例です。薄い黄みが残り、尾にはわずかに紫色が入ります。","breed":"マックスノーレインウォーターパターンレスアルビノとレインウォーターパターンレスアルビノが一例です。どちらもマーフィーパターンレスの発現個体を想定します。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"iris":"copper","hue":50,"sat":31,"light":98,"spot":0,"contrast":0,"side":24,"lavender":23,"grain":67,"pupil":27,"seed":92},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"mackpatbell","name":"マックスノーパターンレスアルビノ（ベル）","en":"Mack Snow Patternless Albino (Bell)","g":[0,0,2,1,0,0,2],"aliases":["マックスノーベルパターンレスアルビノ","Mack Snow Patternless Bell Albino"],"category":"複合","summary":"マックスノーとマーフィーパターンレスにベルアルビノが重なります。淡い無地の胴と赤みがかった虹彩を表現しました。","breed":"マックスノーベルパターンレスアルビノとベルパターンレスアルビノが一例です。どちらもマーフィーパターンレスの発現個体を想定します。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"iris":"ruby","hue":39,"sat":27,"light":94,"spot":0,"contrast":0,"side":21,"lavender":35,"grain":68,"pupil":20,"seed":21},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"superpattremper","name":"スーパーマックスノーパターンレスアルビノ（トレンパー）","en":"Super Snow Patternless Albino (Tremper)","g":[2,0,0,2,0,0,2],"aliases":["スーパースノートレンパーパターンレスアルビノ","Mack Super Snow Patternless Tremper Albino"],"category":"複合","summary":"トレンパー系のパターンレスアルビノにスーパーマックスノーが重なります。白っぽい体に暗赤色の目が映える例です。","breed":"マックスノートレンパーパターンレスアルビノ同士が候補です。目の赤さだけではアルビノの系統やエクリプスの有無は分かりません。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"eyeL":100,"eyeR":100,"iris":"ruby","hue":42,"sat":1,"light":95,"spot":0,"contrast":0,"side":32,"lavender":18,"grain":71,"pupil":21,"seed":4},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"superpatrainwater","name":"スーパーマックスノーパターンレスアルビノ（レインウォーター）","en":"Super Snow Patternless Albino (Rainwater)","g":[0,2,0,2,0,0,2],"aliases":["スーパースノーレインウォーターパターンレスアルビノ","Mack Super Snow Patternless Rainwater Albino"],"category":"複合","summary":"レインウォーター系、マーフィーパターンレス、スーパーマックスノーを持つ例です。無地の体と深い赤の目を合わせました。","breed":"マックスノーレインウォーターパターンレスアルビノ同士が候補です。目の赤さだけではアルビノの系統やエクリプスの有無は分かりません。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"eyeL":100,"eyeR":100,"iris":"ruby","hue":49,"sat":3,"light":97,"spot":0,"contrast":0,"side":25,"lavender":14,"grain":63,"pupil":27,"seed":81},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"superpatbell","name":"スーパーマックスノーパターンレスアルビノ（ベル）","en":"Super Snow Patternless Albino (Bell)","g":[0,0,2,2,0,0,2],"aliases":["スーパースノーベルパターンレスアルビノ","Mack Super Snow Patternless Bell Albino"],"category":"複合","summary":"ベル系のパターンレスアルビノにスーパーマックスノーが重なります。両目全体に赤みがあり、淡い尾にうっすら紫が入る例です。","breed":"マックスノーベルパターンレスアルビノ同士が候補です。目の赤さだけではアルビノの系統やエクリプスの有無は分かりません。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"eyeL":100,"eyeR":100,"iris":"ruby","hue":41,"sat":4,"light":97,"spot":0,"contrast":0,"side":19,"lavender":26,"grain":72,"pupil":16,"seed":8},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"mackblazingtremper","name":"マックスノーブレイジングブリザード（トレンパー）","en":"Mack Snow Blazing Blizzard (Tremper)","g":[2,0,0,1,0,2,0],"aliases":["マックスノートレンパーブレイジングブリザード","Mack Snow Tremper Blazing Blizzard"],"category":"複合","summary":"ブリザードとトレンパーアルビノにマックスノーが加わります。斑紋のほとんどない淡い体と、虹彩を残す目の例です。","breed":"マックスノートレンパーブレイジングブリザードとトレンパーブレイジングブリザードが一例です。マックスノーは一つ、アルビノとブリザードはそれぞれ二つが発現条件です。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"iris":"silver","hue":46,"sat":6,"light":96,"spot":0,"contrast":0,"side":12,"lavender":5,"grain":67,"pupil":21,"seed":41},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"mackblazingrainwater","name":"マックスノーブレイジングブリザード（レインウォーター）","en":"Mack Snow Blazing Blizzard (Rainwater)","g":[0,2,0,1,0,2,0],"aliases":["マックスノーレインウォーターブレイジングブリザード","Mack Snow Rainwater Blazing Blizzard"],"category":"複合","summary":"レインウォーター系のブレイジングブリザードにマックスノーが重なります。クリーム色の無地と暗い色の虹彩を表現しました。","breed":"マックスノーレインウォーターブレイジングブリザードとレインウォーターブレイジングブリザードが一例です。マックスノーは一つ、アルビノとブリザードはそれぞれ二つが発現条件です。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"iris":"copper","hue":50,"sat":9,"light":94,"spot":0,"contrast":0,"side":18,"lavender":6,"grain":65,"pupil":25,"seed":48},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://totokoleopa.amebaownd.com/posts/8228703"]},
+{"id":"mackblazingbell","name":"マックスノーブレイジングブリザード（ベル）","en":"Mack Snow Blazing Blizzard (Bell)","g":[0,0,2,1,0,2,0],"aliases":["マックスノーベルブレイジングブリザード","Mack Snow Bell Blazing Blizzard"],"category":"複合","summary":"ベルアルビノ、ブリザード、マックスノーの組み合わせです。白に近い体に、赤みを帯びた虹彩を合わせました。","breed":"マックスノーベルブレイジングブリザードとベルブレイジングブリザードが一例です。マックスノーは一つ、アルビノとブリザードはそれぞれ二つが発現条件です。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"iris":"ruby","hue":36,"sat":5,"light":97,"spot":0,"contrast":0,"side":21,"lavender":4,"grain":70,"pupil":17,"seed":99},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://totokoleopa.amebaownd.com/posts/8228703"]},
+{"id":"superblazingtremper","name":"スーパーマックスノーブレイジングブリザード（トレンパー）","en":"Super Snow Blazing Blizzard (Tremper)","g":[2,0,0,2,0,2,0],"aliases":["スーパースノートレンパーブレイジングブリザード","Super Snow Tremper Blazing Blizzard"],"category":"複合","summary":"トレンパー系のブレイジングブリザードにスーパーマックスノーが重なります。薄桃色を帯びた無地と両目の赤みを表現しました。","breed":"マックスノートレンパーブレイジングブリザード同士が候補です。目全体が赤く見えても、エクリプスの発現はこの組み合わせの条件に含みません。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"eyeL":100,"eyeR":100,"iris":"ruby","hue":42,"sat":1,"light":98,"spot":0,"contrast":0,"side":16,"lavender":2,"grain":66,"pupil":20,"seed":14},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://gecko-gecko.jimdofree.com/farbformen/mack-snow-co/"]},
+{"id":"superblazingrainwater","name":"スーパーマックスノーブレイジングブリザード（レインウォーター）","en":"Super Snow Blazing Blizzard (Rainwater)","g":[0,2,0,2,0,2,0],"aliases":["スーパースノーレインウォーターブレイジングブリザード","Super Snow Rainwater Blazing Blizzard"],"category":"複合","summary":"レインウォーター系のブレイジングブリザードとスーパーマックスノーの組み合わせです。白に近い体と暗赤色の目が見える例です。","breed":"マックスノーレインウォーターブレイジングブリザード同士が候補です。目全体が赤く見えても、エクリプスの発現はこの組み合わせの条件に含みません。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"eyeL":100,"eyeR":100,"iris":"ruby","hue":50,"sat":4,"light":98,"spot":0,"contrast":0,"side":27,"lavender":4,"grain":64,"pupil":28,"seed":77},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://totokoleopa.amebaownd.com/posts/8228703"]},
+{"id":"superblazingbell","name":"スーパーマックスノーブレイジングブリザード（ベル）","en":"Super Snow Blazing Blizzard (Bell)","g":[0,0,2,2,0,2,0],"aliases":["スーパースノーベルブレイジングブリザード","Super Snow Bell Blazing Blizzard"],"category":"複合","summary":"ベル系のブレイジングブリザードにスーパーマックスノーが重なります。無地の白い体に両目が赤く見える例です。","breed":"マックスノーベルブレイジングブリザード同士が候補です。目全体が赤く見えても、エクリプスの発現はこの組み合わせの条件に含みません。","values":{"pattern":"none","dots":0,"head":0,"carrot":0,"eyeL":100,"eyeR":100,"iris":"ruby","hue":38,"sat":2,"light":94,"spot":0,"contrast":0,"side":34,"lavender":6,"grain":74,"pupil":14,"seed":9},"sources":["https://spin1011spin.com/leopard-gekko-morph/","https://totokoleopa.amebaownd.com/posts/8228703"]},
+{"id":"zorro","name":"ゾロバンディット","en":"Zorro Bandit","category":"外見・系統","summary":"鼻を横切る帯と、黄色い背に残る濃い斑紋の例です。Designer Geckosの「Zorro」に由来します。","breed":"鼻帯の鮮明さと頭頂部の斑紋を比較します。鼻帯だけではゾロの血統を特定できません。","g":[0,0,0,0,0,0,0],"values":{"hue":48,"sat":79,"light":96,"dots":19,"head":6,"spot":77,"carrot":3,"seed":77,"band":88,"contrast":100,"side":21,"pattern":"jungle","stripe":43},"sources":["https://totokoleopa.amebaownd.com/posts/14071379","https://leopardgecko.com/bandits.html"],"aliases":["ゾロ","Zorro"]},
+{"id":"zorroman","name":"ゾロマンダリンバンディット","en":"Zorro Mandarin Bandit","category":"外見・系統","summary":"橙色の背に濃い黒斑と鼻帯を配した例。ゾロとマンダリンの両方に由来する系統です。","breed":"Designer Geckosの系譜を確認します。別のタンジェリンとバンディットの組み合わせにはこの系統名を使えません。","g":[0,0,0,0,0,0,0],"values":{"hue":26,"sat":91,"light":93,"dots":20,"head":8,"spot":70,"carrot":37,"seed":22,"band":65,"coverage":97,"contrast":98,"iris":"gold"},"sources":["https://totokoleopa.amebaownd.com/posts/14071379"],"aliases":["ゾロマンダリン","ZMB"]},
+{"id":"boldjungle","name":"ボールドバンディットジャングル","en":"Bold Bandit Jungle","category":"外見・系統","summary":"鼻帯を残しながら、背の太い模様が途中で折れたり途切れたりするタイプです。","breed":"バンディットの記録がある個体で、胴の模様が不規則に崩れた例を比較します。鼻帯と背の柄は別々に観察します。","g":[0,0,0,0,0,0,0],"values":{"hue":44,"sat":68,"light":94,"dots":13,"head":5,"spot":84,"carrot":3,"seed":57,"pattern":"jungle","stripe":91,"band":76,"contrast":100},"sources":["https://leopardgecko.com/bandits.html","https://totokoleopa.amebaownd.com/posts/14071379"],"aliases":["バンディットジャングル","ジャングルバンディット"]},
+{"id":"xbold","name":"エクストリームボールド","en":"Extreme Bold","category":"外見・系統","summary":"頭頂部に目のような柄が並び、鼻帯と背の斑紋が際立つ例です。成体で薄紫色を残す個体もいます。","breed":"PacHerp由来の系統と、単に模様の強さを指す販売名があります。頭の柄と成体の発色を分けて記録します。","g":[0,0,0,0,0,0,0],"values":{"hue":45,"sat":79,"light":94,"dots":30,"head":6,"spot":86,"carrot":3,"seed":56,"pattern":"mask","band":78,"lavender":35,"contrast":100},"sources":["https://www.boldandbrightgeckos.com/projects.html","https://totokoleopa.amebaownd.com/posts/14071379"],"aliases":["Extreme Bolds"]},
+{"id":"bbgbandit","name":"エクストリームボールドバンディット","en":"Extreme Bold Bandit","category":"外見・系統","summary":"淡い尾に、太い鼻帯と濃い背の縦じまが映える例。Bold and Bright Geckosが扱うバンディットの系統名です。","breed":"同社はトレンパー由来のバンディット系統として区別しています。エクストリームボールドとは由来が異なります。","g":[0,0,0,0,0,0,0],"values":{"hue":49,"sat":83,"light":96,"dots":9,"head":3,"spot":72,"carrot":0,"seed":14,"pattern":"bold","band":95,"stripe":93,"contrast":100,"side":28},"sources":["https://www.boldandbrightgeckos.com/projects.html"],"aliases":["Extreme Bold Bandits"]},
+{"id":"boldmarks","name":"ボールド","en":"Bold","category":"外見・系統","summary":"大きく濃い斑紋が目を引く表現。縦に連なるタイプに限らず、背に大きな斑点が散る個体も含みます。","breed":"大きな黒斑を持つ親の成体時の写真を見比べ、斑点の大きさや輪郭の残り方を追います。","g":[0,0,0,0,0,0,0],"values":{"hue":44,"sat":77,"light":92,"dots":34,"head":13,"spot":94,"carrot":8,"seed":46,"contrast":100},"sources":["https://totokoleopa.amebaownd.com/posts/8698013","https://totokoleopa.amebaownd.com/posts/14071379"],"aliases":[]},
+{"id":"firebold","name":"ファイアボールド","en":"Firebold","category":"外見・系統","summary":"橙色の地に太い暗色の縦じまを重ねた系統。成長後も柄の強さが残ることに注目します。","breed":"Carlo MaiaからGeckoBoaへ引き継がれた系譜を確認します。橙色と縦じまだけで由来は分かりません。","g":[0,0,0,0,0,0,0],"values":{"hue":23,"sat":90,"light":91,"dots":12,"head":9,"spot":53,"carrot":38,"seed":47,"pattern":"bold","stripe":60,"contrast":98,"iris":"gold"},"sources":["https://totokoleopa.amebaownd.com/posts/14071379"],"aliases":["ファイヤーボールド","Fire Bold"]},
+{"id":"bengal","name":"ベンガルプロジェクト","en":"Bengal Project","category":"外見・系統","summary":"鮮やかな橙色と力強い斑紋を組み合わせた系統。頭と背で模様が変わる例です。","breed":"Bold and Bright Geckosの系統です。血統記録を確認し、頭の模様や背の黒斑が成長後にどう残るかを見ます。","g":[0,0,0,0,0,0,0],"values":{"hue":29,"sat":94,"light":95,"dots":26,"head":14,"spot":73,"carrot":34,"seed":39,"pattern":"jungle","stripe":64,"contrast":99},"sources":["https://www.boldandbrightgeckos.com/projects.html","https://totokoleopa.amebaownd.com/posts/14071379"],"aliases":["ジャングルベンガル","Jungle Bengal","Bengals"]},
+{"id":"boldgold","name":"ボールドゴールドプロジェクト","en":"Bold Gold Project","category":"外見・系統","summary":"GeckoBoaのタンジェリン系プロジェクト。黄橙色の地に大きな黒斑を残した姿を示しています。","breed":"親の系統記録を確かめ、地色の濃さと黒斑の大きさをそれぞれ比較します。","g":[0,0,0,0,0,0,0],"values":{"hue":36,"sat":92,"light":97,"dots":22,"head":12,"spot":83,"carrot":25,"seed":43,"contrast":100,"iris":"gold"},"sources":["https://totokoleopa.amebaownd.com/posts/14071379"],"aliases":["ボールドゴールド"]},
+{"id":"lavbold","name":"ラベンダーボールド","en":"Lavender Bold","category":"外見・系統","summary":"淡い紫灰色と大きな黒斑の取り合わせが特徴です。The Gecko Galleryの系統を参考にした例です。","breed":"ラベンダー色の残り方を成体同士で見比べます。同名で出回る個体の系譜は個別に確認します。","g":[0,0,0,0,0,0,0],"values":{"hue":45,"sat":63,"light":95,"dots":24,"head":11,"spot":86,"carrot":4,"seed":72,"contrast":98,"lavender":61,"side":23},"sources":["https://totokoleopa.amebaownd.com/posts/14071379"],"aliases":["The Gecko Gallery Lavender Bold","ラベンダーボールド（The Gecko Gallery）"]},
+{"id":"darknight","name":"ダークナイト","en":"Dark Night","category":"外見・系統","summary":"頭から胴に広がる濃い黒に、体側や背の帯が淡く残る例。Moon Geckoが使う選別名です。","breed":"ブラックナイトとその交雑個体に由来します。由来が分かる記録と、黒が残る場所を併せて確認します。","g":[0,0,0,0,0,0,0],"values":{"hue":39,"sat":46,"light":71,"dots":17,"head":10,"spot":43,"carrot":0,"seed":92,"pattern":"bands","stripe":76,"black":78,"headBlack":93,"tailBlack":80,"side":28,"contrast":92,"grain":79},"sources":["https://animallover1794.com/morphs/leopard-gecko/dark-night"],"aliases":["Moon Gecko Dark Night"]},
+{"id":"carbon","name":"カーボン","en":"Carbon","category":"外見・系統","summary":"Ultimate Geckosの黒系ライン。背の横帯に沿って黒さが際立つ個体を参考にしています。","breed":"横帯の幅と地色の黒化を分けて比較します。一部の国内流通個体にはブラックスターという呼び名もありました。","g":[0,0,0,0,0,0,0],"values":{"hue":32,"sat":42,"light":79,"dots":30,"head":15,"spot":54,"carrot":0,"seed":26,"pattern":"bands","stripe":93,"black":60,"headBlack":67,"tailBlack":73,"contrast":100,"grain":77},"sources":["https://totokoleopa.amebaownd.com/posts/14072720"],"aliases":["ブラックスター","Black Star"]},
+{"id":"charcoal","name":"チャコール","en":"Charcoal","category":"外見・系統","summary":"濃い灰褐色の中に、くすんだ橙色の名残が見える例。斑点の少ない個体も紹介されています。","breed":"JMGの系譜を確認し、同じ照明で地色の暗さと斑点の数を観察します。","g":[0,0,0,0,0,0,0],"values":{"hue":27,"sat":39,"light":71,"dots":6,"head":13,"spot":42,"carrot":8,"seed":84,"black":70,"headBlack":69,"tailBlack":52,"contrast":69,"side":18},"sources":["https://totokoleopa.amebaownd.com/posts/14072720"],"aliases":[]},
+{"id":"blackblood","name":"ブラックブラッド","en":"Black Blood","category":"外見・系統","summary":"JMGのブラッドから黒みを強めた系統。赤錆のような橙褐色と黒い部分が混じる例です。","breed":"ブラッド由来の記録を確認します。ブラックナイトとの交配一般を指す呼び名ではありません。","g":[0,0,0,0,0,0,0],"values":{"hue":19,"sat":90,"light":87,"dots":21,"head":9,"spot":56,"carrot":22,"seed":11,"black":49,"headBlack":44,"tailBlack":58,"contrast":86,"iris":"copper","grain":76},"sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":["Blackblood"]},
+{"id":"akoya","name":"アコヤ","en":"Akoya","category":"外見・系統","summary":"ブラックナイトとブラックパールを交えた個体に使われることがある呼び名です。暗い地色に薄い斑紋を残した一例です。","breed":"両系統の由来と、さらに交雑した系統の記録を確認します。黒さには幅があり、固有の模様も定まっていません。","g":[0,0,0,0,0,0,0],"values":{"hue":38,"sat":36,"light":65,"dots":43,"head":15,"spot":61,"carrot":0,"seed":75,"black":87,"headBlack":94,"tailBlack":72,"contrast":68,"side":12,"iris":"gold"},"sources":["https://totokoleopa.amebaownd.com/posts/14072720"],"aliases":[]},
+{"id":"melanistic","name":"メラニスティック","en":"Melanistic","category":"外見・系統","summary":"黒みの強い外見を広く指す表現名です。背や脚に灰褐色を残し、黒い斑点が浮かぶ例です。","breed":"頭・胴・尾の色をそれぞれ観察します。黒い外見だけから特定の血統名や遺伝形式を決めることはできません。","g":[0,0,0,0,0,0,0],"values":{"hue":39,"sat":41,"light":83,"dots":52,"head":17,"spot":48,"carrot":0,"seed":71,"black":60,"headBlack":72,"tailBlack":50,"contrast":92,"side":10},"sources":["https://animallover1794.com/morphs/leopard-gecko/melanistic","https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":["メラニズム"]},
+{"id":"albeysnow","name":"アルベイラインブレッドスノー","en":"Albey’s Line Bred Snow","category":"外見・系統","summary":"黄色が弱く、クリーム色の地に濃い斑点が並びます。Albeyが選別したスノー系の一例です。","breed":"親の由来と成体で残る黄みを確認します。マックスノーの遺伝計算はこの系統名には適用できません。","g":[0,0,0,0,0,0,0],"values":{"hue":46,"sat":11,"light":96,"dots":53,"head":20,"spot":47,"carrot":0,"seed":64,"contrast":96,"side":27,"lavender":17},"sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":["ラインブリードスノー","ラインブレッドスノー","Line Bred Snow","LBS","Albey's Line Bred Snow"]},
+{"id":"hyperx","name":"ハイパーザンティック","en":"Hyper Xanthic","category":"外見・系統","summary":"目を引く強い黄色と輪郭の濃い斑紋を重視したJMGの系統。ハイイエローと見分けにくい個体もいます。","breed":"由来を確認した上で、胴と尾の付け根にどれほど黄みが残るかを記録します。","g":[0,0,0,0,0,0,0],"values":{"hue":53,"sat":100,"light":99,"dots":28,"head":11,"spot":61,"carrot":0,"seed":93,"contrast":100,"lavender":0,"side":10},"sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":["ハイパーキサンティック","Hyperxanthic","HX"]},
+{"id":"baldy","name":"ボールディ","en":"Baldy","category":"外見・系統","summary":"頭頂部に黒い斑点がない外見を指します。ここでは背に少数の黒斑を残した橙色の個体を示します。","breed":"頭の斑点と胴の斑点を別々に比較します。親の頭部が無斑でも子の柄は一様になりません。","g":[0,0,0,0,0,0,0],"values":{"hue":30,"sat":82,"light":96,"dots":9,"head":0,"spot":46,"carrot":10,"seed":62,"lavender":0},"sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":["ボルディ","ボールディー"]},
+{"id":"carrothead","name":"キャロットヘッド","en":"Carrot Head","category":"外見・系統","summary":"黄橙色の頭頂部に濃い橙色の模様が入る表現です。尾に現れるキャロットテールとは別の特徴です。","breed":"成長してから頭に残る橙色の分布を見比べます。尾に橙色が入るキャロットテールとは別々に観察します。","g":[0,0,0,0,0,0,0],"values":{"hue":39,"sat":78,"light":95,"dots":24,"head":5,"spot":31,"carrot":11,"seed":36,"lavender":0,"contrast":68,"iris":"gold","crown":97},"sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":["Carrot-Head","CH"]},
+{"id":"patstripe","name":"パターンレスストライプ","en":"Patternless Stripe","category":"外見・系統","summary":"背の中央に細い縦線を残し、胴のほかの斑紋が乏しい例。A&M Geckosに由来する系統です。","breed":"ストライプとリバースストライプから生まれた系譜です。マーフィーパターンレスと同じ遺伝形質とは扱いません。","g":[0,0,0,0,0,0,0],"values":{"hue":36,"sat":71,"light":95,"dots":0,"head":3,"spot":25,"carrot":19,"seed":94,"pattern":"reverse","stripe":19,"contrast":57},"sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":["パターンレス・ストライプ"]},
+{"id":"lavstripe","name":"ラベンダーストライプ","en":"Lavender Stripe","category":"外見・系統","summary":"背に淡い紫色の縦じまが現れる表現です。見本では紫灰色の発色と薄い縦じまを重ねて近似しています。","breed":"成長とともに消える色もあるため、成体の縦じまと紫色の位置を記録します。名称だけではJMGの血統を特定できません。","g":[0,0,0,0,0,0,0],"values":{"hue":47,"sat":64,"light":94,"dots":9,"head":8,"spot":31,"carrot":5,"seed":28,"pattern":"bold","stripe":58,"contrast":31,"lavender":47},"sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":["ラベンダーストライプライン"]},
+{"id":"emerine","name":"エメリン","en":"Emerine","category":"外見・系統","summary":"黄橙色の中にオリーブ色を帯びる表現です。発色の強さや緑みが現れる場所には個体差があります。","breed":"同じ照明下で、成体の肩や背に残る緑みを比較します。発色だけで特定の系統を断定できません。","g":[0,0,0,0,0,0,0],"values":{"hue":40,"sat":72,"light":94,"dots":14,"head":9,"spot":41,"carrot":17,"seed":5,"olive":76,"pattern":"jungle","stripe":35,"contrast":62},"sources":["https://animallover1794.com/morphs/leopard-gecko/emerine","https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":["エメリーン"]},
+{"id":"sykesem","name":"サイクスエメリン","en":"Sykes Emerine","category":"外見・系統","summary":"Steve Sykesのエメリン。ばらつきが大きい系統で、ここでは緑がかる地に崩れた斑紋が散る例です。","breed":"Geckos Etc.の記録を確認します。ジャングル模様や体格だけでは系統を見分けられません。","g":[0,0,0,0,0,0,0],"values":{"hue":45,"sat":69,"light":96,"dots":21,"head":14,"spot":53,"carrot":24,"seed":18,"olive":69,"pattern":"jungle","stripe":53,"contrast":86,"side":22},"sources":["https://totokoleopa.amebaownd.com/posts/14071373","https://animallover1794.com/morphs/leopard-gecko/emerine"],"aliases":["サイクスエメリーン"]},
+{"id":"pacific","name":"パシフィックグリーン","en":"Pacific Green","category":"外見・系統","summary":"橙色とオリーブ色に横帯が重なる例です。Pacific Geckoの紹介個体では横帯のある姿が目を引きます。","breed":"親の系譜を確かめた上で、横帯の切れ方と成体に残る緑みを別々に追います。","g":[0,0,0,0,0,0,0],"values":{"hue":34,"sat":78,"light":92,"dots":9,"head":6,"spot":31,"carrot":22,"seed":61,"pattern":"bands","olive":93,"stripe":58,"contrast":50},"sources":["https://totokoleopa.amebaownd.com/posts/14071373"],"aliases":["PG"]},
+{"id":"skittles","name":"スキットルズ","en":"Skittles","category":"外見・系統","summary":"崩れた横帯と橙色が重なり、緑や薄紫を帯びる個体もいる系統です。見本では両方の色を控えめに残しています。","breed":"Garrick DeMeyerの系譜を確認します。同系統でも色の組み合わせや柄の出方は一定ではありません。","g":[0,0,0,0,0,0,0],"values":{"hue":28,"sat":90,"light":95,"dots":15,"head":8,"spot":43,"carrot":30,"seed":38,"olive":62,"lavender":39,"pattern":"jungle","stripe":44,"contrast":60},"sources":["https://totokoleopa.amebaownd.com/posts/14071373"],"aliases":[]},
+{"id":"greentang","name":"グリーンタンジェリン","en":"Green & Tangerine","category":"外見・系統","summary":"Ultimate GeckosのG&T。橙色の地に緑がかった部分を残した見本です。アフガンタンジェリンに近い個体もいます。","breed":"G&T由来の記録を確認します。緑みのある別系統のタンジェリン全般にはこの系統名を適用できません。","g":[0,0,0,0,0,0,0],"values":{"hue":27,"sat":88,"light":96,"dots":11,"head":6,"spot":39,"carrot":29,"seed":35,"olive":83,"contrast":76,"iris":"gold"},"sources":["https://totokoleopa.amebaownd.com/posts/14071373","https://www.der-leopardgecko.de/der-leopardgecko/farbformen-von-a-z/blood-electric-inferno-mandarin-tangerine-tornado/"],"aliases":["G&T","Green Tangerine"]},
+{"id":"extremeem","name":"エクストリームエメリン","en":"Extreme Emerine","category":"外見・系統","summary":"強い緑みを示すエメリン。ここでは黄地にオリーブ色と不規則な帯模様が重なるジャングル型の例です。","breed":"元になったエメリンの記録を確かめ、成体までの発色の変化を追います。濃い緑だけで系統名は決まりません。","g":[0,0,0,0,0,0,0],"values":{"hue":44,"sat":86,"light":96,"dots":10,"head":7,"spot":49,"carrot":19,"seed":32,"olive":100,"pattern":"jungle","stripe":82,"contrast":51},"sources":["https://www.albeysreptiles.com/a_list.htm","https://animallover1794.com/morphs/leopard-gecko/emerine"],"aliases":["エクストリームエメリーン"]},
+{"id":"bloodem","name":"ブラッドエメリン","en":"Blood Emerine","category":"外見・系統","summary":"ブラッドの濃い橙色とエメリンの緑みを組み合わせた呼び名です。発色の境界がまだらに残る例を示します。","breed":"両方の系譜を確認します。橙色と緑みの面積には個体差があり、決まった割合で現れるわけではありません。","g":[0,0,0,0,0,0,0],"values":{"hue":20,"sat":89,"light":92,"dots":7,"head":4,"spot":36,"carrot":35,"seed":56,"olive":69,"contrast":65,"iris":"copper"},"sources":["https://leopardgecko.com/bloodsextremeemerines.html","https://animallover1794.com/morphs/leopard-gecko/emerine"],"aliases":["ブラッドエメリーン"]},
+{"id":"og","name":"OGタンジェリン","en":"OG Tangerine","category":"外見・系統","summary":"Lecko my Geckoのオレンジとグリーンの系統。赤みのある胴にオリーブ色を薄く残した一例です。","breed":"世代ごとに組み込まれた系統が異なるため、親の由来や繁殖年を記録します。","g":[0,0,0,0,0,0,0],"values":{"hue":24,"sat":92,"light":96,"dots":3,"head":6,"spot":26,"carrot":44,"seed":85,"olive":48,"contrast":66,"iris":"gold"},"sources":["https://totokoleopa.amebaownd.com/posts/14071377/"],"aliases":["オレンジグリーンタンジェリン","OGタング","Orange and Green Tangerine"]},
+{"id":"sunburst","name":"サンバーストタンジェリン","en":"Sunburst Tangerine","category":"外見・系統","summary":"Steve Sykesの系統。黄みを帯びた橙色に、ところどころ緑みが現れる個体を参考にしています。","breed":"成体の地色が一様になるか、まだらに残るかを比較します。名前にはGeckos Etc.にさかのぼる記録が必要です。","g":[0,0,0,0,0,0,0],"values":{"hue":37,"sat":89,"light":96,"dots":3,"head":2,"spot":28,"carrot":42,"seed":27,"olive":50,"lavender":8,"contrast":52,"side":16},"sources":["https://totokoleopa.amebaownd.com/posts/14071377/","https://www.der-leopardgecko.de/der-leopardgecko/farbformen-von-a-z/blood-electric-inferno-mandarin-tangerine-tornado/"],"aliases":["サンバースト"]},
+{"id":"blood","name":"ブラッド","en":"Blood","category":"外見・系統","summary":"JMGのタンジェリン系統。ここでは赤みの強い胴を中心に、斑点が少なくなった個体の色を参考にしています。","breed":"JMGのブラッドにさかのぼる記録を確認します。他のタンジェリンと交雑した場合は両系統を記録します。","g":[0,0,0,0,0,0,0],"values":{"hue":15,"sat":94,"light":88,"dots":1,"head":3,"spot":27,"carrot":44,"seed":44,"lavender":0,"contrast":76,"iris":"copper","side":8,"crown":76},"sources":["https://totokoleopa.amebaownd.com/posts/14071377/","https://www.der-leopardgecko.de/der-leopardgecko/farbformen-von-a-z/blood-electric-inferno-mandarin-tangerine-tornado/"],"aliases":["ブラッドタンジェリン","Blood Tangerine","Blood Hypo Tangerine"]},
+{"id":"electric","name":"エレクトリックタンジェリン","en":"Electric Tangerine","category":"外見・系統","summary":"H.I.S.S.のエレクトラに由来する系統。明るい橙色を広く残し、頭と胴の斑点が消えた姿の例です。","breed":"親の由来を確認し、頭から胴への色の連続性を見ます。強い発色だけでは血統名を特定できません。","g":[0,0,0,0,0,0,0],"values":{"hue":24,"sat":98,"light":100,"dots":0,"head":0,"spot":34,"carrot":42,"seed":12,"contrast":91,"lavender":0,"side":8,"iris":"gold"},"sources":["https://totokoleopa.amebaownd.com/posts/14071377/","https://www.der-leopardgecko.de/der-leopardgecko/farbformen-von-a-z/blood-electric-inferno-mandarin-tangerine-tornado/"],"aliases":["エレクトリック","Electric"]},
+{"id":"tornado","name":"タンジェリントルネード","en":"Tangerine Tornado","category":"外見・系統","summary":"The Urban Geckoで選別された系統。頭から胴にかけて赤みが強い例を示します。","breed":"血統の記録と、頭部まで色が上がった成体の写真を確認します。別の橙色系統との交雑は区別します。","g":[0,0,0,0,0,0,0],"values":{"hue":17,"sat":96,"light":95,"dots":0,"head":0,"spot":44,"carrot":54,"seed":24,"lavender":0,"side":7,"iris":"gold"},"sources":["https://theurbanreptile.com/collection/leopard-geckos/tangerine-tornado/","https://totokoleopa.amebaownd.com/posts/14071377/"],"aliases":["トルネード","TT"]},
+{"id":"torrid","name":"トリッドタンジェリン","en":"Torrid Tangerine","category":"外見・系統","summary":"Albeyの系統。成長後も深い赤橙色を保ち、尾の付け根から橙色が広がる姿を重視したものです。","breed":"胴の色と尾の発色を成長後に比較します。幼体の鮮やかさだけでは最終的な発色を判断できません。","g":[0,0,0,0,0,0,0],"values":{"hue":19,"sat":91,"light":92,"dots":0,"head":4,"spot":36,"carrot":72,"seed":70,"lavender":0,"side":13,"iris":"copper"},"sources":["https://www.albeysreptiles.com/a_list.htm","https://totokoleopa.amebaownd.com/posts/14071377/"],"aliases":["トリッド","Torrid"]},
+{"id":"inferno","name":"インフェルノ","en":"Inferno","category":"外見・系統","summary":"Luxurious Leopardsのタンジェリン。鮮やかな橙色の胴と濃い尾の付け根を見せる一例です。","breed":"H.I.S.S.やThe Urban Gecko、Albeyの個体を背景に持つ系統です。同じ系統構成を再現しても由来は別です。","g":[0,0,0,0,0,0,0],"values":{"hue":21,"sat":95,"light":93,"dots":0,"head":5,"spot":35,"carrot":37,"seed":19,"lavender":0,"contrast":82,"side":17,"iris":"gold"},"sources":["https://totokoleopa.amebaownd.com/posts/14071377/","https://www.der-leopardgecko.de/der-leopardgecko/farbformen-von-a-z/blood-electric-inferno-mandarin-tangerine-tornado/"],"aliases":["インフェルノタンジェリン","Inferno Tangerine"]},
+{"id":"tango","name":"タンゴクラッシュタンジェリン","en":"Tango Crush Tangerine","category":"外見・系統","summary":"Gecko Daddyが複数の系統から選別したタンジェリン。赤橙色の胴に、少数の斑点を残した例です。","breed":"ブラッドやトルネード、トリッドなどを含む同作出元の記録を確認します。斑点の数だけで由来は判定できません。","g":[0,0,0,0,0,0,0],"values":{"hue":22,"sat":94,"light":98,"dots":4,"head":4,"spot":30,"carrot":54,"seed":48,"lavender":0,"side":15,"contrast":81,"iris":"gold"},"sources":["https://www.geckodaddy.com/pages/leopard-gecko-projects","https://totokoleopa.amebaownd.com/posts/14071377/"],"aliases":["タンゴクラッシュ","Tango Crush"]},
+{"id":"nieves","name":"ニーヴスタンジェリン","en":"Nieves Tangerine","category":"外見・系統","summary":"初期のタンジェリンの一つ。黒い斑紋を多く残したまま橙色を見せる個体を参考にしています。","breed":"David Nievesの系譜を確認します。色の濃さに加えて、成長後に残る斑点の数や配置を見比べます。","g":[0,0,0,0,0,0,0],"values":{"hue":29,"sat":86,"light":94,"dots":36,"head":16,"spot":46,"carrot":18,"seed":21,"contrast":98,"lavender":0},"sources":["https://totokoleopa.amebaownd.com/posts/14071377/","https://www.der-leopardgecko.de/der-leopardgecko/farbformen-von-a-z/blood-electric-inferno-mandarin-tangerine-tornado/"],"aliases":["ニーブスタンジェリン","Nievs Tangerine"]},
+{"id":"purple","name":"パープルヘッドタンジェリン","en":"Purple Head Tangerine","category":"外見・系統","summary":"幼体の頭が紫がかる例から生まれた名前です。成体の見本では濃い橙色と、帯状に残る模様を表しています。","breed":"GeckoBoaの由来を確認します。幼体期の頭色と成長後に残る帯や斑点を分けて記録します。","g":[0,0,0,0,0,0,0],"values":{"hue":24,"sat":93,"light":96,"dots":11,"head":8,"spot":34,"carrot":31,"seed":15,"pattern":"bands","contrast":43,"stripe":40,"lavender":23},"sources":["https://totokoleopa.amebaownd.com/posts/14071377/"],"aliases":["パープルヘッド"]},
+{"id":"lilac","name":"ライラックプロジェクト","en":"Lilac Project","category":"外見・系統","summary":"Area49 Geckosが進めたタンジェリン系統。橙色の地に帯と斑点を残す方向で選別されたものです。","breed":"パープルヘッドに由来する記録と、成長後も残る色の抜け方や斑点を確認します。","g":[0,0,0,0,0,0,0],"values":{"hue":26,"sat":88,"light":96,"dots":16,"head":5,"spot":43,"carrot":23,"seed":68,"pattern":"bands","contrast":53,"stripe":64,"lavender":15},"sources":["https://totokoleopa.amebaownd.com/posts/14071377/"],"aliases":["ライラック"]},
+{"id":"sht","name":"スーパーハイポタンジェリン","en":"Super Hypo Tangerine","category":"外見・系統","summary":"胴に黒斑を残さず、橙色の地を見せる表現です。頭に斑点のある例で、尾の橙色は控えめです。","breed":"成長後に胴の斑点が消えるかを記録します。頭の無斑や尾の発色は個別に評価します。","g":[0,0,0,0,0,0,0],"values":{"hue":30,"sat":90,"light":96,"dots":0,"head":14,"spot":41,"carrot":5,"seed":16,"lavender":0,"contrast":96},"sources":["https://www.der-leopardgecko.de/der-leopardgecko/farbformen-von-a-z/blood-electric-inferno-mandarin-tangerine-tornado/","https://totokoleopa.amebaownd.com/posts/14071377/"],"aliases":["SHT"]},
+{"id":"shtct","name":"スーパーハイポタンジェリン・キャロットテール","en":"Super Hypo Tangerine Carrot Tail","category":"外見・系統","summary":"胴に黒斑がなく、橙色が尾まで続く表現です。この見本は頭に斑点を残しており、ボールディと比較できます。","breed":"成体の胴、尾の付け根、頭の三か所を分けて確認します。各特徴の遺伝確率を一つの数字では示せません。","g":[0,0,0,0,0,0,0],"values":{"hue":26,"sat":92,"light":97,"dots":0,"head":11,"spot":37,"carrot":65,"seed":92,"lavender":0,"contrast":97,"iris":"gold"},"sources":["https://www.albeysreptiles.com/a_list.htm","https://www.der-leopardgecko.de/der-leopardgecko/farbformen-von-a-z/blood-electric-inferno-mandarin-tangerine-tornado/"],"aliases":["SHTCT","スーパーハイポタンジェリンキャロットテール"]},
+{"id":"cipher","name":"サイファー","en":"Cipher","g":[0,0,0,0,0,0,0],"values":{"seed":28,"eyeL":100,"eyeR":100,"iris":"black","pattern":"reverse","stripe":57,"dots":16,"contrast":91,"hue":46},"summary":"暗く見える目と、背の中央で途切れながら続く濃い縦線を組み合わせた例です。","breed":"目と背の模様を一緒に観察します。エクリプスの計算は使いません。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":[]},
+{"id":"marbleeye","name":"マーブルアイ","en":"Marble Eye","g":[0,0,0,0,0,0,0],"values":{"seed":59,"marble":76,"iris":"silver","pupil":27,"dots":46,"head":15,"carrot":17},"summary":"虹彩の一部に濃い色が入り込みます。「左目」と「右目」で色の入り方を見比べてください。","breed":"目の色が部分的に濃い個体には他の由来もあります。親の記録を確認します。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":["マーブル・アイ"]},
+{"id":"goldeneye","name":"ゴールデンアイ","en":"Golden Eye","g":[0,0,2,1,0,0,0],"values":{"seed":90,"marble":42,"iris":"gold","pupil":34,"sat":32,"light":94,"side":34,"contrast":72,"lavender":18},"summary":"マックスノーとベルアルビノを含む例。金色の小斑が散る目を、虹彩の色と濃淡で近似しています。","breed":"この図版で計算するのはスノーとベルのみです。金色の目の出現率は扱いません。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":[]},
+{"id":"bae","name":"ブルーアンバーアイ","en":"Blue Amber Eye","g":[0,0,0,0,0,0,0],"values":{"seed":21,"marble":78,"iris":"ice","pupil":79,"hue":39,"carrot":25,"dots":35},"summary":"深い青みを帯びた目の見え方を、幅広い瞳孔と青灰色の虹彩で近似しました。","breed":"B.A.E.の来歴を確認します。エクリプスが含まれる可能性までは外見から分かりません。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":["B.A.E."]},
+{"id":"rayghost","name":"ゴースト（レイ・ハイン系）","en":"Ghost (Ray Hine line)","g":[0,0,0,0,0,0,0],"values":{"seed":52,"hue":51,"sat":29,"light":92,"contrast":34,"dots":10,"head":5,"lavender":17,"carrot":0},"summary":"地色と斑点がともに淡い例です。黄色が弱くても黒い斑が目立つスノーと比較できます。","breed":"ゴーストと呼ばれる由来の異なる個体を区別し、親の系統を確認します。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":["レイハインゴースト"]},
+{"id":"gemsnow","name":"GEMスノー","en":"Gem Snow","g":[0,0,0,0,0,0,0],"values":{"seed":83,"hue":49,"sat":26,"light":94,"contrast":95,"dots":61,"head":18,"lavender":13,"carrot":0},"summary":"黄みの少ない地色に黒斑が残る例です。マックスノーの遺伝子は設定していません。","breed":"TUGスノーと同一とする資料に従い、一つの図版にまとめました。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":["ジェムスノー","TUGスノー","TUG Snow"]},
+{"id":"godzilla","name":"スーパーゴジラジャイアント","en":"Super Godzilla Giant","g":[0,0,0,0,0,0,0],"values":{"seed":14,"size":115,"bulk":85,"tailFat":81,"dots":57,"spot":53,"hue":41},"summary":"ゴジラの系統に由来する大型個体の例です。全長と胴の太さを大きめに設定しています。","breed":"体格は表示上の比率です。サイズだけでは血統や成体の体重を判定できません。","category":"外見・系統","sources":["https://leopa-life.com/super-godzilla-giant/"],"aliases":["スーパーゴジラ"]},
+{"id":"aurora","name":"オーロラ","en":"Aurora","g":[0,0,2,0,0,0,0],"values":{"seed":45,"side":92,"light":96,"lavender":19,"carrot":38,"hue":41,"sat":69,"iris":"copper","dots":25,"head":10,"contrast":72},"summary":"ベルアルビノとW&Y。明るい体側と淡い褐色の斑が対照的です。","breed":"親のベルとW&Yの有無を別々に確認します。ここで確率を計算するのはベルのみです。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":["W&Yベルアルビノ","White and Yellow Bell Albino"]},
+{"id":"universe","name":"ユニバース","en":"Universe","g":[0,0,0,2,2,0,0],"values":{"seed":76,"eyeL":100,"eyeR":100,"iris":"black","side":92,"light":96,"lavender":19,"carrot":0,"sat":5,"dots":90,"spot":36,"head":18,"pied":38},"summary":"スーパーマックスノー、エクリプス、W&Yの組み合わせ。白い体側と背の黒斑に注目してください。","breed":"マックスノーとエクリプスを計算できます。W&Yを受け継ぐ確率は含みません。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":["W&Yトータルエクリプス"]},
+{"id":"wysrap","name":"W&Yスノーラプター","en":"W&Y Snow RAPTOR","g":[2,0,0,1,2,0,0],"values":{"seed":7,"side":92,"light":96,"lavender":19,"carrot":38,"eyeL":100,"eyeR":100,"iris":"ruby","hue":40,"sat":42,"pattern":"none","dots":0,"head":0},"summary":"スノーの淡い地色と赤い目を合わせた例です。","breed":"親のW&Yの記録を別に確認します。体側の白さやW&Yは確率計算の対象外です。","category":"外見・系統","sources":["https://leopa-life.com/morph-illustratedbook/","https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":["ホワイトアンドイエロースノーラプター","ホワイト＆イエロースノーラプター","White and Yellow Snow RAPTOR"]},
+{"id":"wytang","name":"W&Yタンジェリン","en":"W&Y Tangerine","g":[0,0,0,0,0,0,0],"values":{"seed":38,"side":92,"light":96,"lavender":19,"carrot":65,"hue":28,"sat":95,"head":15,"dots":29,"crown":57},"summary":"背のオレンジから明るい脇腹への移り変わりが見どころです。","breed":"親のW&Yの記録を別に確認します。体側の白さやW&Yは確率計算の対象外です。","category":"外見・系統","sources":["https://leopa-life.com/morph-illustratedbook/","https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":["ホワイトアンドイエロータンジェリン","ホワイト＆イエロータンジェリン","White and Yellow Tangerine"]},
+{"id":"wyhypo","name":"W&Yハイポタンジェリン","en":"W&Y Hypo Tangerine","g":[0,0,0,0,0,0,0],"values":{"seed":69,"side":92,"light":96,"lavender":19,"carrot":74,"hue":29,"sat":97,"head":7,"dots":5,"crown":32},"summary":"背の黒い斑点が少なく、体側に沿って白さが際立ちます。","breed":"親のW&Yの記録を別に確認します。体側の白さやW&Yは確率計算の対象外です。","category":"外見・系統","sources":["https://leopa-life.com/morph-illustratedbook/","https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":["ホワイトアンドイエローハイポタンジェリン","ホワイト＆イエローハイポタンジェリン","White and Yellow Hypo Tangerine"]},
+{"id":"wyradar","name":"W&Yレーダー","en":"W&Y RADAR","g":[0,0,2,0,2,0,0],"values":{"seed":100,"side":92,"light":96,"lavender":19,"carrot":38,"eyeL":100,"eyeR":100,"iris":"ruby","hue":34,"sat":85,"dots":24,"head":5,"contrast":51},"summary":"ベルアルビノとエクリプスにW&Yを加えた例です。","breed":"親のW&Yの記録を別に確認します。体側の白さやW&Yは確率計算の対象外です。","category":"外見・系統","sources":["https://leopa-life.com/morph-illustratedbook/","https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":["ホワイトアンドイエローレーダー","ホワイト＆イエローレーダー","White and Yellow RADAR"]},
+{"id":"wyte","name":"W&Yトレンパーエクリプス","en":"W&Y Tremper Eclipse","g":[2,0,0,0,2,0,0],"values":{"seed":31,"side":92,"light":96,"lavender":19,"carrot":38,"eyeL":100,"eyeR":63,"iris":"ruby","hue":39,"sat":71,"dots":31,"contrast":59,"head":9},"summary":"斑点が残り、右目の一部に赤みが見える個体を表現しています。","breed":"親のW&Yの記録を別に確認します。体側の白さやW&Yは確率計算の対象外です。","category":"外見・系統","sources":["https://leopa-life.com/morph-illustratedbook/","https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":["ホワイトアンドイエロートレンパーエクリプス","ホワイト＆イエロートレンパーエクリプス","White and Yellow Tremper Eclipse"]},
+{"id":"aptor","name":"アプター","en":"A.P.T.O.R.","g":[2,0,0,0,0,0,0],"values":{"seed":62,"hue":32,"sat":92,"light":96,"carrot":78,"crown":0,"pattern":"none","dots":0,"head":0,"iris":"copper"},"summary":"濃いオレンジの背に斑がほとんど残らないトレンパー系。マーフィーの無地とは由来が違います。","breed":"初期の呼び分けを参考に、エクリプスを発現していない設定にしています。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"creamsicle","name":"クリームシクル","en":"Creamsicle","g":[0,0,0,1,0,0,0],"values":{"seed":93,"hue":48,"sat":71,"light":97,"side":64,"carrot":66,"dots":5,"head":7},"summary":"レモン色に白さが残る背と、オレンジの尾が目印です。","breed":"JMGの系統記録が必要です。スノーとタンジェリンの組み合わせだけでは確定しません。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":["Cremesicle"]},
+{"id":"sykesrainbow","name":"サイクスレインボー","en":"Sykes Rainbow","g":[2,0,0,0,0,0,0],"values":{"seed":24,"pattern":"jungle","stripe":76,"dots":19,"spot":69,"hue":33,"sat":84,"crown":65,"lavender":34,"carrot":48,"contrast":64},"summary":"背の色の変化と不規則な柄を組み合わせたトレンパー入りの例です。","breed":"トレンパーが入らない個体もあるため、血統とアルビノの有無を別々に確認します。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"sunset","name":"サンセット","en":"Sunset","g":[0,0,0,0,0,2,0],"values":{"seed":55,"pattern":"none","dots":0,"head":0,"hue":37,"sat":50,"light":83,"lavender":18,"carrot":0},"summary":"ブリザードの無地に暖かい色を求めた系統。サンライズと比較できます。","breed":"タンジェロを使った系統のうち、トレンパーが表に出ていない例です。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"sunrise","name":"サンライズ","en":"Sunrise","g":[2,0,0,0,0,2,0],"values":{"seed":86,"pattern":"none","dots":0,"head":0,"hue":34,"sat":44,"light":96,"iris":"copper","carrot":0},"summary":"サンセットと同じ起源を持ち、トレンパーの表現が出る例です。","breed":"ブレイジングブリザードと同じ発現条件でも、系統の記録が必要です。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"sunfireradar","name":"サンファイアレーダー","en":"Sunfire RADAR","g":[0,0,2,0,2,0,0],"values":{"seed":17,"hue":24,"sat":92,"light":96,"carrot":99,"crown":48,"iris":"ruby","eyeL":100,"eyeR":100,"side":55,"dots":3,"head":2},"summary":"赤い目と、尾の先近くまで続く鮮やかなオレンジを表現しました。","breed":"ベルとエクリプスのほか、タンジェリンの選別歴を確認します。鼻先の白抜けには個体差があります。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":["Sunfire Rader"]},
+{"id":"jbrglow","name":"JBRグロウ","en":"JBR Glow","g":[2,0,0,0,0,0,0],"values":{"seed":48,"hue":32,"sat":95,"light":99,"contrast":94,"pattern":"bands","carrot":59,"spot":71,"head":18,"iris":"copper"},"summary":"明るい地色に褐色の柄が残るトレンパーの例です。","breed":"JBReptilesの系統を確認します。追加の形質は個体ごとに異なります。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":["JBRグロー"]},
+{"id":"junglegiant","name":"ジャングルジャイアント","en":"Jungle Giant","g":[2,0,0,0,0,0,0],"values":{"seed":79,"pattern":"jungle","stripe":76,"dots":19,"spot":69,"size":114,"bulk":73,"tailFat":66,"hue":42,"sat":77,"carrot":24},"summary":"大きめの体格に、帯が崩れて左右非対称になった柄を重ねています。","breed":"ここではトレンパー入りの一例です。体格と柄は親の記録から確認します。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"solareclipse","name":"ソーラーエクリプス","en":"Solar Eclipse","g":[0,0,0,0,2,0,0],"values":{"seed":10,"iris":"black","eyeL":100,"eyeR":100,"hue":34,"sat":84,"carrot":61,"crown":41,"pattern":"bold","stripe":52,"dots":17},"summary":"エクリプスの黒い目に、暖色の背と尾を合わせています。","breed":"Gプロジェクトとエクリプスを起点としたSasobekの系統か確認します。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"solarraptor","name":"ソーラーラプター","en":"Solar RAPTOR","g":[2,0,0,0,2,0,0],"values":{"seed":41,"iris":"ruby","eyeL":100,"eyeR":100,"hue":29,"sat":92,"light":96,"carrot":78,"crown":48,"dots":4,"head":3,"side":31,"contrast":41},"summary":"ソーラーエクリプスにトレンパーが加わり、目が赤く見える例です。","breed":"ソーラーエクリプスの由来を確認します。ラプター全般を指す名前ではありません。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"sonicrw","name":"ソニックレインウォーター","en":"Sonic Rainwater","g":[0,2,0,0,0,0,0],"values":{"seed":72,"pattern":"jungle","stripe":76,"dots":19,"spot":69,"hue":45,"sat":88,"band":64,"head":8,"carrot":31},"summary":"黄色い背の不規則な柄と、鼻を横切る褐色の帯を表現しています。","breed":"Sonicに由来し、エクリプスを発現していない例です。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"sonictyphoon","name":"ソニックタイフーン","en":"Sonic Typhoon","g":[0,2,0,0,2,0,0],"values":{"seed":3,"pattern":"jungle","stripe":76,"dots":19,"spot":69,"iris":"ruby","eyeL":100,"eyeR":100,"hue":43,"sat":89,"band":54,"carrot":43,"head":7},"summary":"ソニック系の柄と、赤い目が同時に現れた例です。","breed":"Sonicの系統で、レインウォーターとエクリプスの両方が現れる例です。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"diorite","name":"ダイオライト","en":"Diorite","g":[0,0,0,0,0,0,0],"values":{"seed":34,"dots":100,"spot":7,"head":35,"hue":48,"sat":66,"side":33},"summary":"細かな黒点が背中一面に散る表現です。粒の大きさをスポットと比較してください。","breed":"細かい斑点から保因する形質を推定することはできません。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":["グラナイト","Granite","ハイスペックル","Hi Speckle"]},
+{"id":"tmp","name":"タンジェリンマーフィーパターンレス","en":"Tangerine Murphy Patternless","g":[0,0,0,0,0,0,2],"values":{"seed":65,"pattern":"none","dots":0,"head":0,"hue":39,"sat":76,"carrot":32,"light":91,"lavender":8},"summary":"斑の消えた背にやや暖かい黄みが残ります。","breed":"無地の遺伝と、オレンジの強さに関する選別は分けて考えます。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"tangelo","name":"タンジェロ","en":"Tangelo","g":[2,0,0,0,0,0,0],"values":{"seed":96,"hue":23,"sat":92,"light":96,"carrot":88,"crown":48,"iris":"ruby","dots":7,"head":3,"contrast":43},"summary":"頭から尾まで濃いオレンジが続き、虹彩にも赤みが見える例です。","breed":"トレンパーを含む選別系統です。虹彩の赤みだけではエクリプスと判断できません。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"chocolate","name":"チョコレートアルビノ","en":"Chocolate Albino","g":[2,0,0,0,0,0,0],"values":{"seed":27,"hue":39,"sat":65,"light":72,"contrast":100,"dots":56,"spot":78,"pattern":"bands","head":20,"iris":"copper"},"summary":"アルビノのうち、特に濃い茶色の柄が残る表現です。","breed":"ここではトレンパーの例です。褐色の程度は遺伝子名として扱いません。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"cinnamon","name":"シナモンアルビノバンディット","en":"Cinnamon Albino Bandit","g":[2,0,0,0,0,0,0],"values":{"seed":58,"hue":41,"sat":74,"light":81,"band":89,"contrast":100,"pattern":"bold","stripe":72,"dots":17,"head":4,"spot":70,"iris":"copper"},"summary":"鼻帯と背中の柄にしっかり茶色が残るバンディットの例です。","breed":"バンディットとトレンパーの来歴を確認します。シナモンという独立形質は設定していません。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"tepied","name":"トータルエクリプスパイド","en":"Total Eclipse Pied","g":[0,0,0,2,2,0,0],"values":{"seed":89,"iris":"black","eyeL":100,"eyeR":100,"side":54,"sat":4,"dots":90,"spot":41,"head":7,"pied":96,"carrot":0},"summary":"黒い目と細かい黒斑の間に、首を囲む白い部分が広く残ります。","breed":"スーパーマックスノーとエクリプスの組み合わせでも、白く抜ける面積は一定ではありません。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":["パイドトータルエクリプス","Pied Total Eclipse"]},
+{"id":"pastelrap","name":"パステルラプター","en":"Pastel RAPTOR","g":[2,0,0,0,2,0,0],"values":{"seed":20,"iris":"ruby","eyeL":100,"eyeR":100,"hue":41,"sat":50,"light":96,"dots":6,"contrast":39,"head":2,"carrot":26,"lavender":35,"side":66},"summary":"淡い地色を残したラプターの例。腹側に回して色の変化を観察できます。","breed":"パステルの由来は血統記録で確認します。淡い色だけでは判断できません。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"burningrw","name":"バーニングブラッドレインウォーターアルビノ","en":"Burning Blood Rainwater Albino","g":[0,2,0,0,0,0,0],"values":{"seed":51,"hue":24,"sat":92,"light":96,"carrot":78,"crown":48,"pattern":"red","stripe":76,"dots":6,"head":6},"summary":"赤みの強いオレンジの背に縦方向の柄が入る例です。","breed":"レインウォーターの発現と、ブラッド系統の記録をそれぞれ確認します。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"funkybell","name":"ファンキージャングルベル","en":"Funky Jungle Bell","g":[0,0,2,0,0,0,0],"values":{"seed":82,"pattern":"jungle","stripe":76,"dots":19,"spot":69,"hue":38,"sat":82,"lavender":21,"iris":"copper","contrast":94},"summary":"ベルの褐色の柄が、左右で異なる形に崩れて残っています。","breed":"系統を確認し、同腹の個体で帯の崩れ方を比べます。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"brightbell","name":"ブライトラインベルアルビノ","en":"Bright Line Bell Albino","g":[0,0,2,0,0,0,0],"values":{"seed":13,"hue":33,"sat":92,"light":96,"carrot":78,"crown":48,"iris":"copper","dots":6,"head":9,"contrast":66},"summary":"オレンジ色の背に褐色の斑が少ない、明るいベルの例です。","breed":"Bright Albinoの系統を確認します。明るさだけを根拠に呼称を付けません。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":["ブライトベル"]},
+{"id":"blackwater","name":"ブラックウォーター","en":"Black Water","g":[0,2,0,0,0,0,0],"values":{"seed":44,"hue":28,"sat":84,"black":26,"headBlack":37,"tailBlack":22,"light":78,"contrast":88,"carrot":61,"head":16,"spot":64},"summary":"濃い暖色と陰影を残したレインウォーターのイメージです。","breed":"マンダリン、ブラックナイトなどを使った選別系統です。黒さは確率計算に含みません。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"magma","name":"マグマプロジェクトレインウォーター","en":"Magma Project Rainwater","g":[0,2,0,0,0,0,0],"values":{"seed":75,"pattern":"jungle","stripe":76,"dots":19,"spot":69,"hue":31,"sat":91,"carrot":73,"contrast":82,"head":12,"crown":37},"summary":"初期に紹介されたジャングル状の柄を参考にした一例です。","breed":"選別の方向性は資料が限られ、標準的な表現は不明です。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"lavbell","name":"ラベンダーベルアルビノ","en":"Lavender Bell Albino","g":[0,0,2,0,0,0,0],"values":{"seed":6,"hue":50,"sat":38,"light":94,"lavender":89,"head":12,"spot":62,"dots":35,"iris":"copper","side":14},"summary":"黄色い部分を抑え、淡い紫の面積を広くしたベルです。","breed":"Blue Bell Projectの系統を確認します。紫の発色には個体差があります。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":["ブルーベルプロジェクト","Blue Bell Project"]},
+{"id":"rainingtornado","name":"レイニングトルネード","en":"Raining Tornado","g":[0,2,0,0,0,0,0],"values":{"seed":37,"hue":26,"sat":98,"light":96,"carrot":89,"crown":48,"head":2,"dots":4,"contrast":35},"summary":"濃いオレンジ色と、褐色の斑がわずかに残る背を表現しました。","breed":"タンジェリントルネードとレインウォーターを用いた系統です。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"rainingred","name":"レイニングレッドストライプ","en":"Raining Red Stripe","g":[0,2,0,0,0,0,0],"values":{"seed":68,"hue":40,"sat":89,"pattern":"red","stripe":86,"carrot":47,"dots":13,"head":9},"summary":"黄みを帯びた背と赤い縦じまの組み合わせです。","breed":"レインウォーターと、レッドストライプやボールドストライプの系統記録を確認します。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]},
+{"id":"pinto","name":"ピント","en":"Pinto","g":[2,0,0,1,0,0,0],"values":{"seed":99,"hue":42,"sat":41,"pattern":"bold","stripe":54,"side":88,"light":99,"dots":8,"carrot":33,"head":6},"summary":"白い背筋を目指したライン。スノー、W&Y、トレンパーを含む例です。","breed":"初期にはトレンパーのない個体もいます。白い縦じまとW&Yは確率に含みません。","category":"外見・系統","sources":["https://totokoleopa.amebaownd.com/posts/8698013"],"aliases":[]}
 ];
+const readingIndex=[{"name":"エニグマ","en":"Enigma","summary":"神経症状が報告されるため、エニグマを含む呼称は資料として紹介します。","sources":["https://animallover1794.com/morphs/leopard-gecko","https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":[]},{"name":"ビー","en":"BEE","summary":"エニグマとエクリプスを合わせた呼称です。","sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":["Black Eyed Enigma","エニグマ","Enigma"]},{"name":"ブラックホール","en":"Black Hole","summary":"ビーにマックスノーが加わった呼称です。","sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":["エニグマ","Enigma"]},{"name":"ノヴァ","en":"Nova","summary":"ラプターとエニグマの組み合わせです。","sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":["ノバ","エニグマ","Enigma"]},{"name":"スーパーノヴァ","en":"Super Nova","summary":"ノヴァにスーパーマックスノーが加わります。","sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":["スーパーノバ","エニグマ","Enigma"]},{"name":"ドリームシクル","en":"Dreamsickle","summary":"ノヴァにマックスノーが加わります。","sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":["Dreamsicle","ドリームシクル","エニグマ","Enigma"]},{"name":"クリスタル","en":"Crystal","summary":"タイフーン、マックスノー、エニグマの組み合わせです。","sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":["エニグマ","Enigma"]},{"name":"ステルス","en":"Stealth","summary":"レーダー、マックスノー、エニグマの組み合わせです。","sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":["エニグマ","Enigma"]},{"name":"スーパーステルス","en":"Super Stealth","summary":"ステルスのスノーがスーパー体になった呼称です。","sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":["エニグマ","Enigma"]},{"name":"カルサイト","en":"Calcite","summary":"ステルスにW&Yが加わります。","sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":["エニグマ","Enigma"]},{"name":"ダルメシアン","en":"Dalmatian","summary":"スーパーマックスノーとエニグマを含みます。","sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":["エニグマ","Enigma"]},{"name":"ブラッドサッカー","en":"Bloodsucker","summary":"ベルアルビノ、マックスノー、エニグマの組み合わせです。","sources":["https://totokoleopa.amebaownd.com/posts/8228703"],"aliases":["エニグマ","Enigma"]},{"name":"レモンフロスト","en":"Lemon Frost","summary":"虹色素胞由来の腫瘍との関連が研究されています。健康への影響を考慮し、文献のみ掲載します。","sources":["https://pubmed.ncbi.nlm.nih.gov/34166378/","https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":[]},{"name":"サテン","en":"Satin","summary":"鱗の状態に特徴があるため、現在の皮膚モデルでの再現は見送っています。","sources":["https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":[]},{"name":"ノワールデジール","en":"Noir Desir Black Eye","summary":"黒く見える目を持つ形質の一つ。エクリプスとの見分けを外見だけで行うことはできません。","sources":["https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":["NDBE"]},{"name":"コハクアイ","en":"KOHAKU Eye","summary":"エクリプスとともに報告されており、この形質だけの見え方は再現していません。","sources":["https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":[]},{"name":"ブラックアイ","en":"Black Eye","summary":"国内の個体に対する暫定呼称です。黒い目を持つ個体の総称とは区別します。","sources":["https://totokoleopa.amebaownd.com/posts/4491041"],"aliases":[]}];
 
-return {catalog};
+return {catalog,readingIndex};
 })();
 const {sourcesData,notesData}=(()=>{
 const sourcesData = [
@@ -2012,7 +1989,7 @@ const genes=[
  {key:'Blizzard',name:'ブリザード',short:'ブリザード',type:'潜性',id:'blizzard',text:'成体では模様が目立たず、白、黄、灰色などの幅があります。エクリプスを持たなくても目の一部が黒く見える例があります。'},
  {key:'Murphy',name:'マーフィーパターンレス',short:'マーフィー',type:'潜性',id:'murphy',text:'幼体の斑紋が成長すると目立たなくなります。無地に見えるブリザードと別の形質として計算します。'}
 ];
-const defaults={hue:43,sat:76,light:88,black:0,headBlack:0,tailBlack:0,contrast:96,dots:58,spot:46,head:19,band:0,coverage:100,pattern:'spots',stripe:48,carrot:4,side:13,lavender:3,eyeL:0,eyeR:0,iris:'silver',pupil:31,size:100,bulk:50,tailFat:54,grain:70,seed:17};
+const defaults={hue:43,sat:76,light:88,black:0,headBlack:0,tailBlack:0,contrast:96,dots:58,spot:46,head:19,band:0,coverage:100,pattern:'spots',stripe:48,carrot:4,side:13,lavender:3,olive:0,crown:0,pied:0,marble:0,eyeL:0,eyeR:0,iris:'silver',pupil:31,size:100,bulk:50,tailFat:54,grain:70,seed:17};
 const patterns={spots:'スポット',bold:'ボールド',reverse:'リバース',red:'赤い縦じま',jungle:'ジャングル',bands:'バンド',mask:'マスク',none:'無地'};
 const irises={silver:['シルバー','#ada896'],gold:['ゴールド','#da9732'],copper:['コッパー','#b2723e'],ruby:['ルビー','#9f2b2d'],black:['ブラック','#262425'],ice:['アイス','#a0c4cd']};
 const byId=id=>catalog.find(d=>d.id===id);
@@ -2041,10 +2018,14 @@ function nameOf(g,en=false){
 function nameSummary(s){
  const base=byId(s.id),ref=lineById(s.line),g=expressed(s.g);
  const active=g.some(Boolean),rule=active?lookupName(s.g):null;
+ const origin=preset(s.id),altered=!base||g.join('')!==expressed(origin.g).join('')||Object.keys(defaults).some(key=>s[key]!==origin[key]);
+ if(base?.category==='外見・系統'&&!altered&&active){
+   return {label:'図版の呼称',name:base.name,en:base.en,ref,base,traits:parent(g)};
+ }
  if(active){
    return {label:'遺伝形質のモルフ名',name:rule?.name||'不明',en:rule?.en||'Unknown',rule,ref,base,traits:parent(g)};
  }
- const origin=preset(s.id),altered=!base||Object.keys(defaults).some(key=>s[key]!==origin[key]);
+
  if(!altered&&base?.category==='外見・系統'){
    return {label:'見本のモルフ名',name:base.id==='shtctb'?'SHTCTB':base.name,en:base.en,ref,base,traits:''};
  }
@@ -2079,7 +2060,7 @@ function geneChange(s,i,n){
       s.eyeL=snow||eclipse?100:0;
       s.eyeR=snow?100:eclipse?54:0;
    }
-   if(snow||eclipse||old[4]===2||old[3]===2)s.iris=alb&&eclipse?'ruby':snow?'black':'silver';
+   if(snow||eclipse||old[4]===2||old[3]===2)s.iris=alb&&(snow||eclipse)?'ruby':snow?'black':'silver';
    if(i<3)s.pupil=alb?22:31;
  }
  if(i>4&&(old[i]===2||n===2)){
@@ -2302,7 +2283,7 @@ function mesh(s,lod=1) {
  [3.62,.36, .39,.299,.658,.184,.826,.043,.952,-.14,1.013,-.308,1.023,-.484,1.007,-.589,.982,-.661,.951,-.755,.871,-.904,.699,-1.06,.401,-1.205,-1.25]];
  const eyeFrames=[-1,1].map(k=>{
    const C=head(1.595,.514,k*.735),U=unit(add(scale(B,k),A,-.59)),V=unit(add(U,up,.088)),H=unit(add(A,B,.59*k)),W=scale(unit(cross3(V,H)),k);
-   return {C,V,H,W,rx:.405,ry:.279,k,part:k===1?1:2,almond:.108,cant:.042,dome:.106,base:.034};
+   return {C,V,H,W,rx:.397,ry:.291,k,part:k===1?1:2,almond:.114,cant:.032,dome:.106,base:.034};
  });
  const cranium=stations.map(([d,...row])=>[d,0,...row.slice(0,-1),0,row.at(-1)]);
  if(cranium.some(r=>r.length!==1+2*meridian.length))throw Error('Invalid head station');
@@ -2314,6 +2295,22 @@ function mesh(s,lod=1) {
    }
    const angle=abs(a),sign=a<0?-1:1;
    let [lateral,height]=curve(profile,angle);
+   // Low, rounded bridge above the paired nasal capsules. Ease the
+   // transition to the supraocular ridges without a flat plate at the crown.
+   const crown=gauss(angle,.762);
+   const bridge=smooth(.047,.33,d)*(1-smooth(.83,1.58,d));
+   height+=bridge*(.041*gauss(angle-.725,.522)-.016*gauss(angle,.319));
+   const frontal=gauss(d-1.61,.69),occiput=gauss(d-2.46,.61);
+   height-=(.058*frontal+.141*occiput)*crown;
+   height-=.012*gauss(d-2.427,.614)*gauss(angle-.934,.484);
+   height-=.018*gauss(d-1.76,.331)*gauss(angle-1.092,.256);
+   const muzzle=smooth(.025,.356,d)*(1-smooth(.786,1.216,d));
+   lateral+=muzzle*smooth(0,.42,angle)*(.055*gauss(angle-1.46,.791)+.024*gauss(angle-1.077,.545));
+   // Paired adductor pads slope toward the hinge and the neck.
+   height+=.041*gauss(d-2.31,.322)*gauss(angle-.846,.293);
+   const jowl=gauss(d-2.341,.44);
+   lateral+=jowl*(-.015*gauss(angle-1.573,.245)+.009*gauss(angle-1.928,.188));
+   lateral-=.119*gauss(d-2.546,.724)*gauss(angle-2.413,.363)*smooth(0,.448,PI-angle);
    // Fleshy upper lip and a shallow fold behind each jaw hinge.
    const pad=gauss(angle-1.76,.083)*smooth(.035,.29,d)*(1-smooth(1.98,2.37,d));
    // Undulating supralabials, a relief break along the contact line
@@ -2326,39 +2323,45 @@ function mesh(s,lod=1) {
    lateral+=.0095*roll*gauss(margin-.083,.086);
    height+=roll*gauss(margin,.207)*(.0027*sin(16*along)+.0009*sin(38*along)+.014*gauss(d-.28,.32)-.012*gauss(d-.94,.35));
    const corner=gauss(d-2.194,.21),furrow=gauss(margin-.046-.35*(d-2.10),.046);
-   lateral+=corner*(.029*gauss(margin+.045,.074)-.037*furrow);
-   height+=.033*corner*gauss(margin,.15);
+   lateral+=corner*(.007*gauss(margin+.045,.157)-.005*furrow);
+   height+=.021*corner*gauss(margin,.219);
    // More fullness under the rostrum, easing into a soft submental fold.
-   height-=.028*gauss(d-.415,.424)*smooth(1.93,2.49,angle)*smooth(.009,.13,d);
-   lateral+=.026*gauss(d-1.02,.72)*gauss(angle-2.12,.244);
-   const fold=gauss(d-2.62+.145*cos(3*angle),.081)*gauss(angle-1.68,.64);
-   lateral-=.036*fold*sin(angle);
+   height-=.008*gauss(d-.415,.424)*smooth(1.93,2.49,angle)*smooth(.009,.13,d);
+   lateral+=.011*gauss(d-1.02,.72)*gauss(angle-2.12,.244);
+   const fold=gauss(d-2.67+.145*cos(3*angle),.081)*gauss(angle-1.68,.64);
+   lateral-=.022*fold*sin(angle);
    const nasalX=(d-.174)/.074,nasalY=(angle-1.156-.044*nasalX)/.204;
    const nares=nasalX*nasalX+nasalY*nasalY;
    const earX=(d-2.792)/.174,earY=(angle-1.739+.111*earX)/.118;
    const ear=earX*earX+earY*earY;
+   lateral-=.018*gauss(d-2.605,.168)*gauss(angle-1.696,.172);
    const recess=.031*exp(-nares*2.6)-.008*gauss(nares-.90,.62);
-   lateral-=.123*exp(-ear*1.09)-.019*gauss(earY+1.26,.51)*gauss(earX,.96);
+   lateral-=.123*exp(-ear*1.09)-.013*gauss(earY+1.26,.51)*gauss(earX,.96);
    lateral-=recess*sin(angle);height-=recess*.32;
    // Low amplitude elevations on the cheeks; pigment is independent.
    const gran=smooth(.21,1.16,d)*(1-smooth(2.77,3.48,d));
    const pore=.0055*gran*sin(51*d+sin(19*angle))*cos(34*angle+1.5*sin(d*21));
    lateral+=pore*sin(angle);height+=pore*cos(angle);
    // Broad supraorbital saddle, shallow hollow at the outside corner.
-   height-=.031*gauss(d-1.71,.36)*gauss(angle-.869,.319);
-   lateral+=.036*gauss(d-1.55,.312)*gauss(angle-.994,.30);
+   height-=.056*gauss(d-1.71,.36)*gauss(angle-.869,.319);
+   lateral+=.023*gauss(d-1.55,.312)*gauss(angle-.994,.30);
    // The underside of the jaw sits above a loose gular pocket. A pair
    // of oblique creases diverges below the ear and runs under the throat.
    const ventral=smooth(1.927,2.86,angle);
-   const pocket=gauss(d-2.81,.36),chin=gauss(d-2.146,.535);
-   height+=ventral*(.136*chin-.063*pocket+.048*gauss(d-1.19,.48));
+   const pocket=gauss(d-2.81,.435),chin=gauss(d-2.083,.711);
+   height+=ventral*(.065*chin+.031*pocket+.056*gauss(d-.695,.623)*smooth(.065,.297,d));
    const gularLine=d-2.73-.369*cos(angle)+.043*sin(4*angle+sign*.44);
    const loose=smooth(1.76,2.282,angle)*(.956+.044*cos(2*angle));
-   const crease=.61*loose*(.047*gauss(gularLine,.073)-.031*gauss(gularLine-.133,.105)+.035*gauss(gularLine-.35,.075)-.02*gauss(gularLine-.472,.07));
-   lateral+=sin(angle)*(.050*gauss(d-2.208,.282)*gauss(angle-2.064,.234)-crease);
+   const crease=.48*loose*(.047*gauss(gularLine,.073)-.031*gauss(gularLine-.133,.105)+.035*gauss(gularLine-.35,.075)-.02*gauss(gularLine-.472,.07));
+   lateral+=sin(angle)*(.015*gauss(d-2.208,.282)*gauss(angle-2.064,.234)-crease);
    height-=cos(angle)*crease;
+   // Ease the underside into the throat across the mandibular arch.
+   lateral-=.045*sin(angle)*gauss(d-2.912,.449)*gauss(angle-2.26,.291);
    const angleFold=angle-1.79-(d-2.28)*.94;
-   lateral+=.04*gauss(d-2.385,.255)*(gauss(angleFold+.086,.093)-gauss(angleFold,.061));
+   lateral+=.007*gauss(d-2.385,.255)*(gauss(angleFold+.086,.093)-gauss(angleFold,.061));
+   // Ease the cheek into the hinge above the mouth corner.
+   const bulge=gauss(d-2.188,.227)*gauss(angle-1.618,.237);
+   lateral-=.035*bulge;
    const f=smooth(3.18,3.6,d);
    lateral=lerp(lateral,row.w*sin(angle),f);
    height=lerp(height+N[1],row.y+row.h*cos(angle),f);
@@ -2551,7 +2554,7 @@ function mesh(s,lod=1) {
      const {d,theta,dorsal,arch,scale}=earProfile(r,a);
      const p=headSurface(d,k*theta);
      const collar=gauss(arch-.682,.143),fade=smooth(.731,1,r);
-     const rise=.015+.024*(1-lod)+(.005+.022*dorsal)*collar
+     const rise=.014+.024*(1-lod)+(.004+.013*dorsal)*collar
        +.009*scale-.023*fade;
      if(f===1){
        const along=add(headSurface(d+.019,k*theta),headSurface(d-.019,k*theta),-1);
@@ -2679,7 +2682,7 @@ function buildNasalBins(){
      if((x-s.x)**2+(y-s.y)**2+(z-s.z)**2<((radius+s.radius)*.5)**2){free=false;break}
    }
    if(!free)continue;
-   const seed={x,y,z,r,radius};
+   const seed={x,y,z,r,radius,dye:scaleHash(i,821)-.5};
    for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++)
      bins[k+a+24*b+576*c].push(seed);
  }
@@ -2718,15 +2721,15 @@ function nasalRelief(u,v,xy=snoutCoords(u,v)){
  // scale retains its own rounded centre and falloff towards the crevice.
  const sx=x+.0019*sin(47*y+19*u)*cos(63*x+51*u);
  const sy=y+.0018*cos(58*x-36*y+23*u);
- let first=1,second=1,r=0;
+ let first=1,second=1,r=0,dye=0;
  for(const s of nasalBins[nasalBin(x,y,u)]){
    const d=(s.x-sx)**2+(s.y-sy)**2+(s.z-u)**2;
-   if(d<first){second=first;first=d;r=s.r}else if(d<second)second=d;
+   if(d<first){second=first;first=d;r=s.r;dye=s.dye}else if(d<second)second=d;
  }
  const gap=clip((sqrt(second)-sqrt(first))*73);
  const dome=Math.exp(-first*(1540-418*r));
  let h=.244+(.366+.164*r)*sqrt(gap)*(.22+.78*dome)+.061*r;
- const [plate,cover]=lipShield(u,v,xy);
+ const [plate,cover,labial]=lipShield(u,v,xy);
  if(cover){h+=(plate-h)*cover;r+=(.42-r)*cover}
  // The outer scales overlap the shallow, slightly off-centre nostril.
  const dx=(u-.174)/.074,dy=(abs(v)-1.156-.044*dx)/.204,rad=dx*dx+dy*dy;
@@ -2735,7 +2738,7 @@ function nasalRelief(u,v,xy=snoutCoords(u,v)){
    const roll=.46+.081*cos(8*a+.49*sin(3*a)+.24*sin(5*a))+.028*cos(19*a+rad);
    h+=(roll-h)*feather((2.82-rad)*.58);
  }
- return [h,.763-.105*r-.181*h];
+ return [h,.763-.105*r-.181*h,blend(dye*sqrt(gap),labial,cover)];
 }
 function h(x,y,seed=0){
  let v=imul(x,0x7fb5325d)^imul(y,0x367cd507)^imul(seed,0x4ed85e73);
@@ -2897,6 +2900,9 @@ function makeSkin(s,fast=false,asMap=false){
  const seed=s.seed;
  const darkRatio=clip(1-(t===2||r===2||b===2?.68:0));
  const grain=s.grain/100;
+ // Emerine-type coloration is a visual line trait. Limit the olive veil
+ // to warm ground pigment; its strength does not infer any allele.
+ const olive=bliz===2||snow===2||murp===2?0:clip((s.olive||0)*.01);
  // Each pixel uses the same model coordinates in every view, including
  // asymmetrical eyes and interrupted stripes. No screen-space image warp.
  const surround=new Float64Array(3);
@@ -2948,6 +2954,12 @@ function makeSkin(s,fast=false,asMap=false){
      const pupil=1-feather((edgeDistance+.005)*100);
      const pencil=feather((.038-edgeDistance)*41)*feather((edgeDistance+.002)*110)*(1-rim);
      a=blend(a,1.19+.05*amb,pencil*(solid?.01:.89));
+     // Broken pigment fields vary independently of Eclipse solid coverage.
+     if(!solid&&s.marble){
+       const island=wash(4.12*sx+curl*.54,4.75*sy+amb*.54,id+392);
+       const pools=feather(7*(.72*island+.32*curl+.13*fine+s.marble*.0066-.438));
+       a*=1-.935*pools;
+     }
      const catchlight=clip(1-((u+.25-halfU)**2*94+(v-.335-halfV)**2*211));
      const glint=clip(1-((u+.055-halfU)**2+(v-.30-halfV)**2)*424);
      const reflect=clip((v-.11)*1.6)*.11+shine*.007;
@@ -2982,8 +2994,15 @@ function makeSkin(s,fast=false,asMap=false){
       if(bliz===2||murp===2) {cr=baseL[0];cg=baseL[1];cb=baseL[2]}
       if(murp===2&&bliz!==2){const soft=clip(s.lavender*.017)*a;cr=blend(cr,201,soft);cg=blend(cg,179,soft);cb=blend(cb,208,soft)}
     }
-    const lava=clip((s.lavender*.017-1.0+.52*cos(1.96*u+v)*sin(v*4.5)+.51*sin(4.23*u+2*v))*2.85);
-    cr=blend(cr,186,lava);cg=blend(cg,156,lava);cb=blend(cb,186,lava);
+    // Lavender is a diffuse tint. Avoid repeating round purple marks on
+    // unpatterned animals at intermediate values of the colour slider.
+    if(s.lavender>0){
+     const amount=clip(s.lavender*.01);
+     const pool=wash(.684*uu+.286*vv,.819*vv-.253*uu,seed+167);
+     const coverage=feather(.49+1.48*pool+.042*wave);
+     const lava=amount*(.19+.65*amount+.93*coverage*(1-amount));
+     cr=blend(cr,186,lava);cg=blend(cg,156,lava);cb=blend(cb,186,lava);
+    }
     if(!noPattern){
      spot=pigmentAt(field,uu,vv);
      const strip=s.stripe*.0042+.043;
@@ -3173,7 +3192,7 @@ function makeSkin(s,fast=false,asMap=false){
      const weight=part===0?feather((PI-av)*3.3):lid?1:.74*feather((PI-av)*3.3);
      const pool=wash(1.64*U-.96*V+.25*fine,1.47*V+.89*U+.28*coarse,seed+308);
      const granule=wash(21.8*U+8.9*V+.36*coarse,20.1*V-9.2*U+.44*fine,seed+203);
-     const freckle=feather((.154*coarse+.221*fine-granule-.293)*6.6);
+     const freckle=feather((.16*coarse+.18*fine-granule-.317)*5.3);
      const cloud=pool+.37*coarse+.21*fine;
      const clear=(1-spot*.96)*(1-dd*.96);
      const yellow=snow===2?0:clip((cr-cb)*.0065);
@@ -3181,11 +3200,35 @@ function makeSkin(s,fast=false,asMap=false){
      cr=blend(cr,195,veil);cg=blend(cg,183,veil);cb=blend(cb,177,veil);
      const pepper=freckle*(noPattern?.021:alb?.044:.123*clip(s.contrast*.01))
        *(1-.68*underside)*(1-.87*spot);
-     const density=weight*((.066+.047*grain)*granule+.098*pool-.016*yellow-pepper);
+     const density=weight*((.058+.036*grain)*granule+.090*pool-.016*yellow-pepper);
      const blush=weight*clear*((underside*.67+.33)*cloud+.11*granule);
      cr+=cr*density+11*blush;
      cg+=cg*density-14*blush;
      cb+=cb*density-22*blush;
+     // Warm and cool islands sit below several adjacent scales. Keep
+     // their colour correlated within a patch but independent of the
+     // pigment mask. Thin skin shows more of the underlying blush.
+     const stain=wash(7.18*U+3.44*V+.65*pool,6.74*V-4.26*U+.52*coarse,seed+539);
+     const thickness=weight*clear*(.51+.49*grain);
+     const warmth=thickness*(.66+.23*faceWeight+.39*underside)*(stain+.31*coarse);
+     const lilac=thickness*(.35+.44*underside+.33*tailWeight)*feather(.98*pool-1.47*stain+.19*granule+.19);
+     cr+=12*warmth-9*lilac;
+     cg-=(7+9*yellow)*warmth+12*lilac;
+     cb-=(19+18*yellow)*warmth-14*lilac;
+     if(olive&&part===0&&av<1.96){
+       const mask=feather((1.96-av)*2.43)*feather((u-.72)*1.27);
+       const trunk=feather((u-2.48)*.86)*feather((13.14-u)*1.46);
+       const patch=wash(.83*u+.29*v+.22*cloud,1.15*v-.28*u+.24*stain,seed+528);
+       const hue=feather(.39+2.02*patch-.79*pool+.52*coarse);
+       const w=olive*mask*(.26+.74*trunk)*(.22+.78*hue)*(1-underside)*(1-dd)*(1-clip(spot))*yellow;
+       // Preserve local value changes as yellow passes through olive to
+       // a cooler grey-green. Saturated orange remains between the patches.
+       const cool=feather(.53+1.32*patch-.77*pool);
+       const tone=clip((cr+cg+cb)/475);
+       cr+=w*tone*(174-49*cool-cr);
+       cg+=w*tone*(179-14*cool-cg);
+       cb+=w*tone*(69+44*cool-cb);
+     }
      if(head||lid){
        // Cool translucency at the temple, faint vascular warmth around
        // the jaw hinge and throat. Carry both below the main spot field.
@@ -3195,7 +3238,9 @@ function makeSkin(s,fast=false,asMap=false){
        const tint=weight*clear*(lid?1:faceWeight);
        const cool=tint*temple*(.43-.51*cloud);
        const warm=tint*throat*(.58+.78*pool);
-       cr+=8*warm-20*cool;cg-=7*warm+4*cool;cb+=23*cool-4*warm;
+       const blushField=feather((a-1.57)*3.66)*feather((3.31-d)*1.14);
+       const rose=tint*blushField*feather(.25+1.52*stain+.52*coarse-.23*fine);
+       cr+=9*warm-22*cool+6*rose;cg-=8*warm+5*cool+13*rose;cb+=24*cool-4*warm-6*rose;
      }
    }
    if(head&&u<2.31&&(u<.9||abs(av-1.823)<.32)){
@@ -3205,6 +3250,21 @@ function makeSkin(s,fast=false,asMap=false){
        const shade=amount*(.106*bloom-.062*joint);
        cr+=cr*shade+amount*(3-7*bloom);cg+=cg*shade-amount*(3+6*bloom);cb+=cb*shade+amount*(2+15*bloom);
      }
+   }
+   // Project colour onto the crown and the back of the neck using the
+   // same skin coordinates as spots, including on a moving head.
+   if(s.crown&&head&&av<1.32&&!noPattern&&snow!==2){
+     const warp=wash(4.2*u+v,3.6*v-.5*u,seed+140);
+     const extent=feather((1.32-av)*3.6)*feather((u-.38)*3.5)*feather((2.96-u)*2.5);
+     const color=extent*feather((warp+.18*coarse+.32)*2.16)*s.crown*.01*(1-dd)*(1-spot)*(1-underside);
+     cr=blend(cr,242+9*coarse,color);cg=blend(cg,103+44*warp+14*coarse,color);cb=blend(cb,34+17*coarse,color);
+   }
+   if(s.pied&&part===0&&u>2.5&&u<6&&av<2.37){
+     const crest=wash(u*3.8+v,3.1*v-.4*u,seed+155);
+     const shape=(1.18-.33*av+.31*crest+.16*coarse+.096*fine)*s.pied*.01;
+     const patch=feather(8*(shape-abs(u-4.13-.23*sin(3*v+.8))))*feather(3.1*(2.37-av));
+     const tint=(fine+coarse)*9;
+     cr=blend(cr,244+tint,patch);cg=blend(cg,237+tint,patch);cb=blend(cb,229+tint,patch);
    }
    if(part===6&&u>.67){
      const a=cos(v)*u*(1+.059*sin(3*v+.49)+.028*cos(5*v));
@@ -3324,7 +3384,7 @@ function uvOnAtlas(a,i,p,u,v){
  a[i]=(box[0]+7+(box[2]-14)*sat((u-box[4])/(box[5]-box[4])))/2048;
  a[i+1]=(box[1]+7+(box[3]-14)*sat((v-box[6])/(box[7]-box[6])))/1024;
 }
-function walk(size,paint){
+function walk(size,paint,alpha=255){
  const step=2048/size;
  const out=new Uint8ClampedArray(size*size*2);
  for(let part=0;part<chart.length;part++){
@@ -3334,8 +3394,9 @@ function walk(size,paint){
     for(let k=Math.round(x/step);k<Math.round((x+w)/step);k++){
      const u=a+(b-a)*sat(((k+.5)*step-x-7)/(w-14));
      const i=(j*size+k)*4;
+     out[i+3]=alpha;
      paint(out,i,part,part===0?anatomicalDistance(u):u,v,1,0,1,1);
-     out[i+3]=255;
+
     }
    }
  }
@@ -3352,17 +3413,25 @@ function pigmentMap(state,size=1536){
    if(p===1||p===2||p===4||p===6||p===7||p===13||p===14||grain===0)return;
    // Keep occlusion subtle. Interpolate the actual height field at texel
    // centres when the pigment and bump atlas have different resolutions.
-   let h=relief[i];
+   let h=relief[i],dye=relief[i+3];
    if(res!==size){
      const j=i/4,x=(j%size+.5)*ratio-.5,y=(floor(j/size)+.5)*ratio-.5;
      const ix=floor(x),iy=floor(y),dx=x-ix,dy=y-iy;
      const a=(iy*res+ix)*4,b=a+res*4;
      h=(relief[a]*(1-dx)+relief[a+4]*dx)*(1-dy)+(relief[b]*(1-dx)+relief[b+4]*dx)*dy;
+     dye=(relief[a+3]*(1-dx)+relief[a+7]*dx)*(1-dy)+(relief[b+3]*(1-dx)+relief[b+7]*dx)*dy;
    }
    const gap=sat(1-h/194);
    const ridge=sat((h-143)/90);
    const tone=1-grain*(p===0?.264:.153)*gap*gap+grain*ridge*.041;
-   out[i]*=tone;out[i+1]*=tone;out[i+2]*=tone;
+   // Scale identities come from the same nearest-centre search as
+   // relief. Vary hue more than brightness, preserving dark markings.
+   const r=out[i],g=out[i+1],b=out[i+2];
+   const warm=sat((r-b)/144),thin=sat((r+g+b-92)/316);
+   const cell=(dye-128)/128*grain*(.29+.71*thin);
+   out[i]=r*(tone+.037*cell);
+   out[i+1]=g*(tone+.012*cell)-cell*(4+6*warm);
+   out[i+2]=b*(tone-.023*cell)-cell*(8+13*warm);
  });
 }
 const rand=scaleHash;
@@ -3387,28 +3456,29 @@ function makeBands(part,large){
  for(let row=-2;row<=Math.ceil(length*rate)+2;row++){
    const shift=row+part*911+(large?1507:0),u=(row+.5)/rate;
    const n=max(5,Math.round(2*PI*rate*radiusAt(part,u)));
-   const centres=new Float32Array((n+3)*4);
+   const centres=new Float32Array((n+3)*4),dyes=new Float32Array(n+3);
    // Duplicate just enough neighbours to evaluate a complete profile
    // on either side of the ventral seam without special cases per pixel.
    for(let j=-1,i=0;j<=n+1;j++,i+=4){
      const seed=(j+n)%n, r=rand(shift,seed+571);
      const size=large?.254+.194*r:.501+.203*r;
+     dyes[i>>2]=rand(shift,seed+847)-.5;
      centres[i]=row+.5+.62*(rand(shift,seed)-.5);
      centres[i+1]=j+.5+.62*(rand(shift,seed+179)-.5);
      centres[i+2]=1/(size*size);
      centres[i+3]=large&&rand(shift,seed+738)<.27?0:.60+.38*rand(shift,seed+395);
    }
-   rows.push({n,centres,phase:rand(shift,-395)});
+   rows.push({n,centres,dyes,phase:rand(shift,-395)});
  }
  return {rows,rate};
 }
 // Rounded compact kernels have a continuous slope at the base. A smooth
 // union lets adjoining grains share a shallow recess instead of a dark line.
-function reliefAt(part,large,u,turn){
+function reliefAt(part,large,u,turn,out,offset){
  const id=part*2+(large?1:0);
  const field=fields[id]||(fields[id]=makeBands(part,large));
  const x=u*field.rate,base=floor(x)+1;
- let value=0,nearest=4,second=4,luster=.8;
+ let value=0,nearest=4,second=4,luster=.8,dye=0;
  for(let k=base;k<base+3;k++){
    const row=field.rows[k],a=row.centres,y=turn*row.n+row.phase;
    const start=floor(y)*4;
@@ -3416,7 +3486,7 @@ function reliefAt(part,large,u,turn){
      const dx=x-a[i],dy=y-a[i+1],q=1-(dx*dx+dy*dy)*a[i+2];
      if(!large){
        const d=dx*dx+dy*dy;
-       if(d<nearest){second=nearest;nearest=d;luster=a[i+3]}
+       if(d<nearest){second=nearest;nearest=d;luster=a[i+3];dye=row.dyes[i>>2]}
        else if(d<second)second=d;
      }
      if(q>0)value+=(1-value)*q*q*(2-q)*a[i+3];
@@ -3426,10 +3496,12 @@ function reliefAt(part,large,u,turn){
  // Real polygonal shields fill most of the skin. A shallow suture between
  // adjacent cells leads to gently curved crowns with varying heights.
  const joint=fade(5.95*(sqrt(second)-sqrt(nearest)));
+ out[offset+3]=128+248*dye*(.23+.77*joint);
  const cap=luster*max(.15,1-.97*nearest)*(.32+.68*joint);
  return value*.28+cap*.72;
 }
-// Height, roughness and ambient occlusion in R/G/B respectively.
+// Height, roughness, occlusion and signed pigment variation in RGBA.
+// Alpha is data in this auxiliary map only. The colour atlas stays opaque.
 function scaleMaps(size=2048){
  if(reliefCache.has(size))return reliefCache.get(size);
  const result=walk(size,(out,i,p,u,v)=>{
@@ -3461,13 +3533,13 @@ function scaleMaps(size=2048){
      height=.288+.212*rim+.105*sin(v*PI)+.029*cos(13*u+2.18*v);
      rough=.606-.076*rim+.037*sin(19*u);
    }else if(body&&u<.64){
-     const [h,r]=nasalRelief(u,v);
+     const [h,r,dye]=nasalRelief(u,v);out[i+3]=128+248*dye;
      height=h;rough=.78*r+.153;
    }else{
      const a=lid?u*.354:u;
      const axis=a+.011*sin(5*v+3*a)+.010*cos(8*v-4.43*a)+.006*sin(15*v+8*a);
      const angle=v/(2*PI)+.0016*sin(5*v+6.4*a)+.0011*cos(9*v-8*a);
-     const turn=angle-floor(angle),fine=reliefAt(p,false,axis,turn);
+     const turn=angle-floor(angle),fine=reliefAt(p,false,axis,turn,out,i);
      const belly=body?fade((side-1.62)*2.01):0;
      const cheek=body?1-fade((u-2.55)*.98):0;
      const crown=body?fade((u-.80)*1.59)*(1-fade((side-1.31)*1.71)):0;
@@ -3479,8 +3551,9 @@ function scaleMaps(size=2048){
      height=.342+amp*fine+(.97-.342-amp*fine)*tubercle;
      rough=(lid?.674:.736)-.176*fine-.139*tubercle+.019*belly+.014*sin(7*a+4*v);
      if(p===3){
-       const [scute,bead,crease]=ciliaryScales(u,v,mirrored?-1:1);
+       const [scute,bead,crease,r,t]=ciliaryScales(u,v,mirrored?-1:1);
        const w=fade((.445-u)*9);
+       out[i+3]+=(128+216*((r-.5)*scute+(t-.5)*bead)-out[i+3])*w;
        const crown=.362+.24*scute+.185*bead-.088*crease+.069*fine;
        height+=(crown-height)*w;
        const tear=fade((.064-u)*24);
@@ -3494,18 +3567,20 @@ function scaleMaps(size=2048){
      }
      if(body&&u<2.67){
        if(u<2.31&&abs(side-1.823)<.36){
-         const [plate,weight]=lipShield(u,v);
+         const [plate,weight,dye]=lipShield(u,v);
+         out[i+3]+=(128+185*dye-out[i+3])*weight;
          height+=weight*(plate-height);rough+=weight*(.635-rough);
        }
        if(u<.89){
-         const [h,r]=nasalRelief(u,v),weight=fade((.89-u)*4);
+         const [h,r,dye]=nasalRelief(u,v),weight=fade((.89-u)*4);
+         out[i+3]+=(128+248*dye-out[i+3])*weight;
          height+=(h-height)*weight;rough+=(.78*r+.153-rough)*weight;
        }
      }
      if(body&&u>12.8)height-=.032*max(0,-cos((u-12.75)*17.2))**6;
    }
    out[i]=255*height;out[i+1]=255*rough;out[i+2]=244+height*11;
- });
+ },128);
  if(size===2048||size===3072||size===4096){
    if(size>2048)reliefCache.delete(size===4096?3072:4096);
    reliefCache.set(size,result);
@@ -3532,7 +3607,7 @@ return {eyeUV,eyeMap,uvOnAtlas,pigmentMap,scaleMaps,normalMaps};
 })();
 return {unit,scale,add,cross3,corneaDepth,lidSpan,ciliaryScales,orbit,earProfile,snoutPoint,mesh,scaleHash,lipShield,nasalRelief,makeSkin,eyeUV,eyeMap,uvOnAtlas,pigmentMap,scaleMaps,normalMaps};}
 const {unit,scale,add,cross3,corneaDepth,lidSpan,ciliaryScales,orbit,earProfile,snoutPoint,mesh,scaleHash,lipShield,nasalRelief,makeSkin,eyeUV,eyeMap,uvOnAtlas,pigmentMap,scaleMaps,normalMaps}=initAtlasModules();
-const {heartbeat,articulate}=(()=>{
+const {gularPulse,heartbeat,articulate}=(()=>{
 // One parametrized skeleton for the live view, offline fallback and camera.
 // Vertices use object coordinates. The eye frames are part of the skull mesh.
 const {sin,cos,max,min,sqrt,abs,PI,hypot}=Math;
@@ -3556,9 +3631,31 @@ function fixation(t,duration){
 function closeLid(t){
  return smooth((t+.126)/.126)*(1-smooth((t-.048)/.22));
 }
+// Pose cues in seconds. The gular pocket dips in small groups with quiet
+// intervals between them. These are animation timings, not measured rates.
+const gulps=[
+ [.14,.18,.29,.87],[.75,.16,.28,.61],[1.31,.19,.33,.78],
+ [2.54,.22,.34,1],[3.28,.17,.32,.64],[4.97,.20,.29,.75],
+ [5.58,.17,.27,.54],[6.88,.22,.34,.96],[7.51,.16,.25,.57],
+ [8.42,.18,.32,.83],[9.03,.15,.26,.55],[10.64,.23,.33,.89],
+ [11.38,.18,.27,.66],[12.02,.13,.24,.46],[13.31,.21,.37,1],
+ [14.15,.16,.31,.57],[15.7,.2,.32,.79],[16.33,.18,.29,.68],
+ [17.03,.19,.35,.86],[18.11,.16,.24,.52],[19.14,.24,.38,1],
+ [19.94,.17,.30,.6],[21.29,.21,.37,.84],[22.02,.17,.27,.59],
+ [23.32,.20,.34,.96],[23.98,.16,.29,.53]
+];
+function gularPulse(t){
+ const phase=t%24.52;
+ for(const [at,down,up,amplitude] of gulps){
+   const f=phase-at;
+   if(f<0)break;
+   if(f<down+up)return amplitude*smooth(f/down)*smooth((down+up-f)/up);
+ }
+ return 0;
+}
 function heartbeat(t,x=0,y=0,tap=-100,playing=true){
  const manual=t-tap>=0 && t-tap<.84;
- if(!playing)return {breath:0,turn:0,tilt:0,gazeX:0,gazeY:0,blink:0,tongue:manual?(t-tap)/.84:0};
+ if(!playing)return {breath:0,gular:0,turn:0,tilt:0,gazeX:0,gazeY:0,blink:0,tongue:manual?(t-tap)/.84:0};
  const phase=t%24.52;
  const [gx,gy]=fixation(phase,.117),[hx,hy]=fixation(phase-.091,.51);
  const side=k=>max(closeLid(phase-3.6+.011*k),closeLid(phase-9.37-.015*k),
@@ -3572,10 +3669,54 @@ function heartbeat(t,x=0,y=0,tap=-100,playing=true){
  const turn=.101*x+.41*hx,tilt=.07*y+.32*hy+.006*breath-.011*sniff;
  const gazeX=.15*x+gx-.48*turn,gazeY=.135*y+gy-.42*tilt;
  const rest=.028+.043*sniff-.14*gazeY;
- return {breath,turn,tilt,gazeX,gazeY,blink,
+ return {breath,gular:gularPulse(t)*(1-.79*sniff),turn,tilt,gazeX,gazeY,blink,
    blinkL:left+(1-left)*cap(rest+.006*sin(.52*t)),
    blinkR:right+(1-right)*cap(rest-.006*sin(.52*t)),
    tongue:tongue===1?0:tongue};
+}
+// Local coordinates follow the anatomical meridians of the first (body)
+// grid. The floor of the mouth moves down and forward; the two sides
+// spread apart. Both the mandible and the ear canal stay fixed.
+function throatField(xyz){
+ let stride=1;
+ while(stride*10<xyz.length&&xyz[stride*10+6]===xyz[6])stride++;
+ const samples=[];
+ for(let i=0;xyz[i*10+9]===0;i++){
+   const j=i*10,d=xyz[j+6],a=xyz[j+7];
+   if(d>=4.48)break;
+   if(d<=1.48||abs(a)<=2.052)continue;
+   const depth=smooth((d-1.48)/1.44)*smooth((4.48-d)/1.56);
+   const side=smooth((abs(a)-2.052)/1.048);
+   const envelope=depth*side;
+   const col=i%stride;
+   const lateral=(col===0||col===stride-1)?0:.128*sin(a)*depth*smooth((abs(a)-2.052)/.59);
+   const fore=-.061*envelope;
+   // Let the flex axis turn with the curved neck. UV seam vertices on
+   // the underside use identical positions and wrapped tangent samples.
+   const center=(i-col+((stride-1)>>1))*10;
+   const dx=xyz[center+10*stride]-xyz[center-10*stride];
+   const dz=xyz[center+10*stride+2]-xyz[center-10*stride+2];
+   const inv=1/hypot(dx,dz);
+   samples.push(j,(dx*fore-dz*lateral)*inv,-.179*envelope,(dz*fore+dx*lateral)*inv,
+     j+(col===stride-1?2-stride:1)*10,j-(col===0?2-stride:1)*10);
+ }
+ return {field:new Float32Array(samples),row:stride*10};
+}
+function animateThroat(a,{field,row},amount){
+ if(!amount)return;
+ for(let k=0;k<field.length;k+=6){
+   const j=field[k];
+   a[j]+=amount*field[k+1];a[j+1]+=amount*field[k+2];a[j+2]+=amount*field[k+3];
+ }
+ // Deformed tangents keep grazing highlights attached to the moving folds.
+ for(let k=0;k<field.length;k+=6){
+   const j=field[k],b=field[k+4],c=field[k+5],r=j+row,l=j-row;
+   const tx=a[r]-a[l],ty=a[r+1]-a[l+1],tz=a[r+2]-a[l+2];
+   const ux=a[b]-a[c],uy=a[b+1]-a[c+1],uz=a[b+2]-a[c+2];
+   const nx=uy*tz-uz*ty,ny=uz*tx-ux*tz,nz=ux*ty-uy*tx;
+   const inv=1/hypot(nx,ny,nz);
+   a[j+3]=nx*inv;a[j+4]=ny*inv;a[j+5]=nz*inv;
+ }
 }
 function prepare(raw){
  const {xyz,indices,eyeFrames}=raw,shadows=raw.shadows;
@@ -3598,14 +3739,13 @@ function prepare(raw){
    patch(34,11,15,{eye,sign:k},(a,f)=>[f,k>0?PI*(1-a):PI*(1+a)],k!==eye.k);
  }
  patch(30,18,14,null,(p,q)=>[p,q],true);
- const a=new Float32Array(attrs),base=a.slice(),weights=new Float32Array(n*3),throat=new Float32Array(n);
+ const a=new Float32Array(attrs),base=a.slice(),weights=new Float32Array(n*3),throat=throatField(xyz);
  const targets={xyz:a,indices:new Uint32Array(ids),eyeFrames,shadows};
  for(let i=0;i<n;i++){
   const j=i*10,part=xyz[j+9],u=xyz[j+6];
   weights[3*i]=part===0?smooth((5.71-u)/2.58):part>=1&&part<=7?1:0;
   weights[3*i+1]=part===0?smooth((u-3.65)/2.3)*smooth((11.51-u)/2.85):0;
   weights[3*i+2]=part===0?smooth((4-u)/2.8)*smooth((-1.88-xyz[j+1]+4.04)/.32):part===5?1:0;
-  if(part===0)throat[i]=smooth((u-2.5)/.93)*smooth((4.96-u)/1.42)*smooth((abs(xyz[j+7])-1.46)/1.52);
  }
  return {base,targets,extras,weights,throat,n};
 }
@@ -3659,11 +3799,12 @@ function articulate(s,lod=1,act={}){
  if(!setup.has(raw))setup.set(raw,prepare(raw));
  const {targets,base,extras,weights,throat,n}=setup.get(raw);
  const a=targets.xyz;
- const {breath=0,turn=0,tilt=0,blink=0,tongue=0,gazeX=0,gazeY=0}=act;
+ const {breath=0,gular=0,turn=0,tilt=0,blink=0,tongue=0,gazeX=0,gazeY=0}=act;
  const pitch=-tilt,yaw=turn;
  const st=sin(pitch),ct=cos(pitch),sy=sin(yaw),cy=cos(yaw);
  const openness=sin(PI*tongue)**2;
  a.set(base);
+ animateThroat(a,throat,cap(gular));
  for(const p of extras){
    if(p.part===15)lids(a,p,(p.k.eye.k>0?act.blinkL:act.blinkR)??blink);
    else lick(a,p,tongue);
@@ -3675,7 +3816,6 @@ function articulate(s,lod=1,act={}){
      a[j+1]+=(a[j+1]-.08)*breath*.034*lung;
      a[j+2]+=(a[j+2]-.10)*breath*.038*lung;
    }
-   if(i<n&&throat[i])a[j+1]-=.034*breath*throat[i];
    if(part===1||part===2){
      const edge=cap((1-a[j+6]**2-a[j+7]**2)*2.20);
      a[j+6]-=gazeX*edge*(part===1?1:-1);
@@ -3695,13 +3835,13 @@ function articulate(s,lod=1,act={}){
  return targets;
 }
 
-return {heartbeat,articulate};
+return {gularPulse,heartbeat,articulate};
 })();
 const {viewFor,raster,paintModel,picture}=(()=>{
 const {min,max,sin,cos,ceil,floor,sqrt,abs,pow}=Math;
 const clip=x=>max(0,min(1,x));
 const lens=[
- [-.32,.409,0],[-.16,1.566,0],[-.721,.11,1],[-.105,.092,2],[-1.91,.092,3],[-.643,.261,5],[-.253,.062,6],[.624,.094,7],[-.29,.29,4]
+ [-.32,.409,0],[-.16,1.566,0],[-.721,.11,1],[-.105,.092,2],[-1.91,.092,3],[-.643,.261,5],[-.253,.062,6],[.624,.094,7],[.355,-.038,8],[-.29,.29,4]
 ];
 function viewFor(index=0){const [yaw,pitch,focus]=lens[index]||lens[0];return {yaw,pitch,focus,zoom:1,px:0,py:0}}
 const scratch=[];
@@ -3729,9 +3869,9 @@ function raster(s,w,h,pose=viewFor(),quick=false,thumb=false) {
  const W=pose.filmW||w,H=pose.filmH||h;
  const lamp=pose.light||'day';
  const sy=sin(yaw),cy=cos(yaw),sp=sin(pitch),cp=cos(pitch);
- const size=focus===5?1.32:focus===6?2.33:focus===7?1.47:focus===1?4.78:focus===2||focus===3?1.79:focus>1?2.78:16;
+ const size=focus===8?3.29:focus===5?1.32:focus===6?2.33:focus===7?1.47:focus===1?4.78:focus===2||focus===3?1.79:focus>1?2.78:16;
  const dist=focus?13.3:34;
- const C=focus===5?[-7.062,2.475,2.356]:focus===6?[-6.142,2.254,2.411]:focus===7?[-4.284,2.256,1.647]:focus===1?[-5.86,2.36,1.31]:focus===2?[-5.506,2.735,2.078]:focus===3?[-6.416,2.735,.643]:focus===4?[-5.693,2.42,1.44]:[-.46,1.13,-.18];
+ const C=focus===8?[-4.975,1.96,1.088]:focus===5?[-6.972,2.475,2.416]:focus===6?[-6.142,2.254,2.411]:focus===7?[-4.284,2.256,1.647]:focus===1?[-5.86,2.36,1.31]:focus===2?[-5.506,2.735,2.078]:focus===3?[-6.416,2.735,.643]:focus===4?[-5.693,2.42,1.44]:[-.46,1.13,-.18];
  const n=xyz.length/10,work=new Float32Array(n*8);
  let left=1e4,right=-1e4,top=1e4,bottom=-1e4;
  for(let j=0,k=0;j<xyz.length;j+=10,k+=8){
@@ -3859,9 +3999,9 @@ async function getThree(){
 function lensSettings(s,pose,width,height,original){
  const {yaw,pitch,focus,zoom,px,py}=pose;
  const sy=sin(yaw),cy=cos(yaw),sp=sin(pitch),cp=cos(pitch);
- const size=focus===5?1.32:focus===6?2.33:focus===7?1.47:focus===1?4.78:focus===2||focus===3?1.79:2.78;
+ const size=focus===8?3.29:focus===5?1.32:focus===6?2.33:focus===7?1.47:focus===1?4.78:focus===2||focus===3?1.79:2.78;
  const dist=focus?13.3:34;
- const C=focus===5?[-7.062,2.475,2.356]:focus===6?[-6.142,2.254,2.411]:focus===7?[-4.284,2.256,1.647]:focus===1?[-5.86,2.36,1.31]:focus===2?[-5.506,2.735,2.078]:focus===3?[-6.416,2.735,.643]:focus===4?[-5.693,2.42,1.44]:[-.46,1.13,-.18];
+ const C=focus===8?[-4.975,1.96,1.088]:focus===5?[-6.972,2.475,2.416]:focus===6?[-6.142,2.254,2.411]:focus===7?[-4.284,2.256,1.647]:focus===1?[-5.86,2.36,1.31]:focus===2?[-5.506,2.735,2.078]:focus===3?[-6.416,2.735,.643]:focus===4?[-5.693,2.42,1.44]:[-.46,1.13,-.18];
  let sx=px*width,sy0=py*height,scale;
  if(!focus){
   let left=1e4,right=-1e4,top=1e4,bottom=-1e4;
@@ -4025,6 +4165,7 @@ function setupStudio(T,view,refine){
  const film={value:new T.Vector3(1,1,.94)};
  function lights(pose){
   const [c,k,f,g,e,a,b,d]=settings[pose.light]||settings.day;
+  opticalLight.value.set(...(pose.light==='warm'?[1.07,.904,.765]:pose.light==='rim'?[.605,.738,.93]:[.915,.974,1.]));
   key.color.setHex(c);key.intensity=k;fill.color.setHex(f);fill.intensity=g;
   edge.color.setHex(e);edge.intensity=a;hemi.intensity=b;scene.environmentIntensity=d;
   const soft=pose.look==='soft',crisp=pose.look==='clear';
@@ -4033,7 +4174,7 @@ function setupStudio(T,view,refine){
  function applyResponse(material){
    const prepare=material.onBeforeCompile;
    // Preserve the physical shader and skin hook; keep lighting changes uniform-only.
-   material.customProgramCacheKey=()=>material===skin?'scales13':material===iris?'cornea12':'portrait12';
+   material.customProgramCacheKey=()=>material===skin?'scales13':material===iris?'iris14':material===glass?'cornea14':'portrait12';
    material.onBeforeCompile=(shader,device)=>{
      prepare.call(material,shader,device);
      shader.uniforms.portraitFilm=film;
@@ -4126,44 +4267,101 @@ vec3 portraitResponse(vec3 lightValue, vec3 response){
       material.roughness=clamp(material.roughness+.012+variance-.098*vSoftTissue*texelRoughness.r,.439,.96);
     #endif`);
  };
- const iris=new T.MeshPhysicalMaterial({roughness:.309,metalness:0,clearcoat:.64,clearcoatRoughness:.122,ior:1.38,specularIntensity:.94,envMapIntensity:.94,side:T.DoubleSide});
- // Separate the iris pigment at depth from the reflection off the
- // surface tear film. Estimate the tangent basis in the eye's UV chart,
- // not world axes, so both reflected eyes move correctly when tracking.
+ const iris=new T.MeshPhysicalMaterial({roughness:.58,metalness:0,ior:1.36,specularIntensity:.12,envMapIntensity:.38,side:T.DoubleSide});
+ // The iris moves with the gaze. Dome coordinates are attached to the socket.
+ // Keep the wet film stationary relative to the lids when the pupil tracks.
+ const opticalLight={value:new T.Vector3(1,1,1)};
+ function domeShader(shader){
+   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 scaleField; varying vec3 vDome;')
+    .replace('#include <begin_vertex>','#include <begin_vertex>\nvDome=scaleField;');
+   shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vDome;');
+ }
  iris.onBeforeCompile=shader=>{
+   domeShader(shader);
+   shader.uniforms.opticalLight=opticalLight;
    shader.fragmentShader=shader.fragmentShader
+   .replace('#include <common>',`#include <common>
+    uniform vec3 opticalLight;
+    // A broad daylight source reflected in the spherical tear film. Evaluate
+    // in world space, and soften the edges by at least one screen pixel.
+    float eyeWindow(vec3 ray,vec3 axis,vec2 halfSpan,float angle) {
+      vec3 forward=normalize(axis);
+      vec3 side=normalize(cross(vec3(0.,1.,0.),forward));
+      vec3 up=cross(forward,side);
+      vec2 p=vec2(dot(ray,side),dot(ray,up));
+      p=mat2(cos(angle),sin(angle),-sin(angle),cos(angle))*p;
+      p/=halfSpan;
+      float pixel=min(.64,.65*length(fwidth(p)));
+      float penumbra=.19+pixel;
+      vec2 q=abs(p)-vec2(.79,.75);
+      float edge=length(max(q,vec2(0.)))+min(0.,max(q.x,q.y))-.22;
+      float pane=1.-smoothstep(-penumbra,penumbra,edge);
+      float mullion=smoothstep(.028,.15+pixel,abs(p.x-.31));
+      float sky=.74+.26*smoothstep(-.8,.83,p.y);
+      return smoothstep(.81,.93,dot(ray,forward))*
+        (pane*(.38+.62*mullion)*sky+.11*exp(-.78*dot(p,p)));
+    }`)
    .replace('#include <map_fragment>',`
-     vec2 aperture=(fract(vMapUv*vec2(2.,1.))-.5)/.475;
+     // Refract the incident ray through the convex cap and intersect
+     // a shallow iris plane. Derivatives of the fixed dome chart yield
+     // the basis for either side, even as the head and camera rotate.
+     vec2 aperture=vDome.xy;
+     float radius2=dot(aperture,aperture);
      vec3 DPx=dFdx(-vViewPosition),DPy=dFdy(-vViewPosition);
-     vec2 Ux=dFdx(vMapUv),Uy=dFdy(vMapUv);
+     vec2 Ux=dFdx(aperture),Uy=dFdy(aperture);
      float orient=sign(Ux.x*Uy.y-Ux.y*Uy.x);
      vec3 tx=orient*(DPx*Uy.y-DPy*Ux.y),ty=orient*(DPy*Ux.x-DPx*Uy.x);
+     tx/=max(length(tx),1.e-12); ty/=max(length(ty),1.e-12);
      vec3 rayV=normalize(vViewPosition);
-     vec2 shift=vec2(dot(tx,rayV),dot(ty,rayV))/max(vec2(length(tx),length(ty)),vec2(1.e-10));
-     float lensWeight=1.-smoothstep(.15,.82,dot(aperture,aperture));
-     vec2 sampleIris=vMapUv-vec2(.022,.053)*shift*lensWeight;
-     diffuseColor*=texture2D(map,sampleIris);
+     vec3 frontN=normalize(vNormal)*(gl_FrontFacing?1.:-1.);
+     vec3 opticalAxis=normalize(frontN-(1.+.56*radius2)*(.408*aperture.x*tx+.598*aperture.y*ty));
+     vec3 refracted=refract(-rayV,frontN,1./1.376);
+     vec3 foot=refracted/max(.52,-dot(refracted,opticalAxis))+opticalAxis;
+     float depth=(1.-smoothstep(.025,.89,radius2))*(1.-.24*radius2);
+     vec2 offset=depth*vec2(.043,.111)*vec2(dot(foot,tx),dot(foot,ty));
+     // Stay inside the correct atlas half for asymmetric and snake eyes.
+     vec2 origin=vec2(.5*step(1.5,vDome.z),0.);
+     vec2 sampleIris=origin+clamp(vMapUv+offset-origin,vec2(.0125,.025),vec2(.4875,.975));
+     vec4 pigment=texture2D(map,sampleIris);
+     float lowerGlow=(1.-smoothstep(-.71,.06,aperture.y))*(1.-smoothstep(.38,.76,radius2));
+     pigment.rgb*=vec3(1.04,1.033,1.025)+vec3(.21,.192,.133)*lowerGlow;
+     diffuseColor*=pigment;
    `)
    .replace('#include <opaque_fragment>',`
      vec3 reflectedRay=inverseTransformDirection(reflect(-rayV,normal),viewMatrix);
-     float fres=pow(1.-clamp(dot(rayV,normal),0.,1.),3.);
-     // Irregular two-pane window: a close bright pane and cooler skylight.
-     vec3 L=normalize(vec3(-.74,.61,.64));
-     vec3 R=normalize(cross(vec3(0.,1.,0.),L));
-     vec2 uvLight=vec2(dot(reflectedRay,R),dot(reflectedRay,cross(L,R)));
-     float highlight=smoothstep(.75,.92,dot(reflectedRay,L));
-     vec2 pane=abs(uvLight)/vec2(.256,.146);
-     float windowMask=1.-smoothstep(.74,1.14,max(pane.x,pane.y));
-     float muntin=smoothstep(.015,.039,abs(uvLight.x-.041));
-     float reflection=(windowMask*(.28+.72*muntin)*.283+.039*exp(-6.*dot(uvLight,uvLight)))*highlight;
-     float edgeShade=1.-smoothstep(.59,.96,dot(aperture,aperture));
-     float skylight=smoothstep(-.08,.44,reflectedRay.y);
-     outgoingLight+=edgeShade*(vec3(.93,.978,1.)*reflection+vec3(.038,.054,.076)*skylight*(.21+fres));
+     float faceCos=clamp(dot(rayV,normal),0.,1.);
+     float fres=.025+(.975*pow(1.-faceCos,5.));
+     // The two windows and a distant bounce card slide independently
+     // of the pupil. Block reflection at the hidden edge of the cornea.
+     float pane=eyeWindow(reflectedRay,vec3(-.188,.566,1.),vec2(.142,.091),-.155);
+     pane+=.83*eyeWindow(reflectedRay,vec3(-1.,.54,-.178),vec2(.136,.086),.12);
+     float card=eyeWindow(reflectedRay,vec3(.506,.563,.872),vec2(.108,.063),.111);
+     float filmEdge=1.-smoothstep(.58,.891,radius2);
+     float sky=smoothstep(-.025,.59,reflectedRay.y);
+     float gain=filmEdge*min(1.42,.92+fres*3.2);
+     vec3 reflectedColor=opticalLight*(.695*pane+.197*card)
+                        +vec3(.006,.009,.015)*sky;
+     outgoingLight=totalDiffuse*(1.-.61*fres)+.23*totalSpecular+reflectedColor*gain;
      #include <opaque_fragment>
    `);
  };
  const oral=new T.MeshPhysicalMaterial({roughness:.29,clearcoat:.46,clearcoatRoughness:.18,side:T.DoubleSide});
- const glass=new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,roughness:.05,metalness:0,clearcoat:1,clearcoatRoughness:.025,opacity:.041,ior:1.38,specularIntensity:1,depthWrite:false,side:T.FrontSide,envMapIntensity:1.45});
+ const glass=new T.MeshPhysicalMaterial({color:0x08070a,transparent:true,roughness:.096,metalness:0,clearcoat:1,clearcoatRoughness:.071,opacity:.061,ior:1.376,specularIntensity:1,depthWrite:false,side:T.FrontSide,envMapIntensity:1.02});
+ glass.onBeforeCompile=shader=>{
+   domeShader(shader);
+   shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+     // The outer film contributes specular light only: diffuse white
+     // transmission would turn eclipsed and ruby pupils grey.
+     float grazing=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);
+     float domeR=length(vDome.xy);
+     float wetEdge=smoothstep(.80,.912,domeR)*(1.-smoothstep(.912,.96,domeR));
+     float lowerWet=wetEdge*(1.-smoothstep(-.39,.24,vDome.y));
+     diffuseColor.a=(opacity+.31*grazing+.102*lowerWet)*(1.-smoothstep(.91,.982,domeR));
+     vec3 glint=totalSpecular+clearcoatSpecularDirect+clearcoatSpecularIndirect;
+     outgoingLight=min(glint,vec3(.84)) + vec3(.102,.094,.075)*lowerWet;
+     #include <opaque_fragment>
+   `);
+ };
  for(const mat of [skin,iris,oral,glass])applyResponse(mat);
  const footShadow=new T.Mesh(new T.PlaneGeometry(25,18),new T.MeshBasicMaterial({transparent:true,opacity:.625,depthWrite:false,toneMapped:false}));
  footShadow.rotation.x=-PI/2;footShadow.position.y=.001;footShadow.renderOrder=-2;scene.add(footShadow);
@@ -4227,7 +4425,10 @@ vec3 portraitResponse(vec3 lightValue, vec3 response){
     const w=a[j+8]*(.73+.27*min(1,max(0,(a[j+1]-.01)*1.66)));
     const m=i*3;
     color[m]=color[m+1]=color[m+2]=w*w;
-    if(p===0&&u<3.3){
+    if(p===1||p===2){
+      // Eye groups reuse the static, per-surface field buffer.
+      field[m]=rest.xyz[j+6];field[m+1]=rest.xyz[j+7];field[m+2]=p;
+    }else if(p===0&&u<3.3){
       const lip=bell((Math.abs(v)-1.81)/.232)*ramp((2.38-u)*2.5);
       field[m]=max(.73*lip,.56*ramp((1.04-u)*2),.27*ramp((3.3-u)*2));
     }else if(p===3){
@@ -4268,6 +4469,7 @@ vec3 portraitResponse(vec3 lightValue, vec3 response){
   clearGeo.setIndex(new T.BufferAttribute(new Uint32Array(groups[1]),1));
   clearGeo.setAttribute('position',dynamic(attr.shell,3));
   clearGeo.setAttribute('normal',geo.getAttribute('normal'));
+  clearGeo.setAttribute('scaleField',geo.getAttribute('scaleField'));
   cornea=new T.Mesh(clearGeo,glass);cornea.renderOrder=2;cornea.frustumCulled=false;
   scene.add(model,cornea);
  }
@@ -4338,7 +4540,7 @@ vec3 portraitResponse(vec3 lightValue, vec3 response){
    }catch{worker=null}
  }
  function draw(s,pose,w,h,fast=false,photo=false){
-  const unique=JSON.stringify([s.hue,s.sat,s.light,s.black,s.headBlack,s.tailBlack,s.contrast,s.dots,s.spot,s.head,s.band,s.coverage,s.pattern,s.stripe,s.carrot,s.side,s.lavender,s.seed,s.g,s.grain]);
+  const unique=JSON.stringify([s.hue,s.sat,s.light,s.black,s.headBlack,s.tailBlack,s.contrast,s.dots,s.spot,s.head,s.band,s.coverage,s.pattern,s.stripe,s.carrot,s.side,s.lavender,s.olive,s.crown,s.pied,s.seed,s.g,s.grain]);
   const macro=photo||pose.focus>=1||pose.zoom>1.23;
   const large=photo&&max(w,h)>=3000&&(globalThis.navigator?.deviceMemory||8)>=6&&(renderer.capabilities.maxTextureSize||4096)>=4096;
   const target=large?4096:macro?3072:2048;
@@ -4360,7 +4562,7 @@ vec3 portraitResponse(vec3 lightValue, vec3 response){
   }
   const useDetail=highRelief&&(macro||resolution>=3072);
   skin.normalMap=useDetail?highNormal:microNormal;skin.roughnessMap=useDetail?highRelief:relief;
-  const nextEyeKey=JSON.stringify([s.g,s.iris,s.eyeL,s.eyeR,s.pupil,s.seed]),ew=fast?512:1024;
+  const nextEyeKey=JSON.stringify([s.g,s.iris,s.eyeL,s.eyeR,s.pupil,s.marble,s.seed]),ew=fast?512:macro&&photo?1536:1024;
   if(nextEyeKey!==eyeKey||ew>eyeResolution){const e=texture(eyeMap(s,ew),ew,true);if(!iris.map)iris.needsUpdate=true;iris.map=e;eyeAlbedo?.dispose();eyeAlbedo=e;eyeKey=nextEyeKey;eyeResolution=ew;}
 
   if(renderer.getContext().isContextLost())throw Error('WebGL context lost');
@@ -4412,7 +4614,7 @@ function paintNext(){
    if(!thumbCache.has(key)){
      const canvas=document.createElement('canvas');
      canvas.width=el.width;canvas.height=el.height;
-     const pose=viewFor(mode===0?0:mode===1?1:mode===4?0:8);
+     const pose=viewFor(mode===0?0:mode===1?1:mode===4?0:9);
      if(mode===4){pose.yaw=-.40;pose.pitch=.765;pose.zoom=.995;pose.py=-.003}
      if(mode===2){pose.yaw=-.36;pose.pitch=.275;pose.zoom=.811;pose.px=-.045;pose.py=-.006}
      if(mode===3){pose.yaw=-.47;pose.pitch=.328;pose.zoom=.67}
@@ -4432,16 +4634,20 @@ function thumb(el,s,mode=2){
  if(!next){next=true;requestAnimationFrame(paintNext)}
 }
 const ranges={
- hue:['色相',12,58,'°'],sat:['鮮やかさ'],light:['明るさ'],black:['胴と脚の黒さ'],headBlack:['頭の黒さ'],tailBlack:['尾の黒さ'],contrast:['模様の濃さ'],dots:['胴の斑点数',0,100,'個'],spot:['斑点の大きさ'],head:['頭の斑点数',0,40,'個'],band:['鼻帯の太さ'],coverage:['鼻帯のつながり'],stripe:['縞の太さ'],carrot:['キャロットテール'],side:['体側の白さ'],lavender:['ラベンダーの発色'],eyeL:['左目の着色範囲'],eyeR:['右目の着色範囲'],pupil:['瞳孔の幅',3,95,'%'],size:['全長の表示比率',75,115,'%'],bulk:['胴の太さ'],tailFat:['尾の太さ'],grain:['鱗の凹凸'],seed:['模様の個体差',1,100,'']
+ olive:['オリーブの発色'],crown:['頭部のオレンジ'],pied:['首の白抜け'],marble:['虹彩のマーブル模様'],hue:['色相',12,58,'°'],sat:['鮮やかさ'],light:['明るさ'],black:['胴と脚の黒さ'],headBlack:['頭の黒さ'],tailBlack:['尾の黒さ'],contrast:['模様の濃さ'],dots:['胴の斑点数',0,100,'個'],spot:['斑点の大きさ'],head:['頭の斑点数',0,40,'個'],band:['鼻帯の太さ'],coverage:['鼻帯のつながり'],stripe:['縞の太さ'],carrot:['キャロットテール'],side:['体側の白さ'],lavender:['ラベンダーの発色'],eyeL:['左目の着色範囲'],eyeR:['右目の着色範囲'],pupil:['瞳孔の幅',3,95,'%'],size:['全長の表示比率',75,115,'%'],bulk:['胴の太さ'],tailFat:['尾の太さ'],grain:['鱗の凹凸'],seed:['模様の個体差',1,100,'']
 };
 const groups=[
- ['palette','地色と発色','hue sat light lavender side'],
- ['eye','顔と目','band coverage head iris eyeL eyeR pupil'],
+ ['palette','地色と発色','hue sat light lavender olive side'],
+ ['eye','顔と目','band coverage head crown pied iris eyeL eyeR pupil marble'],
  ['grid','模様と尾','pattern stripe dots spot contrast carrot seed'],
  ['adjust','黒化と質感','black headBlack tailBlack grain'],
  ['expand','体格','size bulk tailFat']
 ];
 function pickKeys(s){
+ if(s.marble)return ['marble','pupil','eyeL','eyeR'];
+ if(s.pied)return ['pied','dots','spot','side'];
+ if(s.olive)return ['olive','sat','hue','contrast'];
+ if(s.crown)return ['crown','head','carrot','hue'];
  if(s.id==='bandit'||s.band)return ['band','coverage','head','stripe'];
  if(['night','pearl'].includes(s.id))return ['black','headBlack','tailBlack','contrast'];
  if(s.g[4]===2)return ['eyeL','eyeR','pupil','side'];
@@ -4490,7 +4696,7 @@ function designPanel(s){
    return `<details class="adjust-group" data-section="${ic}"><summary>${icon(ic,17)}${title}${icon('down',17)}</summary><div>${list.map(k=>field(s,k)).join('')}${advice?'<p class="smallnote">'+advice+'</p>':''}</div></details>`
  }).join('');
  $('#panel').innerHTML=`<div id="line-summary" aria-live="polite">${nameStrip(s)}</div><section class="features"><div class="feature-title"><h3>外見の特徴</h3><button data-action="clearStyle">${icon('reset',15)}初期値に戻す</button></div>
- <p>${esc(text)}</p>${focus.map(k=>field(s,k)).join('')}<button class="mix-button wide" data-action="mix">${icon('grid',16)}ほかのモルフの特徴を取り入れる${icon('right',15)}</button></section>${groupsOut}
+ <p>${info&&changed(s)?'見本の特徴　':''}${esc(text)}</p>${plateCredit(info)}${focus.map(k=>field(s,k)).join('')}<button class="mix-button wide" data-action="mix">${icon('grid',16)}ほかのモルフの特徴を取り入れる${icon('right',15)}</button></section>${groupsOut}
  <div class="visual-note">スライダーの数値は外見の設定です。遺伝の確率には影響しません。</div>`;
 }
 function genePanel(s){
@@ -4508,7 +4714,7 @@ function updateGenes(s){
  const c=carriers(s.g);
  const info=byId(s.id);
  const line=info?.category==='外見・系統';
- $('#note span').textContent=(c.length?c.join('・')+'はヘテロです。潜性の形質は見た目に現れません。':'潜性の形質はホモのときに発現します。')+(line?info.name+'の外見は別に調整できます。':'');
+ $('#note span').textContent=(c.length?c.join('・')+'はヘテロです。ヘテロの潜性形質は外見に現れません。':'潜性の形質はホモのときに発現します。')+(line?info.name+'の外見は別に調整できます。':'');
 }
 function highlight(s){
  refreshName(s);
@@ -4516,24 +4722,67 @@ function highlight(s){
 }
 function tileGrid(el,items,s){
  el.innerHTML=items.map(d=>`<button class="preset" data-plate="${String(catalog.indexOf(d)+1).padStart(2,'0')}" data-action="pick" data-val="${d.id}" title="${esc(d.name)}　${esc(d.en)}" aria-pressed="${d.id===s.id}"><span><canvas width="264" height="172"></canvas><b>${icon('check',13)}</b></span><strong>${d.id==='shtctb'?'SHTCTB':d.id==='super'?'スーパースノー':d.name}</strong><em lang="en">${esc(d.en)}</em></button>`).join('');
- el.querySelectorAll('canvas').forEach((c,i)=>thumb(c,preset(items[i].id),4));
+ const tiles=Array.from(el.querySelectorAll('canvas'));for(let i=tiles.length-1;i>=0;i--)thumb(tiles[i],preset(items[i].id),4);
 }
+const atlasNorm=v=>String(v??'').normalize('NFKC').toLowerCase().replace(/[\sー・＆&.()＋+_/×-]/g,'').replace(/[ぁ-ん]/g,v=>String.fromCharCode(v.charCodeAt(0)+96));
+const atlasFields=(d,i)=>{
+ const list=[d.name,d.en,...(d.aliases||[])];
+ if(d.g){
+   const key=d.g.join('');
+   const rule=namedRules.find(n=>n.id===d.id);
+   if(rule)list.push(...(rule.aliases||[]));
+   d.g.forEach((x,j)=>{if(x===2||j===3&&x)list.push(genes[j].name,genes[j].en,genes[j].short)});
+   if(d.g[3]===2)list.push('スーパースノー','Super Snow');
+   if(d.g.slice(0,3).includes(2))list.push('アルビノ','Albino');
+   if(d.id==='shtctb')list.push('SHTCTB');
+   if(d.id==='night')list.push('ブラックナイト','Black Night');
+ }
+ return list.filter(Boolean).map(atlasNorm);
+};
+const atlasIndex=new Map([...catalog,...readingIndex].map((d,i)=>[d,atlasFields(d,i)]));
+function plateRefs(d){
+ if(!d?.sources?.length)return '';
+ const urls=d.sources.map((url,i)=>'<a href="'+esc(url)+'" rel="noopener noreferrer" target="_blank">'+esc(url.split('/')[2].replace(/^www\./,''))+' ↗</a>');
+ return '<div class="plate-cites">'+urls.join(' ')+'</div>';
+}
+function plateCredit(d){
+ if(!d)return '';
+ return '<details class="plate-source" data-section="credit"><summary>図版の出典と呼び名</summary>'+
+ (d.aliases?.length?'<p>別表記　'+esc(d.aliases.join('、'))+'</p>':'')+
+ '<p>名称と特徴の参考資料です。色や柄は観察用の一例です。</p>'+plateRefs(d)+'</details>';
+}
+const perPage=12;
+let atlasPage=0;
 function library(s){
- $('#modalInside').innerHTML=dialogHead('モルフ図版一覧')+`<div class="dialog-body library">
- <input class="search" id="search" type="search" placeholder="和名・英名・図版番号で検索" aria-label="モルフ名の検索">
- <div class="filters">${['すべて','外見・系統','単一形質','複合'].map((v,i)=>'<button data-action="filter" data-val="'+v+'" aria-pressed="'+(i===0)+'">'+v+'</button>').join('')}<span id="found"></span></div>
- <div class="ln-directory-links"><button type="button" data-line-cmd="names" data-query="preset">${icon('dna',16)}組み合わせ名を調べる</button><button type="button" data-line-cmd="lines" data-query="preset">${icon('book',16)}タンジェリン系統一覧</button></div>
- <div id="libraryGrid" class="preset-grid"></div><p id="noResults" hidden>見本に一致するモルフがありません。上の検索リンクから組み合わせ名や系統名も調べられます。</p>
+ $('#modalInside').innerHTML=dialogHead('モルフ図鑑')+`<div class="dialog-body library">
+ <p class="plate-intro">3D図版 <b>${catalog.length}</b> 点　文献のみ <b>${readingIndex.length}</b> 件</p>
+ <input class="search" id="search" type="search" placeholder="和名・英名・別名・図版番号で検索" aria-label="モルフ名の検索">
+ <div class="filters">${['すべて','外見・系統','単一形質','複合','目の特徴','文献のみ'].map((v,i)=>'<button data-action="filter" data-val="'+v+'" aria-pressed="'+(i===0)+'">'+v+'</button>').join('')}<span aria-live="polite" id="found"></span></div>
+ <div class="ln-directory-links"><button type="button" data-action="guide">${icon('book',16)}遺伝の基礎</button><button type="button" data-line-cmd="names" data-query="preset">${icon('dna',16)}組み合わせ名を調べる</button><button type="button" data-line-cmd="lines" data-query="preset">タンジェリン系統一覧</button></div>
+ <div id="pagerStart"></div>
+ <div id="libraryGrid" class="preset-grid"></div>
+ <div id="pagerEnd"></div>
+ <section id="atlasReading"></section>
+ <p id="noResults" hidden>一致する項目がありません。条件を減らすか、名前の一部で検索してください。</p>
+ <p class="plate-note">図版数はアルビノの系統違いを含む見本の数です。別名はひとつにまとめています。計算対象は7形質で、血統や色合いの一致率は含みません。</p>
  </div>`;
  filter(s);
 }
-function filter(s){
+function filter(s,step=0){
  const c=$('[data-action="filter"][aria-pressed="true"]').dataset.val;
- const norm=v=>v.toLowerCase().normalize('NFKC').replace(/[\sー・＆&.-]/g,'').replace(/[ぁ-ん]/g,v=>String.fromCharCode(v.charCodeAt(0)+96));
- const key=norm($('#search').value);
- const filtered=catalog.filter((d,i)=>(c==='すべて'||d.category===c)&&(norm(d.name+d.en+d.id+(d.id==='super'?'スーパースノー':'')).includes(key)||String(i+1).padStart(2,'0')===key));
- $('#noResults').hidden=!!filtered.length;$('#found').textContent=filtered.length+'件';
- tileGrid($('#libraryGrid'),filtered,s);
+ const terms=$('#search').value.trim().split(/\s+/).map(atlasNorm).filter(Boolean);
+ const matches=(d,i)=>terms.every(k=>atlasIndex.get(d).some(v=>v.includes(k))||d.g&&/^\d+$/.test(k)&&Number(k)===i+1);
+ const filtered=catalog.filter((d,i)=>(c==='すべて'||d.category===c||(c==='目の特徴'&&(d.values.marble||d.values.eyeL||d.values.eyeR||d.g[4]===2||d.g[3]===2)))&&matches(d,i));
+ const references=c==='文献のみ'||(c==='すべて'&&terms.length)?readingIndex.filter(matches):[];
+ const pages=Math.ceil(filtered.length/perPage);
+ atlasPage=step?Math.max(0,Math.min(pages-1,atlasPage+step)):0;
+ const start=atlasPage*perPage;
+ const nav=pages>1?'<div class="atlas-pager"><button data-action="turnPage" data-val="-1" '+(!atlasPage?'disabled':'')+'>‹ 前へ</button><span>'+ (start+1)+' – '+Math.min(start+perPage,filtered.length)+' / '+filtered.length+'</span><button data-action="turnPage" data-val="1" '+(atlasPage+1>=pages?'disabled':'')+'>次へ ›</button></div>':'';
+ $('#pagerStart').innerHTML=nav;$('#pagerEnd').innerHTML=nav;
+ $('#noResults').hidden=!!(filtered.length+references.length);
+ $('#found').textContent=(filtered.length||!references.length?filtered.length+'件':'')+(references.length?' 文献'+references.length+'件':'');
+ tileGrid($('#libraryGrid'),filtered.slice(start,start+perPage),s);
+ $('#atlasReading').innerHTML=references.length?'<h3>文献のみ掲載</h3><p>健康への影響や再現の難しさを考慮し、名称と資料を紹介します。交配の提案はありません。</p>'+references.map(d=>'<article><strong>'+esc(d.name)+'</strong> <i lang="en">'+esc(d.en)+'</i><p>'+esc(d.summary)+'</p>'+plateRefs(d)+'</article>').join(''):'';
 }
 
 return {$,$$,esc,dialogHead,thumb,syncDial,designPanel,genePanel,updateGenes,highlight,tileGrid,library,filter};
@@ -4553,6 +4802,8 @@ function aliasesOf(item){
  return aliases.length?'<p class="ln-alias">別表記　'+esc(aliases.join('、'))+'</p>':'';
 }
 function presetLink(id){
+ const d=byId(id);
+ if(d?.sources?.length)return '<div class="ln-source"><small>出典</small>'+d.sources.map(u=>link(u,u.split('/')[2])).join(' ')+'</div>';
  const index={bandit:3,night:4,pearl:5,hypo:6,superhypo:7,shtctb:7,tangerine:8,carrot:9,bold:10,red:11,jungle:12}[id];
  const ref=sourcesData[index];
  if(ref)return sourceLinks({url:ref.url,source:ref.name});
@@ -4571,7 +4822,7 @@ function detail(s){
  if(v.ref)rows.push(['選んだ参考系統',v.ref.name]);
  return dialogHead('モルフ名の見方')+
   '<div class="dialog-body ln-body"><div class="ln-info"><small>'+v.label+'</small><h3>'+esc(v.name)+'</h3><span>'+esc(v.en)+'</span></div>'+
-  aliasesOf(rule)+'<p>'+esc(description)+'</p>'+(rule?sourceLinks(rule):'')+
+  aliasesOf(rule||d)+'<p>'+esc(description)+'</p>'+(rule?sourceLinks(rule):'')+
   '<dl class="ln-facts">'+rows.map(([title,value])=>'<div><dt>'+title+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>'+
   (d&&!rule?'<h3>見本の特徴</h3><p>'+esc(d.summary)+'</p>'+presetLink(d.id):'')+
   (v.ref?'<h3>参考系統　'+esc(v.ref.name)+'</h3><p>'+esc(v.ref.note)+'</p>'+sourceLinks(v.ref):'')+
@@ -4818,13 +5069,13 @@ function guide(index){
  <div class="ln-directory-links"><button data-line-cmd="names">${icon('dna',17)}組み合わせ ${namedRules.length}通り</button><button data-line-cmd="lines">${icon('book',17)}タンジェリン ${tangerineLines.length}系統</button></div>
  <h3>見た目と遺伝の関係</h3>
  <p>ひとつの形質として計算できるものもあれば、何世代もの選別で特徴を引き出した系統もあります。気になるテーマを開いて、3Dモデルで違いを確かめてみましょう。</p>
- <button data-action="presets" class="outline wide">36種類のプリセットを見比べる</button>
+ <button data-action="presets" class="outline wide">${catalog.length}点の3D図版を見比べる</button>
  <div class="articles">${notesData.map((d,i)=>`<details class="adjust-group"><summary>${d.title}${icon('down',16)}</summary><div><p>${d.body}</p><div class="learn-action">${ref(d.url)}${ids[i]?'<button data-action="pick" data-val="'+ids[i]+'" class="outline">3Dで見る</button>':''}</div></div></details>`).join('')}</div>
  <h3>違う系統のアルビノを掛け合わせると？</h3><p>トレンパーとベルの親が互いにもう一方の変異を持たない場合、子はすべて両方のヘテロです。どちらの潜性形質も外見に現れません。</p><button class="outline wide" data-action="lesson">この交配を計算してみる</button><button class="text-button wide" data-action="sources">${icon('book',17)}資料と計算方法を確認</button></div>`;
 }
 function help(){
  $('#modalInside').innerHTML=dialogHead('Morph Studio 3D の使い方')+`<div class="dialog-body learning">
- <h3>立体で観察する</h3><p>レオパを横にドラッグすると一周できます。縦に動かすと角度が変わります。画面下の「顔」で鼻帯を、「真上」で背中の模様を、「左目」「右目」で着色の違いを観察できます。「鼻孔」「口元」「耳」を選ぶと、その部位を拡大したまま別のモルフに切り替えられます。</p>
+ <h3>立体で観察する</h3><p>レオパを横にドラッグすると一周できます。縦に動かすと角度が変わります。画面下の「顔」で鼻帯を、「真上」で背中の模様を、「左目」「右目」で着色の違いを観察できます。「喉」では顎の下が膨らんで戻る様子を横から観察できます。動く速さと深さは観察用の演出です。「鼻孔」「口元」「耳」を選ぶと、その部位を拡大したまま別のモルフに切り替えられます。</p>
  <p>倍率は ＋ と −、マウスホイール、または2本指で操作します。拡大中はShift＋ドラッグで移動できます。角度や倍率をリセットするには中央の倍率を押します。</p>
  <p>右上の ${icon('compare',17)} は同じ角度での比較です。境界線を左右に動かすと、選んだ見本と調整後の違いを確かめられます。</p>
  <h3>動きを観察して撮影する</h3>
@@ -5243,11 +5494,11 @@ return {viewer};
 })();
 const {blendLooks,mixer}=(()=>{
 const layers=[
- ['face','鼻帯と頭の斑点','head band coverage'],
- ['colour','地色と体側','hue sat light lavender side'],
+ ['face','鼻帯と頭の斑点','head crown pied band coverage'],
+ ['colour','地色と体側','hue sat light lavender olive side'],
  ['pattern','背中の模様','contrast pattern stripe dots spot seed'],
  ['tail','尾の色と太さ','carrot tailFat'],
- ['eyes','両目の特徴','eyeL eyeR iris pupil'],
+ ['eyes','両目の特徴','eyeL eyeR iris pupil marble'],
  ['body','体格と鱗','size bulk grain'],
  ['dark','頭・胴・尾の黒さ','headBlack black tailBlack']
 ];
@@ -5513,7 +5764,7 @@ function identity(){
  sub.textContent=styleName(s,true);
  const parts=[];
  if(changed(s)&&d)parts.push('アレンジ');
- if(d?.category==='外見・系統'&&(title==='不明'||s.g.some((n,i)=>n===2||i===3&&n>0)))parts.push('見本　'+(d.id==='shtctb'?'SHTCTB':d.name));
+ if(d?.category==='外見・系統'&&title!==d.name&&changed(s)&&(title==='不明'||s.g.some((n,i)=>n===2||i===3&&n>0)))parts.push('見本　'+(d.id==='shtctb'?'SHTCTB':d.name));
  if(lineById(s.line))parts.push('参考系統　'+lineById(s.line).name);
  if(c.length)parts.push('het '+c.join('・'));
  if(parts.length)sub.append(Object.assign(document.createElement('span'),{textContent:parts.join('　')}));
@@ -5582,7 +5833,7 @@ async function importSettings(file){
   const state={id:x.id,g:x.g};
   if(lineById(x.line))state.line=x.line;
   for(const [k,v] of Object.entries(defaults)){
-   const val=x[k];
+   const val=x[k]===undefined&&['olive','crown','pied','marble'].includes(k)?0:x[k];
    if(typeof v==='number'){
     const ranges={hue:[12,58],head:[0,40],size:[75,115],pupil:[3,95],seed:[1,100]};
     const [lo,hi]=ranges[k]||[0,100];
@@ -5631,6 +5882,7 @@ document.addEventListener('click',async e=>{
    case 'plan':showCross(plans(s.g)[n]);break;
    case 'custom':showCross(pair||plans(s.g)[0]);break;
    case 'presets':library(s);show(true);break;
+   case 'turnPage':filter(s,n);modal.scrollTop=0;break;
    case 'filter':$$('[data-action="filter"]').forEach(b=>b.setAttribute('aria-pressed',b===el));filter(s);break;
    case 'pick':if(tab===0&&byId(val).category==='外見・系統')tab=1;apply(preset(val));break;
    case 'restore':tab=1;apply(saved[n].state,saved[n].name,true);break;
