@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="morph-model-revision" content="13.0-atlas-20261222">
+<meta name="morph-model-revision" content="13.1-atlas-20261222">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f5ee">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzE3NGU0NCIvPgogPHBhdGggZmlsbD0iI2ZmZjllOCIgZD0iTTggNDZRMyAyNCAxNyAyMUwxMyAxN0g5VjEySDE4TDIzIDIwSDMxVjhIMzdMMzggMThRNTEgNiA1OSAxM1E2MCAyMyA0NyAyN0w0OSAzMEg1NVYzNUg0NUw0MCAyN1EzNSAzMSAyNyAzMUwzMSAzOEgyNUwyMCAzMFExMCAyOSAxMiA0NloiLz4KIDxjaXJjbGUgY3g9IjUxIiBjeT0iMTcuNSIgcj0iMi41IiBmaWxsPSIjMTY0ZTQzIi8+CiA8ZyBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogPHBhdGggc3Ryb2tlPSIjZThiZTc0IiBzdHJva2Utd2lkdGg9IjQuNiIgZD0iTTExIDQ2UTIxIDM2IDMzIDQ3VDU0IDQ2TTIwIDQzVjUxTTQ1IDQzVjUxIi8+CiA8cGF0aCBzdHJva2U9IiNmZmY5ZTgiIHN0cm9rZS13aWR0aD0iNS4yIiBkPSJNMTAgNDRRMjAgNTkgMzMgNDdUNTQgNDciLz4KIDwvZz48L3N2Zz4=" type="image/svg+xml">
@@ -3701,7 +3701,7 @@ const {viewFor,raster,paintModel,picture}=(()=>{
 const {min,max,sin,cos,ceil,floor,sqrt,abs,pow}=Math;
 const clip=x=>max(0,min(1,x));
 const lens=[
- [-.32,.409,0],[-.16,1.566,0],[-.721,.11,1],[-.105,.092,2],[-1.91,.092,3],[-.29,.29,4],[-.72,.275,5],[-.34,.043,6],[.591,.084,7]
+ [-.32,.409,0],[-.16,1.566,0],[-.721,.11,1],[-.105,.092,2],[-1.91,.092,3],[-.643,.261,5],[-.253,.062,6],[.624,.094,7],[-.29,.29,4]
 ];
 function viewFor(index=0){const [yaw,pitch,focus]=lens[index]||lens[0];return {yaw,pitch,focus,zoom:1,px:0,py:0}}
 const scratch=[];
@@ -3729,9 +3729,9 @@ function raster(s,w,h,pose=viewFor(),quick=false,thumb=false) {
  const W=pose.filmW||w,H=pose.filmH||h;
  const lamp=pose.light||'day';
  const sy=sin(yaw),cy=cos(yaw),sp=sin(pitch),cp=cos(pitch);
- const size=focus===5?1.61:focus===6?2.61:focus===7?1.95:focus===1?4.78:focus>1?2.78:16;
+ const size=focus===5?1.32:focus===6?2.33:focus===7?1.47:focus===1?4.78:focus===2||focus===3?1.79:focus>1?2.78:16;
  const dist=focus?13.3:34;
- const C=focus===5?[-7.063,2.415,2.204]:focus===6?[-6.233,2.253,2.382]:focus===7?[-4.219,2.218,1.705]:focus===1?[-5.86,2.36,1.31]:focus===2?[-5.52,2.735,2.065]:focus===3?[-6.36,2.735,.61]:focus===4?[-5.693,2.42,1.44]:[-.46,1.13,-.18];
+ const C=focus===5?[-7.062,2.475,2.356]:focus===6?[-6.142,2.254,2.411]:focus===7?[-4.284,2.256,1.647]:focus===1?[-5.86,2.36,1.31]:focus===2?[-5.506,2.735,2.078]:focus===3?[-6.416,2.735,.643]:focus===4?[-5.693,2.42,1.44]:[-.46,1.13,-.18];
  const n=xyz.length/10,work=new Float32Array(n*8);
  let left=1e4,right=-1e4,top=1e4,bottom=-1e4;
  for(let j=0,k=0;j<xyz.length;j+=10,k+=8){
@@ -3859,9 +3859,9 @@ async function getThree(){
 function lensSettings(s,pose,width,height,original){
  const {yaw,pitch,focus,zoom,px,py}=pose;
  const sy=sin(yaw),cy=cos(yaw),sp=sin(pitch),cp=cos(pitch);
- const size=focus===5?1.61:focus===6?2.61:focus===7?1.95:focus===1?4.78:2.78;
+ const size=focus===5?1.32:focus===6?2.33:focus===7?1.47:focus===1?4.78:focus===2||focus===3?1.79:2.78;
  const dist=focus?13.3:34;
- const C=focus===5?[-7.063,2.415,2.204]:focus===6?[-6.233,2.253,2.382]:focus===7?[-4.219,2.218,1.705]:focus===1?[-5.86,2.36,1.31]:focus===2?[-5.52,2.735,2.065]:focus===3?[-6.36,2.735,.61]:focus===4?[-5.693,2.42,1.44]:[-.46,1.13,-.18];
+ const C=focus===5?[-7.062,2.475,2.356]:focus===6?[-6.142,2.254,2.411]:focus===7?[-4.284,2.256,1.647]:focus===1?[-5.86,2.36,1.31]:focus===2?[-5.506,2.735,2.078]:focus===3?[-6.416,2.735,.643]:focus===4?[-5.693,2.42,1.44]:[-.46,1.13,-.18];
  let sx=px*width,sy0=py*height,scale;
  if(!focus){
   let left=1e4,right=-1e4,top=1e4,bottom=-1e4;
@@ -4365,7 +4365,7 @@ function paintNext(){
    if(!thumbCache.has(key)){
      const canvas=document.createElement('canvas');
      canvas.width=el.width;canvas.height=el.height;
-     const pose=viewFor(mode===0?0:mode===1?1:mode===4?0:5);
+     const pose=viewFor(mode===0?0:mode===1?1:mode===4?0:8);
      if(mode===4){pose.yaw=-.40;pose.pitch=.765;pose.zoom=.995;pose.py=-.003}
      if(mode===2){pose.yaw=-.36;pose.pitch=.275;pose.zoom=.811;pose.px=-.045;pose.py=-.006}
      if(mode===3){pose.yaw=-.47;pose.pitch=.328;pose.zoom=.67}
